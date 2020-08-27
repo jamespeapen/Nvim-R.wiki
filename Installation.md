@@ -26,10 +26,10 @@ Notes about the R package `nvimcom`:
    installed and updated whenever necessary. The package requires
    compilation by a C compiler (e.g. `gcc` or `clang`).
  
- - You do not need to load `nvimcom` in your .Rprofile because the Nvim-R
+ - You do not need to load `nvimcom` in your `.Rprofile` because the Nvim-R
    plugin sets the environment variable `R_DEFAULT_PACKAGES`, including
    `nvimcom` in the list of packages to be loaded on R startup. However,
-   if you set the option `defaultPackages` in a .Rprofile, you should
+   if you set the option `defaultPackages` in a `.Rprofile`, you should
    include "nvimcom" among the packages to be loaded (see
    |nvimcom-not-loaded|).
  
@@ -45,7 +45,7 @@ Notes about the R package `nvimcom`:
      - On OS X: Skim.
      - On Windows: SumatraPDF.
 
- - wmctrl: http://tomas.styblo.name/wmctrl/ Required for better SyncTeX support under X Server. (Not required on either Windows or OS X)
+ - [wmctrl](http://tomas.styblo.name/wmctrl): Required for better SyncTeX support under X Server. (Not required on either Windows or OS X)
 
  - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following |R_cite_pattern|).
 
@@ -61,7 +61,7 @@ Notes about the R package `nvimcom`:
 
  - [Tmux](http://tmux.sourceforge.net) >= 2.0: Tmux is required only if you want to run R in an external terminal emulator (see |R_external_term|).
 
- - [colorout](https://github.com/jalvesaq/colorout/releases):                  Colorizes the R output in terminal emulators. (Mostly useful if running R in an external terminal emulator. See |R_external_term|). You should put in your Rprofile: `library(colorout)`
+ - [colorout](https://github.com/jalvesaq/colorout/releases):                  Colorizes the R output in terminal emulators. (Mostly useful if running R in an external terminal emulator. See |R_external_term|). You should put in your `Rprofile`: `library(colorout)`
 
 You may want to improve the configuration of your `vimrc` for a better use of
 the plugin. Please, see |Nvim-R-quick-setup| for some suggestions of
@@ -149,12 +149,10 @@ Try quiting both R and Vim/Neovim and starting them again.
 If you still see the message "The package nvimcom wasn't loaded yet" after
 starting R, then Nvim-R could not induce R to load nvimcom. Nvim-R sets the
 environment variable `R_DEFAULT_PACKAGES` before starting R. If the variable
-already exists, the string ",nvimcom" is appended to it. However, if you set
-the option `defaultPackages` in your .Rprofile or in a .Rprofile in the
-current directory, the environment variable will be overridden. Thus, if you
-have to set the option `defaultPackages`, you should include "nvimcom" among
-the packages to be loaded. You might want to include "nvimcom" only if R was
-started by Nvim-R, as in the example below:
+already exists, the string `,nvimcom` is appended to it. 
+
+However, if you set the option `defaultPackages` in your `.Rprofile` or in a `.Rprofile` in the
+current directory, the environment variable will be overridden. Thus, if you have to set the option `defaultPackages`, you should include "nvimcom" among the packages to be loaded. You might want to include "nvimcom" only if R was started by Nvim-R, as in the example below:
 
 ```
 if(Sys.getenv("NVIMR_TMPDIR") == ""){
@@ -195,15 +193,13 @@ You can install VOoM from https://github.com/vim-voom/VOoM
 **Zotero - zotcite**
 
 If you use RMarkdown to write academic papers and Zotero for reference
-management, you may want to try zotcite https://github.com/jalvesaq/zotcite
+management, you may want to try [zotcite](https://github.com/jalvesaq/zotcite).
 
 **Auto omni completion**
 
 Nvim-R provides omni completion for R code, but it does not offer suggestions
 of completion while you type. If you want to try auto completion, you should
-install an additional plugin for this, for example https://github.com/yami-beta/asyncomplete-omni.vim
-
-or `coc-omni` for https://github.com/neoclide/coc.nvim
+install an additional plugin for this, for example: [asyncomplete-omni.vim](https://github.com/yami-beta/asyncomplete-omni.vim) or [coc-omni](https://github.com/neoclide/coc.nvim).
 
 **Other plugins**
 
