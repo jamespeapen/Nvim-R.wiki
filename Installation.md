@@ -1,5 +1,3 @@
-# Installation
-
 The installation process is described in four sections:
 
    1. Installation of dependencies
@@ -7,71 +5,71 @@ The installation process is described in four sections:
    3. Troubleshooting
    4. Optional steps
 
-## Installation of dependencies~
+## Installation of dependencies
 
 Before installing the plugin, you should install its dependencies:
 
 **Main dependencies:**
 
-    - Neovim >= 0.2.0 (Linux, OS X) or >= 0.2.1 (Windows):
-      https://github.com/neovim/neovim/releases
-      See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
+ - Neovim >= 0.2.0 (Linux, OS X) or >= 0.2.1 (Windows):
+   https://github.com/neovim/neovim/releases
+   See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
 
-    - Vim >= 8.1:
-      http://www.vim.org/download.php
-      Vim must be compiled with |+channel|, |+job| and |+conceal| features.
-      In Normal mode, do `:version` to check if your Vim has these features.
+ - Vim >= 8.1:
+   http://www.vim.org/download.php
+   Vim must be compiled with |+channel|, |+job| and |+conceal| features.
+   In Normal mode, do `:version` to check if your Vim has these features.
 
 
-    - R >= 3.0.0:
-      http://www.r-project.org/
+ - R >= 3.0.0:
+   http://www.r-project.org/
 
 Notes about the R package `nvimcom`:
 
-     - The R package `nvimcom` is included in Nvim-R and is automatically
-       installed and updated whenever necessary. The package requires
-       compilation by a C compiler (e.g. `gcc` or `clang`).
-
-     - You do not need to load nvimcom in your .Rprofile because the Nvim-R
-       plugin sets the environment variable `R_DEFAULT_PACKAGES`, including
-       `nvimcom` in the list of packages to be loaded on R startup. However,
-       if you set the option `defaultPackages` in a .Rprofile, you should
-       include "nvimcom" among the packages to be loaded (see
-       |nvimcom-not-loaded|).
-
-     - On Windows, you have to install Rtools to be able to build the package:
-       https://cran.r-project.org/bin/windows/Rtools/
-       You may also have to set the `PATH` environment variable in your
-       |vimrc| (see |Rtools-path|).
-
+ - The R package `nvimcom` is included in Nvim-R and is automatically
+   installed and updated whenever necessary. The package requires
+   compilation by a C compiler (e.g. `gcc` or `clang`).
+ 
+ - You do not need to load nvimcom in your .Rprofile because the Nvim-R
+   plugin sets the environment variable `R_DEFAULT_PACKAGES`, including
+   `nvimcom` in the list of packages to be loaded on R startup. However,
+   if you set the option `defaultPackages` in a .Rprofile, you should
+   include "nvimcom" among the packages to be loaded (see
+   |nvimcom-not-loaded|).
+ 
+ - On Windows, you have to install Rtools to be able to build the package:
+   https://cran.r-project.org/bin/windows/Rtools/
+   You may also have to set the `PATH` environment variable in your
+   |vimrc| (see |Rtools-path|).
+ 
 
 **Additional dependencies for editing Rnoweb documents:**
 
-    - latexmk: Automate the compilation of LaTeX documents. See examples in |R_latexcmd|.
+ - latexmk: Automate the compilation of LaTeX documents. See examples in |R_latexcmd|.
 
-    - PDF viewer with SyncTeX support and capable of automatically reloading documents. This is required only if you edit Rnoweb files. 
-        - On Linux and other Unix systems: Zathura (recommended), Evince or Okular.
-        - On OS X: Skim.
-        - On Windows: SumatraPDF.
+ - PDF viewer with SyncTeX support and capable of automatically reloading documents. This is required only if you edit Rnoweb files. 
+     - On Linux and other Unix systems: Zathura (recommended), Evince or Okular.
+     - On OS X: Skim.
+     - On Windows: SumatraPDF.
 
-    - wmctrl: http://tomas.styblo.name/wmctrl/ Required for better SyncTeX support under X Server. (Not required on either Windows or OS X)
+ - wmctrl: http://tomas.styblo.name/wmctrl/ Required for better SyncTeX support under X Server. (Not required on either Windows or OS X)
 
-    - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following |R_cite_pattern|).
+ - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following |R_cite_pattern|).
 
 
 **Additional dependencies for editing Rmd documents:**
 
-    - xdotool: Required to reload the page on the web browser (Linux only).
+ - xdotool: Required to reload the page on the web browser (Linux only).
 
-    - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following the `@` symbol).
+ - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following the `@` symbol).
 
 
 **Additional suggestions for Unix (Linux, OS X, Cygwin, etc.):**
 
-    - Tmux >= 2.0:  http://tmux.sourceforge.net 
+ - Tmux >= 2.0:  http://tmux.sourceforge.net 
       Tmux is required only if you want to run R in an external terminal emulator (see |R_external_term|).
 
-    - colorout:     https://github.com/jalvesaq/colorout/releases
+ - colorout:     https://github.com/jalvesaq/colorout/releases
                  Colorizes the R output in terminal emulators. (Mostly useful if running R in an external terminal emulator. See |R_external_term|). You should put in your Rprofile: `library(colorout)`
 
 You may want to improve the configuration of your |vimrc| for a better use of
@@ -88,8 +86,8 @@ If you want to install from the vimball, download the file Nvim-R.vmb from http:
 
 Then, open the file with either Vim or Neovim and do:
 ```
-   :packadd vimball
-   :so %
+:packadd vimball
+:so %
 ```
 
 Finally, press the space bar a few times to ensure the installation of all
@@ -100,8 +98,8 @@ files.
 If you have a previous Vimball installation, you should uninstall it first:
 
 ```
-   :packadd vimball
-   :RmVimball Nvim-R
+:packadd vimball
+:RmVimball Nvim-R
 ```
 
 The Vim package is a zip file released at https://github.com/jalvesaq/Nvim-R/releases
@@ -110,9 +108,9 @@ If, for instance, it was saved in the `/tmp` directory, to install it on an
 Unix system, you should do for Neovim:
 
 ```{bash}
-   mkdir -p ~/.local/share/nvim/site/pack/R
-   cd ~/.local/share/nvim/site/pack/R
-   unzip /tmp/Nvim-R_0.9.6.zip
+mkdir -p ~/.local/share/nvim/site/pack/R
+cd ~/.local/share/nvim/site/pack/R
+unzip /tmp/Nvim-R_0.9.6.zip
 ```
 
 The directory for Vim on Unix is `~/.vim/pack/R`.
@@ -124,7 +122,7 @@ anything.
 Finally, in Vim (or Neovim) run `:helptags` (adjust the path according to your
 system):
 ```
-   :helptags ~/.local/share/nvim/site/pack/R/start/Nvim-R/doc
+:helptags ~/.local/share/nvim/site/pack/R/start/Nvim-R/doc
 ```
 
 See |packages| for details.
@@ -149,10 +147,10 @@ message instead, you may want to set the path to the R executable (see
 							  *nvimcom-not-loaded*
 If you see the following message in the R console:
 ```
-   During startup - Warning messages:
-   1: In library(package, lib.loc = lib.loc, character.only = TRUE,
-                 logical.return = TRUE, : there is no package called ‘nvimcom’
-   2: package ‘nvimcom’ in options("defaultPackages") was not found
+During startup - Warning messages:
+1: In library(package, lib.loc = lib.loc, character.only = TRUE,
+              logical.return = TRUE, : there is no package called ‘nvimcom’
+2: package ‘nvimcom’ in options("defaultPackages") was not found
 ```
 
 Try quiting both R and Vim/Neovim and starting them again.
@@ -168,11 +166,11 @@ the packages to be loaded. You might want to include "nvimcom" only if R was
 started by Nvim-R, as in the example below:
 
 ```
-   if(Sys.getenv("NVIMR_TMPDIR") == ""){
-       options(defaultPackages = c("utils", "grDevices", "graphics", "stats", "methods"))
-   } else {
-       options(defaultPackages = c("utils", "grDevices", "graphics", "stats", "methods", "nvimcom"))
-   }
+if(Sys.getenv("NVIMR_TMPDIR") == ""){
+    options(defaultPackages = c("utils", "grDevices", "graphics", "stats", "methods"))
+} else {
+    options(defaultPackages = c("utils", "grDevices", "graphics", "stats", "methods", "nvimcom"))
+}
 ```
 
 Finally, run the command `:RDebugInfo` after `<LocalLeader> rf` and check the
@@ -192,12 +190,13 @@ You can also install additional plugins to get more useful functionality to
 edit R code. Below are some suggestions.
 
 **VOoM - Outliner**
+
 To use VOoM as outliner for Rmd documents, you should configure it to use the
 "pandoc" engine for outlining the structure of Rmd documents, and "latex" for
 Rnoweb ones. Example:
 
 ```
-   let voom_ft_modes = {'rmd': 'pandoc', 'rnoweb': 'latex'}
+let voom_ft_modes = {'rmd': 'pandoc', 'rnoweb': 'latex'}
 ```
 
 You can install VOoM from https://github.com/vim-voom/VOoM
