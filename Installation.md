@@ -1,9 +1,9 @@
 The installation process is described in four sections:
 
-   1. Installation of dependencies
-   2. Installation of the plugin
-   3. Troubleshooting
-   4. Optional steps
+   1. [Installation of dependencies](#installation-of-dependencies)
+   2. [Installation of the plugin](#installation-of-the-plugin)
+   3. [Troubleshooting](#troubleshooting)
+   4. [Optional steps](#optional-steps)
 
 ## Installation of dependencies
 
@@ -11,18 +11,14 @@ Before installing the plugin, you should install its dependencies:
 
 **Main dependencies:**
 
- - Neovim >= 0.2.0 (Linux, OS X) or >= 0.2.1 (Windows):
-   https://github.com/neovim/neovim/releases
-   See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
+ - [Neovim](https://github.com/neovim/neovim/releases) >= `0.2.0` (Linux, OS X) or >= `0.2.1` (Windows). See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
 
- - Vim >= 8.1:
-   http://www.vim.org/download.php
-   Vim must be compiled with |+channel|, |+job| and |+conceal| features.
+ - [Vim](http://www.vim.org/download.php) >= `8.1`:
+      Vim must be compiled with `+channel`, `+job` and `+conceal` features.
    In Normal mode, do `:version` to check if your Vim has these features.
 
 
- - R >= 3.0.0:
-   http://www.r-project.org/
+ - [R](http://www.r-project.org/) >= `3.0.0`:
 
 Notes about the R package `nvimcom`:
 
@@ -30,17 +26,14 @@ Notes about the R package `nvimcom`:
    installed and updated whenever necessary. The package requires
    compilation by a C compiler (e.g. `gcc` or `clang`).
  
- - You do not need to load nvimcom in your .Rprofile because the Nvim-R
+ - You do not need to load `nvimcom` in your .Rprofile because the Nvim-R
    plugin sets the environment variable `R_DEFAULT_PACKAGES`, including
    `nvimcom` in the list of packages to be loaded on R startup. However,
    if you set the option `defaultPackages` in a .Rprofile, you should
    include "nvimcom" among the packages to be loaded (see
    |nvimcom-not-loaded|).
  
- - On Windows, you have to install Rtools to be able to build the package:
-   https://cran.r-project.org/bin/windows/Rtools/
-   You may also have to set the `PATH` environment variable in your
-   |vimrc| (see |Rtools-path|).
+ - On Windows, you have to install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) to be able to build the package. You may also have to set the `PATH` environment variable in your `vimrc` (see |Rtools-path|).
  
 
 **Additional dependencies for editing Rnoweb documents:**
@@ -66,13 +59,11 @@ Notes about the R package `nvimcom`:
 
 **Additional suggestions for Unix (Linux, OS X, Cygwin, etc.):**
 
- - Tmux >= 2.0:  http://tmux.sourceforge.net 
-      Tmux is required only if you want to run R in an external terminal emulator (see |R_external_term|).
+ - [Tmux](http://tmux.sourceforge.net) >= 2.0: Tmux is required only if you want to run R in an external terminal emulator (see |R_external_term|).
 
- - colorout:     https://github.com/jalvesaq/colorout/releases
-                 Colorizes the R output in terminal emulators. (Mostly useful if running R in an external terminal emulator. See |R_external_term|). You should put in your Rprofile: `library(colorout)`
+ - [colorout](https://github.com/jalvesaq/colorout/releases):                  Colorizes the R output in terminal emulators. (Mostly useful if running R in an external terminal emulator. See |R_external_term|). You should put in your Rprofile: `library(colorout)`
 
-You may want to improve the configuration of your |vimrc| for a better use of
+You may want to improve the configuration of your `vimrc` for a better use of
 the plugin. Please, see |Nvim-R-quick-setup| for some suggestions of
 configuration.
 
@@ -127,7 +118,7 @@ system):
 
 See |packages| for details.
 
-## Troubleshooting (if the plugin doesn't work)
+## Troubleshooting 
 
 Note: The `<LocalLeader>` is `\` by default.
 
