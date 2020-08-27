@@ -181,7 +181,7 @@ edit R code. Below are some suggestions.
 **VOoM - Outliner**
 
 To use VOoM as outliner for Rmd documents, you should configure it to use the
-"pandoc" engine for outlining the structure of Rmd documents, and "latex" for
+`pandoc` engine for outlining the structure of Rmd documents, and `latex` for
 Rnoweb ones. Example:
 
 ```
