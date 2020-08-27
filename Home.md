@@ -2,8 +2,8 @@
 
 **Authors**
 
- - Jakson A. Aquino <jalvesaq@gmail.com>
- - Jose Claudio Faria <joseclaudio.faria@gmail.com>
+ - Jakson A. Aquino, <jalvesaq@gmail.com>
+ - Jose Claudio Faria, <joseclaudio.faria@gmail.com>
 
 Version: `0.9.14.1`
 
