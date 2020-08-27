@@ -1,13 +1,14 @@
 ## Welcome to the Nvim-R wiki!
 
-Version: `0.9.14.1`
-
-For Neovim >= `0.3.4` and Vim >= `8.1`
-
 **Authors**
 
  - Jakson A. Aquino <jalvesaq@gmail.com>
  - Jose Claudio Faria <joseclaudio.faria@gmail.com>
+
+Version: `0.9.14.1`
+
+For Neovim >= `0.3.4` and Vim >= `8.1`
+
 
  - [Overview](#overview)
 
@@ -33,11 +34,11 @@ For Neovim >= `0.3.4` and Vim >= `8.1`
 
 This plugin improves the support for editing R code with both Vim and Neovim,
 integrating them with R. Stable versions of this plugin are available
-available under [Releases](https://github.com/jalvesaq/Nvim-R/releases)
+available under [Releases](https://github.com/jalvesaq/Nvim-R/releases).
 
 Feedback is welcomed. Please submit bug reports to the developers. Do not like
 a feature? Tell us and we may add an option to disable it. If you have any
-comments or questions, please post them at https://groups.google.com/forum/#!forum/vim-r-plugin
+comments or questions, please post them at https://groups.google.com/forum/#!forum/vim-r-plugin.
 
 The plugin should emit useful warnings if you do things it was not programmed
 to deal with. Cryptic error message are bugs. Please [open an issue](https://github.com/jalvesaq/Nvim-R/issues) if you find errors.
