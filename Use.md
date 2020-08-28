@@ -20,49 +20,51 @@ rhelp, rrst, rmd).
 
 **Start/Close**
 
-Menu Entry                          | Default Shortcut
-------------------------------------|---------------------
-Start R (default) |                                    \rf
-Start R (custom)  |                                    \rc
-Close R (no save) |                                    \rq
-Stop R            |                                 :RStop
+Action                                | Default shortcut
+--------------------------------------|--------------------
+Start R (default)                     |            \rf
+Start R (custom)                      |            \rc
+Close R (no save)                     |            \rq
+Stop R                                |            :RStop
 
 
 **Send**
+
+Action                                | Default shortcut
 --------------------------------------|-------------------
 File                                  |            \aa
 File (echo)                           |            \ae
 File (open .Rout)                     |            \ao
---------------------------------------|---------------
+                                      |
 Block (cur)                           |            \bb
 Block (cur, echo)                     |            \be
 Block (cur, down)                     |            \bd
 Block (cur, echo and down)            |            \ba
---------------------------------------|---------------
+                                      |
 Chunk (cur)                           |            \cc
 Chunk (cur, echo)                     |            \ce
 Chunk (cur, down)                     |            \cd
 Chunk (cur, echo and down)            |            \ca
 Chunk (from first to here)            |            \ch
---------------------------------------|---------------
+                                      |               
 Function (cur)                        |            \ff
 Function (cur, echo)                  |            \fe
 Function (cur and down)               |            \fd
 Function (cur, echo and down)         |            \fa
---------------------------------------|---------------
+                                      |               
 Selection                             |            \ss
 Selection (echo)                      |            \se
 Selection (and down)                  |            \sd
 Selection (echo and down)             |            \sa
 Selection (evaluate and insert output in new tab)|  \so
-------------------------------------------------------
+                                      |               
 Send motion region                    |            \m{motion}
---------------------------------------|---------------
+                                      |               
 Paragraph                             |            \pp
 Paragraph (echo)                      |            \pe
 Paragraph (and down)                  |            \pd
 Paragraph (echo and down)             |            \pa
---------------------------------------|---------------
+                                      |               
 Line                                  |             \l
 Line (and down)                       |             \d
 Line (and new one)                    |             \q
@@ -70,56 +72,58 @@ Left part of line (cur)               |       \r<Left>
 Right part of line (cur)              |      \r<Right>
 Line (evaluate and insert the output a comment) |    \o
 All lines above the current one       |            \su
--------------------------------------------------------
+                                      |                
 
-Command
-  . List space                                         \rl
-  . Clear console                                      \rr
-  . Remove objects and clear console                   \rm
-  --------------------------------------------------------
-  . Print (cur)                                        \rp
-  . Names (cur)                                        \rn
-  . Structure (cur)                                    \rt
-  . View data.frame (cur) in new tab                   \rv
-  . View data.frame (cur) in horizontal split          \vs
-  . View data.frame (cur) in vertical split            \vv
-  . View head(data.frame) (cur) in horizontal split    \vh
-  . Run dput(cur) and show output in new tab           \td
-  --------------------------------------------------------
-  . Arguments (cur)                                    \ra
-  . Example (cur)                                      \re
-  . Help (cur)                                         \rh
-  --------------------------------------------------------
-  . Summary (cur)                                      \rs
-  . Plot (cur)                                         \rg
-  . Plot and summary (cur)                             \rb
-  --------------------------------------------------------
-  . Set working directory (cur file path)              \rd
-  --------------------------------------------------------
-  . Sweave (cur file)                                  \sw
-  . Sweave and PDF (cur file)                          \sp
-  . Sweave, BibTeX and PDF (cur file) (Linux/Unix)     \sb
-  --------------------------------------------------------
-  . Knit (cur file)                                    \kn
-  . Knit, BibTeX and PDF (cur file) (Linux/Unix)       \kb
-  . Knit and PDF (cur file)                            \kp
-  . Knit and Beamer PDF (cur file)                     \kl
-  . Knit and HTML (cur file, verbose)                  \kh
-  . Knit and ODT (cur file)                            \ko
-  . Knit and Word Document (cur file)                  \kw
-  . Markdown render (cur file)                         \kr
-  . Spin (cur file) (only .R)                          \ks
-  --------------------------------------------------------
-  . Open attachment of reference (Rmd, Rnoweb)         \oa
-  . Open PDF (cur file)                                \op
-  . Search forward (SyncTeX)                           \gp
-  . Go to LaTeX (SyncTeX)                              \gt
-  --------------------------------------------------------
-  . Debug (function)                                   \db
-  . Undebug (function)                                 \ud
-  --------------------------------------------------------
-  . Build tags file (cur dir)                  :RBuildTags
------------------------------------------------------------
+**Command**
+Action                                | Default shortcut
+--------------------------------------|-------------------
+List space                            |            \rl
+Clear console                         |            \rr
+Remove objects and clear console      |            \rm
+                                      |               
+Print (cur)                           |            \rp
+Names (cur)                           |            \rn
+Structure (cur)                       |            \rt
+View data.frame (cur) in new tab      |            \rv
+View data.frame (cur) in horizontal split |         \vs
+View data.frame (cur) in vertical split |           \vv
+View head(data.frame) (cur) in horizontal split |   \vh
+Run dput(cur) and show output in new tab           \td
+                                      |               
+Arguments (cur)                       |            \ra
+Example (cur)                         |            \re
+Help (cur)                            |            \rh
+                                      |               
+Summary (cur)                         |            \rs
+Plot (cur)                            |            \rg
+Plot and summary (cur)                |            \rb
+                                      |               
+Set working directory (cur file path) |            \rd
+                                      |               
+Sweave (cur file)                     |            \sw
+Sweave and PDF (cur file)             |            \sp
+Sweave, BibTeX and PDF (cur file) (Linux/Unix) |   \sb
+                                      |               
+Knit (cur file)                       |            \kn
+Knit, BibTeX and PDF (cur file) (Linux/Unix) |     \kb
+Knit and PDF (cur file)               |            \kp
+Knit and Beamer PDF (cur file)        |            \kl
+Knit and HTML (cur file, verbose)     |            \kh
+Knit and ODT (cur file)               |            \ko
+Knit and Word Document (cur file)     |            \kw
+Markdown render (cur file)            |            \kr
+Spin (cur file) (only .R)             |            \ks
+                                      |               
+Open attachment of reference (Rmd, Rnoweb)         \oa
+Open PDF (cur file)                   |            \op
+Search forward (SyncTeX)              |            \gp
+Go to LaTeX (SyncTeX)                 |            \gt
+                                      |               
+Debug (function)                      |            \db
+Undebug (function)                    |            \ud
+                                      |               
+Build tags file (cur dir)             |    :RBuildTags
+                                      |               
 
 Edit
   . Insert "<-"                                          _
