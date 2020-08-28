@@ -96,7 +96,6 @@ let R_auto_start = 2
 ```
 
 ## R in Vim/Neovim built-in terminal~
-							       *R_esc_term*
 By default, R runs in a Vim/Neovim buffer created with the command `:term`,
 and the <Esc> key is mapped to stop the Terminal mode and go to Normal mode.
 In Terminal mode, What you type is passed directly to R while in Normal mode
@@ -115,7 +114,6 @@ Normal mode.
 Nvim-R sets the option "editor" to a function that makes the object to be
 edited in a new tab when `R_esc_term` = 1 (the default value).
 
-							       *R_close_term*
 Neovim does not close its built-in terminal emulator when the application
 running in it quits, but Nvim-R does close it for you. If you rather prefer
 that the terminal remains open after R quits, put in your `vimrc`:
@@ -131,7 +129,6 @@ send a command to it, and (2) when we send a command to R, we want to see its
 output, Nvim-R will move the cursor to the last line of R Console before
 sending a command to it, forcing the auto scrolling of the terminal.
 
-								   *R_hl_term*
 If you are using Neovim < 0.4.0, Nvim-R will enter the R Console to be able to
 move the cursor to its last line. This will trigger an auto command that
 relies on the cursor moving to the terminal window. If you have defined such
@@ -155,7 +152,6 @@ should set the value of R_hl_term in your `vimrc`. Example:
 let R_hl_term = 0
 ```
 
-								    *R_OutDec*
 Right after starting R, Nvim-R will try to detect if either the value of R's
 `OutDec` option is `","` or the current R script sets the `OutDec` option. If
 you are using Neovim to syntax highlight R's output and it is not correctly
@@ -166,7 +162,6 @@ should put in your `vimrc`:
 let R_OutDec = ','
 ```
 
-								  *R_setwidth*
 On Unix systems, BEFORE sending a command to R Console, if the terminal width
 has changed, Vim/Neovim will send to nvimcom the command `options(width=X)`,
 where X is the new terminal width. You can set the value of R_setwidth to 0 to
@@ -196,7 +191,6 @@ it has the disadvantage of setting it only after the command is executed. That
 is, the width will be outdated for the first command executed after a change
 in the number of columns of the R Console window.
 
-							       *R_buffer_opts*
 Nvim-R sets the option 'winfixwidth' in the window where R runs. This prevents
 the window of being automatically resized in some circumstances. It also sets
 the option 'nobuflisted'. You can set the value of `R_buffer_opts` to define
@@ -315,7 +309,7 @@ let R_silent_term = 1
 ```
 
 ## Windows specific options
-								 *Rtools-path*
+
 If R cannot find either `make` or `gcc` while trying to compile nvimcom, you
 should add their directories to the beginning of the `PATH` environment
 variable in your `vimrc`:
@@ -458,11 +452,6 @@ only if it is explicitly opened. The options `R_objbr_opendf` and
 respectively, `data.frames` and `lists`. The options are ignored for
 `data.frames` and `lists` of libraries which are always started closed.
 
-
-							      *R_open_example*
-							      *R_nvimpager*
-							      *R_editor_w*
-							      *R_help_w*
 ## Vim as pager for R
 
 ### Quick setup
@@ -690,8 +679,6 @@ that the file is open in a new split window, put in your `vimrc`:
 let R_routnotab = 1
 ```
 
-							  *R_indent_commented*
-						          *R_rcomment_string*
 ## Indent commented lines
 
 You can type `<LocalLeader> xx` to comment out a line or selected lines. If the
@@ -717,7 +704,6 @@ the value of `R_indent_commented` ("## " if 0 and "### " if 1; see
 |ft-r-indent|).
 
 
-								*R_notmuxconf*
 ## Tmux configuration (Linux/Unix only)
 
 
@@ -734,10 +720,6 @@ minimum configuration which will set the value of four environment variables
 required for the communication with R and then source your own configuration
 file (~/.tmux.conf).
 
-
-							  *R_rconsole_height*
-							  *R_rconsole_width*
-							  *R_min_editor_width*
 ## Control of R window
 
 When starting R, Neovim's buffer is split vertically if its width is larger
@@ -835,11 +817,6 @@ the plugin after `<LocalLeader> rg` if you put the following line in your
 let R_specialplot = 1
 ```
 
-
-							   *R_paragraph_begin*
-							   *R_parenblock*
-							   *R_bracketed_paste*
-							   *R_clear_console*
 ## Control how paragraphs and lines are sent
 
 By default, when you press `<LocalLeader> pp` Nvim-R sends all contiguous lines to
@@ -956,7 +933,6 @@ let R_cite_pattern = '\\\(cite\|bibentry\)\S*{'
 You do not need to set `R_cite_pattern` if you have already set the value of
 `LatexBox_cite_pattern`.
 
-							   *R_rmd_environment*
 ## Rmd environment
 
 When rendering an Rmd file, the code can be evaluated (and saved) in a
@@ -970,7 +946,6 @@ let R_rmd_environment = 'new.env()'
 ```
 
 
-							 *R_never_unmake_menu*
 ## Never unmake the R menu
 
 Use this option if you want that the "R" menu item in GVim is not deleted when
@@ -985,8 +960,6 @@ When this option is enabled all menu items are created regardless of the file
 type.
 
 
-							      *R_clear_line*
-							      *R_editing_mode*
 ## Clear R Console line before sending commands
 
 When one types `<C-a>` in the R Console the cursor goes to the beginning of the
@@ -1019,10 +992,6 @@ $else
 $endif
 ```
 
-
-							   *R_pdfviewer*
-							   *R_openpdf*
-							   *R_openhtml*
 ## Open PDF after processing rnoweb, rmd or rrst files~
 
 The plugin can automatically open the pdf file generated by pdflatex, after
@@ -1083,11 +1052,6 @@ your `vimrc`:
 let R_openhtml = 0
 ```
 
-
-							      *R_rrstcompiler*
-							      *R_strict_rst*
-							      *R_rst2pdfpath*
-							      *R_rst2pdfargs*
 ## Support to RreStructuredText file
 
 By default, Nvim-R sends the command `render_rst(strict=TRUE)` to R
@@ -1103,8 +1067,6 @@ application), R_rrstcompiler (the compiler argument to be passed to R
 function knit2pdf), and R_rst2pdfargs (further arguments to be passed
 to R function knit2pdf).
 
-
-							  *R_insert_mode_cmds*
 ## Allow R commands in insert mode
 
 Nvim-R commands are enabled for Normal mode, but most of them can also be
@@ -1123,8 +1085,6 @@ let R_insert_mode_cmds = 1
 See also: |Nvim-R-localleader|.
 
 
-								  *R_allnames*
-								  *R_rmhidden*
 ## Show/remove hidden objects
 
 Hidden objects are not included in the list of objects for omni completion. If
@@ -1147,7 +1107,6 @@ want to set CTRL-L to clear the screen, as explained at
 
 https://unix.stackexchange.com/questions/104094/is-there-any-way-to-enable-ctrll-to-clear-screen-when-set-o-vi-is-set
 
-								    *R_source*
 ## Source additional scripts
 
 This variable should contain a comma separated list of Vim scripts to be
@@ -1165,7 +1124,6 @@ Currently, there is only one script known to extend Nvim-R features:
    https://github.com/mllg/vim-devtools-plugin
 
 
-							       *R_non_r_compl*
 ## Completion of non R code
 
 Rnoweb~
@@ -1254,7 +1212,6 @@ autocmd FileType rmd let b:rplugin_non_r_omnifunc = "g:omnifunc=pandoc#completio
 Note: On Windows, Nvim-R's bibliographic completion works only with ascii letters.
 
 
-								      *R_wait*
 ## Time to wait for nvimcom loading
 
 Nvim-R asynchronously waits 60 seconds for the nvimcom package to be loaded
@@ -1266,7 +1223,6 @@ let R_wait = 100
 ```
 
 
-								*R_wait_reply*
 ## Time to wait for R reply
 
 By default Nvim-R waits 2 seconds for R to reply after a request for omni
@@ -1278,7 +1234,6 @@ let R_wait_reply = 5
 ```
 
 
-								   *R_nvim_wd*
 ## Start R in working directory of Vim
 
 When you are editing an R file (.R, .Rnw, .Rd, .Rmd, .Rrst) and start R, the R
@@ -1301,8 +1256,6 @@ let R_nvim_wd = -1
 ```
 
 
-							       *R_after_start*
-							     *R_after_ob_open*
 ## Commands to be executed after either R startup or Object Browser opening
 
 If you want that Vim executes either Vim or external commands right after R
@@ -1366,7 +1319,6 @@ let R_after_ob_open = [':tabnew %']
 ```
 
 
-								     *R_debug*
 ## Support for debugging functions
 
 Put the line below in your `vimrc` if do not want that the cursor jumps to the
@@ -1378,8 +1330,6 @@ let R_debug = 0
 ```
 
 
-							    *R_user_maps_only*
-							    *R_disable_cmds*
 ## Disable Nvim-R commands
 
 The Nvim-R sets many default key bindings.  The user can set custom
@@ -1401,8 +1351,6 @@ let R_disable_cmds = ['RSetwd', 'RDputObj']
 ```
 
 
-								  *R_tmpdir*
-								  *R_compldir*
 ## Temporary files directories
 
 You can change the directories where temporary files are created and
@@ -1423,15 +1371,10 @@ want to know what they are, while editing an R file, do in Normal mode:
 ```
 
 
-							      *R_remote_tmpdir*
-							      *R_nvimcom_home*
 ## Options for accessing Remote R from local Vim
 
 See |Nvim-R-remote|.
 
-							      *Nvim-R-df-view*
-							      *R_csv_app*
-							      *R_csv_delim*
 ## View a data.frame or matrix
 
 
@@ -1478,7 +1421,6 @@ The value of R_df_viewer is a string and the substring `%s` is replaced by the
 name of the object under the cursor.
 
 
-							      *Nvim-R-SyncTeX*
 ## SyncTeX support
 
 SyncTeX is a set of communication systems used by some PDF viewers and by some
