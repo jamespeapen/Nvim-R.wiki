@@ -1,81 +1,81 @@
 Option              | Description
 --------------------|--------------
 |[R_auto_start](#start-r-automatically)             |Start R automatically
-|[RR-built-in-terminal](#r-in-vim/neovim-built-in-terminal)     |Options to control Vim/Neovim's built-in terminal
-|[RR_external_term](#)         |Command to run R in an external terminal emulator
-|[RR_silent_term](#)           |Do not show terminal errors
-|[RR_set_home_env](#)          |Set the value of $HOME for R (Windows only)
-|[RR_save_win_pos](#)          |Save positions of R and GVim windows (Windows only)
-|[RR_arrange_windows](#)       |Restore positions of R and GVim windows (Windows only)
-|[RR_assign](#)                |Convert `_` into ` <- `
-|[RR_assign_map](#)            |Choose what to convert into ` <- `
-|[RR_rnowebchunk](#)           |Convert `<` into `<<>>=\n@` in Rnoweb files
-|[RR_rmdchunk](#)              |Convert grave accent chunk into delimiters in Rmd files
-|[RR_objbr_place](#)           |Placement of Object Browser
-|[RR_objbr_w](#)               |Initial width of Object Browser window
-|[RR_objbr_h](#)               |Initial height of Object Browser window
-|[RR_objbr_opendf](#)          |Display data.frames open in the Object Browser
-|[RR_objbr_openlist](#)        |Display lists open in the Object Browser
-|[RR_objbr_allnames](#)        |Display hidden objects in the Object Browser
-|[RR_nvimpager](#)             |Use Vim to see R documentation
-|[RR_open_example](#)          |Use Vim to display R examples
-|[RR_editor_w](#)              |Minimum width of R script buffer
-|[RR_help_w](#)                |Desired width of R documentation buffer
-|[RR_path](#)                  |Directory where R is
-|[RR_app, R_cmd](#)            |  Names of R applications
-|[RR_args](#)                  |Arguments to pass to R
-|[RR_start_libs](#)            |Objects for omnicompletion and syntax highlight
-|[RRout_more_colors](#)        |More syntax highlighting in R output
-|[RR_hi_fun](#)                |Highlight R functions
-|[RR_hi_fun_paren](#)          |Highlight R functions only if followed by a `(`
-|[RR_hi_fun_globenv](#)        |Highlight R functions from .GlobalEnv
-|[RR_routnotab](#)             |Show output of R CMD BATCH in new window
-|[RR_indent_commented](#)      |Indent lines commented with the \xx command
-|[RR_rcomment_string](#)       |String to comment code with \xx and \o
-|[RR_notmuxconf](#)            |Don't use a specially built Tmux config file
-|[RR_rconsole_height](#)       |Number of lines of R Console
-|[RR_rconsole_width](#)        |Number of columns of R Console
-|[RR_min_editor_width](#)      |Minimum number of columns of editor after R start
-|[RR_applescript](#)           |Use osascript in Mac OS X to run R.app
-|[RRStudio_cmd](#)             |Run RStudio instead of R.
-|[RR_listmethods](#)           |Do `nvim.list.args()` instead of `args()`
-|[RR_specialplot](#)           |Do `nvim.plot()` instead of `plot()`
-|[RR_paragraph_begin](#)       |Send paragraph from its beginning
-|[RR_parenblock](#)            |Send lines until closing parenthesis
-|[RR_bracketed_paste](#)       |Bracket R code in special escape sequences
-|[RR_clear_console](#)         |Send `<C-L>` to clear R's console
-|[RR_source_args](#)           |Arguments to R `source()` function
-|[RR_commented_lines](#)       |Include commented lines in code sent to `source()`
-|[RR_latexcmd](#)              |Command to run on .tex files
-|[RR_texerr](#)                |Show a summary of LaTeX errors after compilation
-|[RR_sweaveargs](#)            |Arguments do `Sweave()`
-|[RR_rmd_environment](#)       |Environment in which to save evaluated rmd code
-|[RR_never_unmake_menu](#)     |Do not unmake the menu when switching buffers
-|[RR_clear_line](#)            |Clear R Console line before sending a command
-|[RR_editing_mode](#)          |The mode defined in your `~/.inputrc`
-|[RR_pdfviewer](#)             |PDF application used to open PDF documents
-|[RR_openpdf](#)               |Open PDF after processing rnoweb file
-|[RR_openhtml](#)              |Open HTML after processing either Rrst or Rmd
-|[RR_strict_rst](#)            |Code style for generated rst files
-|[RR_insert_mode_cmds](#)      |Allow R commands in insert mode
-|[RR_allnames](#)              |Show names which begin with a dot
-|[RR_rmhidden](#)              |Remove hidden objects from R workspace
-|[RR_source](#)                |Source additional scripts
-|[RR_non_r_compl](#)           |Bibliography completion
-|[RR_wait](#)                  |Time to wait for nvimcom loading
-|[RR_wait_reply](#)            |Time to wait for R reply
-|[RR_nvim_wd](#)               |Start R in Vim's working directory
-|[RR_after_start](#)           |Commands to be executed after R startup
-|[RR_after_ob_open](#)         |Commands to be executed after the Object Browser opening
-|[RR_debug](#)                 |Support for debugging functions
-|[RR_user_maps_only](#)        |Only user specified key bindings
-|[RR_disable_cmds](#)          |List of commands to be disabled
-|[RR_tmpdir](#)                |Where temporary files are created
-|[RR_compldir](#)              |Where lists for omnicompletion are stored
-|[RR_remote_tmpdir](#)         |Mount point of remote temporary directory
-|[RR_nvimcom_home](#)          |Mount point of remote R library
-|[RNvim-R-df-view](#)          |Options for visualizing a data.frame or matrix
-|[RNvim-R-SyncTeX](#)          |Options for SyncTeX
+|[R-built-in-terminal](##r-in-vimneovim-built-in-terminal)     |Options to control Vim/Neovim's built-in terminal
+|[R_external_term](#)         |Command to run R in an external terminal emulator
+|[R_silent_term](#)           |Do not show terminal errors
+|[R_set_home_env](#)          |Set the value of $HOME for R (Windows only)
+|[R_save_win_pos](#)          |Save positions of R and GVim windows (Windows only)
+|[R_arrange_windows](#)       |Restore positions of R and GVim windows (Windows only)
+|[R_assign](#)                |Convert `_` into ` <- `
+|[R_assign_map](#)            |Choose what to convert into ` <- `
+|[R_rnowebchunk](#)           |Convert `<` into `<<>>=\n@` in Rnoweb files
+|[R_rmdchunk](#)              |Convert grave accent chunk into delimiters in Rmd files
+|[R_objbr_place](#)           |Placement of Object Browser
+|[R_objbr_w](#)               |Initial width of Object Browser window
+|[R_objbr_h](#)               |Initial height of Object Browser window
+|[R_objbr_opendf](#)          |Display data.frames open in the Object Browser
+|[R_objbr_openlist](#)        |Display lists open in the Object Browser
+|[R_objbr_allnames](#)        |Display hidden objects in the Object Browser
+|[R_nvimpager](#)             |Use Vim to see R documentation
+|[R_open_example](#)          |Use Vim to display R examples
+|[R_editor_w](#)              |Minimum width of R script buffer
+|[R_help_w](#)                |Desired width of R documentation buffer
+|[R_path](#)                  |Directory where R is
+|[R_app, R_cmd](#)            |  Names of R applications
+|[R_args](#)                  |Arguments to pass to R
+|[R_start_libs](#)            |Objects for omnicompletion and syntax highlight
+|[Rout_more_colors](#)        |More syntax highlighting in R output
+|[R_hi_fun](#)                |Highlight R functions
+|[R_hi_fun_paren](#)          |Highlight R functions only if followed by a `(`
+|[R_hi_fun_globenv](#)        |Highlight R functions from .GlobalEnv
+|[R_routnotab](#)             |Show output of R CMD BATCH in new window
+|[R_indent_commented](#)      |Indent lines commented with the \xx command
+|[R_rcomment_string](#)       |String to comment code with \xx and \o
+|[R_notmuxconf](#)            |Don't use a specially built Tmux config file
+|[R_rconsole_height](#)       |Number of lines of R Console
+|[R_rconsole_width](#)        |Number of columns of R Console
+|[R_min_editor_width](#)      |Minimum number of columns of editor after R start
+|[R_applescript](#)           |Use osascript in Mac OS X to run R.app
+|[RStudio_cmd](#)             |Run RStudio instead of R.
+|[R_listmethods](#)           |Do `nvim.list.args()` instead of `args()`
+|[R_specialplot](#)           |Do `nvim.plot()` instead of `plot()`
+|[R_paragraph_begin](#)       |Send paragraph from its beginning
+|[R_parenblock](#)            |Send lines until closing parenthesis
+|[R_bracketed_paste](#)       |Bracket R code in special escape sequences
+|[R_clear_console](#)         |Send `<C-L>` to clear R's console
+|[R_source_args](#)           |Arguments to R `source()` function
+|[R_commented_lines](#)       |Include commented lines in code sent to `source()`
+|[R_latexcmd](#)              |Command to run on .tex files
+|[R_texerr](#)                |Show a summary of LaTeX errors after compilation
+|[R_sweaveargs](#)            |Arguments do `Sweave()`
+|[R_rmd_environment](#)       |Environment in which to save evaluated rmd code
+|[R_never_unmake_menu](#)     |Do not unmake the menu when switching buffers
+|[R_clear_line](#)            |Clear R Console line before sending a command
+|[R_editing_mode](#)          |The mode defined in your `~/.inputrc`
+|[R_pdfviewer](#)             |PDF application used to open PDF documents
+|[R_openpdf](#)               |Open PDF after processing rnoweb file
+|[R_openhtml](#)              |Open HTML after processing either Rrst or Rmd
+|[R_strict_rst](#)            |Code style for generated rst files
+|[R_insert_mode_cmds](#)      |Allow R commands in insert mode
+|[R_allnames](#)              |Show names which begin with a dot
+|[R_rmhidden](#)              |Remove hidden objects from R workspace
+|[R_source](#)                |Source additional scripts
+|[R_non_r_compl](#)           |Bibliography completion
+|[R_wait](#)                  |Time to wait for nvimcom loading
+|[R_wait_reply](#)            |Time to wait for R reply
+|[R_nvim_wd](#)               |Start R in Vim's working directory
+|[R_after_start](#)           |Commands to be executed after R startup
+|[R_after_ob_open](#)         |Commands to be executed after the Object Browser opening
+|[R_debug](#)                 |Support for debugging functions
+|[R_user_maps_only](#)        |Only user specified key bindings
+|[R_disable_cmds](#)          |List of commands to be disabled
+|[R_tmpdir](#)                |Where temporary files are created
+|[R_compldir](#)              |Where lists for omnicompletion are stored
+|[R_remote_tmpdir](#)         |Mount point of remote temporary directory
+|[R_nvimcom_home](#)          |Mount point of remote R library
+|[Nvim-R-df-view](#)          |Options for visualizing a data.frame or matrix
+|[Nvim-R-SyncTeX](#)          |Options for SyncTeX
 
 
 ## Start R automatically
