@@ -25,10 +25,10 @@ Option              | Description
 |[R_app, R_cmd](#r-path-and-application-names)            |  Names of R applications
 |[R_args](#arguments-to-r)                  |Arguments to pass to R
 |[R_start_libs](#omnicompletion-and-syntax-highlighting)            |Objects for omnicompletion and syntax highlight
-|[Rout_more_colors](#rout-more-colors)        |More syntax highlighting in R output
-|[R_hi_fun](#r-hi-fun)                |Highlight R functions
-|[R_hi_fun_paren](#r-hi-fun-paren)          |Highlight R functions only if followed by a `(`
-|[R_hi_fun_globenv](#r-hi-fun-glovenv)        |Highlight R functions from .GlobalEnv
+|[Rout_more_colors](#rout_more_colors)        |More syntax highlighting in R output
+|[R_hi_fun](#r_hi_fun)                |Highlight R functions
+|[R_hi_fun_paren](#r_hi_fun_paren)          |Highlight R functions only if followed by a `(`
+|[R_hi_fun_globenv](#r_hi_fun_glovenv)        |Highlight R functions from .GlobalEnv
 |[R_routnotab](#)             |Show output of R CMD BATCH in new window
 |[R_indent_commented](#)      |Indent lines commented with the \xx command
 |[R_rcomment_string](#)       |String to comment code with \xx and \o
