@@ -1,34 +1,34 @@
 Option              | Description
 --------------------|--------------
 |[R_auto_start](#start-r-automatically)             |Start R automatically
-|[R-built-in-terminal](##r-in-vimneovim-built-in-terminal)     |Options to control Vim/Neovim's built-in terminal
-|[R_external_term](#)         |Command to run R in an external terminal emulator
-|[R_silent_term](#)           |Do not show terminal errors
-|[R_set_home_env](#)          |Set the value of $HOME for R (Windows only)
-|[R_save_win_pos](#)          |Save positions of R and GVim windows (Windows only)
-|[R_arrange_windows](#)       |Restore positions of R and GVim windows (Windows only)
-|[R_assign](#)                |Convert `_` into ` <- `
-|[R_assign_map](#)            |Choose what to convert into ` <- `
-|[R_rnowebchunk](#)           |Convert `<` into `<<>>=\n@` in Rnoweb files
-|[R_rmdchunk](#)              |Convert grave accent chunk into delimiters in Rmd files
-|[R_objbr_place](#)           |Placement of Object Browser
-|[R_objbr_w](#)               |Initial width of Object Browser window
-|[R_objbr_h](#)               |Initial height of Object Browser window
-|[R_objbr_opendf](#)          |Display data.frames open in the Object Browser
-|[R_objbr_openlist](#)        |Display lists open in the Object Browser
-|[R_objbr_allnames](#)        |Display hidden objects in the Object Browser
-|[R_nvimpager](#)             |Use Vim to see R documentation
-|[R_open_example](#)          |Use Vim to display R examples
-|[R_editor_w](#)              |Minimum width of R script buffer
-|[R_help_w](#)                |Desired width of R documentation buffer
-|[R_path](#)                  |Directory where R is
-|[R_app, R_cmd](#)            |  Names of R applications
-|[R_args](#)                  |Arguments to pass to R
-|[R_start_libs](#)            |Objects for omnicompletion and syntax highlight
-|[Rout_more_colors](#)        |More syntax highlighting in R output
-|[R_hi_fun](#)                |Highlight R functions
-|[R_hi_fun_paren](#)          |Highlight R functions only if followed by a `(`
-|[R_hi_fun_globenv](#)        |Highlight R functions from .GlobalEnv
+|[R-built-in-terminal](#r-in-vimneovim-built-in-terminal)     |Options to control Vim/Neovim's built-in terminal
+|[R_external_term](#terminal-emulator-linuxunix-only)         |Command to run R in an external terminal emulator
+|[R_silent_term](#terminal-emulator-linuxunix-only)           |Do not show terminal errors
+|[R_set_home_env](#windows-specific-options)          |Set the value of $HOME for R (Windows only)
+|[R_save_win_pos](#windows-specific-options)          |Save positions of R and GVim windows (Windows only)
+|[R_arrange_windows](#windows-specific-options)       |Restore positions of R and GVim windows (Windows only)
+|[R_assign](#assignment-operator-and-rnoweb-completion-of-code-block)                |Convert `_` into ` <- `
+|[R_assign_map](#assignment-operator-and-rnoweb-completion-of-code-block)            |Choose what to convert into ` <- `
+|[R_rnowebchunk](#assignment-operator-and-rnoweb-completion-of-code-block)           |Convert `<` into `<<>>=\n@` in Rnoweb files
+|[R_rmdchunk](#assignment-operator-and-rnoweb-completion-of-code-block)              |Convert grave accent chunk into delimiters in Rmd files
+|[R_objbr_place](#object-browser-options)           |Placement of Object Browser
+|[R_objbr_w](#object-browser-options)               |Initial width of Object Browser window
+|[R_objbr_h](#object-browser-options)               |Initial height of Object Browser window
+|[R_objbr_opendf](#object-browser-options)          |Display data.frames open in the Object Browser
+|[R_objbr_openlist](#object-browser-options)        |Display lists open in the Object Browser
+|[R_objbr_allnames](#object-browser-options)        |Display hidden objects in the Object Browser
+|[R_nvimpager](#vim-as-pager-for-r)             |Use Vim to see R documentation
+|[R_open_example](#vim-as-pager-for-r)          |Use Vim to display R examples
+|[R_editor_w](#vim-as-pager-for-r)              |Minimum width of R script buffer
+|[R_help_w](#vim-as-pager-for-r)                |Desired width of R documentation buffer
+|[R_path](#r-path-and-application-names)                  |Directory where R is
+|[R_app, R_cmd](#r-path-and-application-names)            |  Names of R applications
+|[R_args](#arguments-to-r)                  |Arguments to pass to R
+|[R_start_libs](#omnicompletion-and-syntax-highlighting)            |Objects for omnicompletion and syntax highlight
+|[Rout_more_colors](#rout-more-colors)        |More syntax highlighting in R output
+|[R_hi_fun](#r-hi-fun)                |Highlight R functions
+|[R_hi_fun_paren](#r-hi-fun-paren)          |Highlight R functions only if followed by a `(`
+|[R_hi_fun_globenv](#r-hi-fun-glovenv)        |Highlight R functions from .GlobalEnv
 |[R_routnotab](#)             |Show output of R CMD BATCH in new window
 |[R_indent_commented](#)      |Indent lines commented with the \xx command
 |[R_rcomment_string](#)       |String to comment code with \xx and \o
@@ -591,7 +591,8 @@ let R_start_libs = 'base,stats,graphics,grDevices,utils,methods'
 ```
 
 
-							    *Rout_more_colors*
+### `Rout_more_colors`
+
 By default, the R commands in .Rout files are highlighted with the color of
 comments, and only the output of commands has some of its elements highlighted
 (numbers, strings, index of vectors, warnings and errors).
@@ -613,7 +614,7 @@ let g:Rout_prompt_str = '» '
 let g:Rout_continue_str = '… '
 ```
 
-							    *R_hi_fun_paren*
+### `R_hi_fun_paren`
 By default, Nvim-R highlights the names of R functions even if they are not
 followed by a parenthesis. If you prefer to highlight R functions only if
 the `(` is typed, put in your `vimrc`:
@@ -625,7 +626,7 @@ let R_hi_fun_paren = 1
 Note: The syntax highlighting is slower when `R_hi_fun_paren` is 1, and,
 depending on your system configuration, the slowness might be noticeable.
 
-							    *R_hi_fun_globenv*
+### `R_hi_fun_globenv`
 By default, functions from `.GlobalEnv` and other environments in the
 `search()` path whose names do not start with `"package:"` are not immediately
 highlighted to avoid the need of nvimcom saving a temporary file with the list
@@ -652,7 +653,8 @@ command for them in your `vimrc`, as in the example below:
 hi rGlobEnvFun ctermfg=117 guifg=#87d7ff cterm=italic gui=italic
 ```
 
-								    *R_hi_fun*
+### `R_hi_fun`
+
 If you prefer to completely disable the syntax highlighting of R functions put
 in your `vimrc`:
 
