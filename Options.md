@@ -119,9 +119,11 @@ edited in a new tab when `R_esc_term` = 1 (the default value).
 Neovim does not close its built-in terminal emulator when the application
 running in it quits, but Nvim-R does close it for you. If you rather prefer
 that the terminal remains open after R quits, put in your `vimrc`:
->
-   let R_close_term = 0
->
+
+```vim
+let R_close_term = 0
+```
+
 Neovim stops automatically scrolling the R Console if you move the cursor to
 any line that is not the last one. This emulates the behavior of other
 terminal emulator, but considering that (1) R only outputs something after we
@@ -218,7 +220,7 @@ Tips:
 autocmd TermOpen * setlocal nonumber
 ```
 
-    or in your `vimrc`:
+or in your `vimrc`:
 
 ```vim
 autocmd TerminalOpen * setlocal nonumber
