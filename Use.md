@@ -198,7 +198,7 @@ object. For example, if you run the code below and, then, press
 plugin will show different help documents and print different function methods
 in each case:
 
-```{r}
+```r
 y <- rnorm(100)
 x <- rnorm(100)
 m <- lm(y ~ x)
@@ -210,7 +210,7 @@ Nvim-R will not check the class of the first object if the `=` operator is
 present. For example, in the two cases below you would get the generic help
 for `summary`:
 
-```{r}
+```r
 summary(object = x)
 summary(object = m)
 ```
@@ -266,7 +266,7 @@ in Vim:
 ```
 The output inserted by `:Rinsert` is limited to 5012 characters.
 
-**`Rformat**
+**`Rformat`**
 
 The command `:Rformat` calls the function `tidy_source()` of formatR package
 to format either the entire buffer or the selected lines. The value of the
@@ -293,7 +293,7 @@ Go to the previous chunk of R code:
 ```
 
 You can also press `<LocalLeader> gt` to go the corresponding line in the
-generated .tex file (if SyncTeX is enabled).
+generated `.tex` file (if SyncTeX is enabled).
 
 The commands `<LocalLeader> cc`, `ce`, `cd` and `ca` send the current chunk of R code
 to R Console. The command `<LocalLeader> ch` sends the R code from the first
@@ -363,7 +363,7 @@ In the `.GlobalEnv` view, if a `data.frame` column has the attribute "label", it
 will also be displayed. For instance, the code below would make the Object
 Browser display the variable labels of an imported SPSS dataset:
 
-```{r}
+```r
 library(foreign)
 d <- read.spss("/path/to/spss/dataset.sav", to.data.frame = TRUE)
 vlabs <- attr(d, "variable.labels")
@@ -383,20 +383,20 @@ color defined by the PreProc highlighting group. The other objects have
 their colors defined by the return value of some R functions. Each line in the
 table below shows a highlighting group and the corresponding type of R object:
 
-Highlighting Group      |   Object type
-------------------------|-----------------------
-	 PreProc	        |   libraries
-	 Include	        |   environment
-	 Number		        |   numeric
-	 String		        |   character
-	 Special	        |   factor
-	 Boolean	        |   logical
-	 Type		        |   data.frame
-	 StorageClass       |   list
-	 Structure	        |   s4
-	 Function	        |   function
-	 Statement	        |   control flow (for, while, break, etc)
-	 Comment	        |   promise (lazy load object)
+Highlighting Group  |   Object type
+--------------------|-----------------------
+PreProc	            |   libraries
+Include	            |   environment
+Number		        |   numeric
+String		        |   character
+Special	            |   factor
+Boolean	            |   logical
+Type		        |   data.frame
+StorageClass        |   list
+Structure	        |   s4
+Function	        |   function
+Statement	        |   control flow (for, while, break, etc)
+Comment	            |   promise (lazy load object)
 
 One limitation of the Object Browser is that objects made available by the
 command `data()` are only links to the actual objects (promises of lazily
@@ -406,8 +406,8 @@ the GlobalEnv view. The same problem happens when the `knitr` option
 in the Object Browser, it will be actually loaded by the command (ran in the
 background):
 
-```{r}
-   obj <- obj
+```r
+obj <- obj
 ```
 
 Notes:
@@ -435,7 +435,7 @@ which can be changed by setting the value of `r_indent_comment_column`, as
 below:
 
 ```
-   let r_indent_comment_column = 20
+let r_indent_comment_column = 20
 ```
 
 If the line is longer than 38 characters, the comment will start two columns
@@ -450,7 +450,7 @@ you can add the following line to your `vimrc` if you want the comment string
 being added after <Enter>:
 
 ```
-   autocmd FileType r setlocal formatoptions-=t formatoptions+=croql
+autocmd FileType r setlocal formatoptions-=t formatoptions+=croql
 ```
 
 Tip: You can use Vim substitution command `:%s/#.*//` to delete all comments
@@ -509,25 +509,25 @@ add the line `browser()` to the function at the line where the debugging
 session should start. Example:
 
 ```
-   add.one <- function(x){
-       y <- x + 1
-       browser()
-       print(y)
-       return(invisible(NULL))
-   }
+add.one <- function(x){
+   y <- x + 1
+   browser()
+   print(y)
+   return(invisible(NULL))
+}
 ```
 
 If you want a conditional breakpoint, you should call the `browser()` command
 only if a condition is satisfied. Example:
 
 ```
-   add.one <- function(x){
-       y <- x + 1
-       if(x > 9)
-	   browser()
-       print(y)
-       return(invisible(NULL))
-   }
+add.one <- function(x){
+    y <- x + 1
+    if(x > 9)
+ browser()
+    print(y)
+    return(invisible(NULL))
+}
 ```
 
 One limitation is that Nvim-R also does not help you setting breakpoints.
@@ -546,5 +546,5 @@ defined by your colorscheme, but you can change them in your `vimrc` (see
 `cterm-colors` and `gui-colors`). Example:
 
 ```
-   hi QuickFixLine ctermfg=231 ctermbg=23 guifg=white guibg=#005f5f
+hi QuickFixLine ctermfg=231 ctermbg=23 guifg=white guibg=#005f5f
 ```
