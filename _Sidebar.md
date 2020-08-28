@@ -1,8 +1,8 @@
  - [Overview](Home#overview)
 
- -[Main Features](Home#main-features)
+ - [Main Features](Home#main-features)
 
- -[Installation](Installation)
+ - [Installation](Installation)
    - [Installation of dependencies](Installation#installation-of-dependencies)
    - [Installation of the plugin](Installation#installation-of-the-plugin)
    - [Troubleshooting](Installation#troubleshooting)
