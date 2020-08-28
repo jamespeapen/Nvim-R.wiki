@@ -61,7 +61,3 @@ client-server manually, but it is not practical to do so.
 
 Please see the explanation on the communication between Vim and R at the end
 of the [README](https://github.com/jalvesaq/Nvim-R/blob/master/README.md).
-
-
-
-==============================================================================
