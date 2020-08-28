@@ -36,8 +36,8 @@ Option                                                                          
 |[R_rconsole_height](#control-of-r-window)                                      |Number of lines of R Console
 |[R_rconsole_width](#control-of-r-window)                                       |Number of columns of R Console
 |[R_min_editor_width](#control-of-r-window)                                     |Minimum number of columns of editor after R start
-|[R_applescript](#integration-with-rapps-os-x-only-and-rstudio)                 |Use osascript in Mac OS X to run R.app
-|[RStudio_cmd](#integration-with-rapps-os-x-only-and-rstudio)                   |Run RStudio instead of R.
+|[R_applescript](#integration-with-rapp-os-x-only-and-rstudio)                 |Use osascript in Mac OS X to run R.app
+|[RStudio_cmd](#integration-with-rapp-os-x-only-and-rstudio)                   |Run RStudio instead of R.
 |[R_listmethods](#special-r-functions)                                          |Do `nvim.list.args()` instead of `args()`
 |[R_specialplot](#special-r-functions)                                          |Do `nvim.plot()` instead of `plot()`
 |[R_paragraph_begin](#control-how-paragraphs-and-lines-are-sent)                |Send paragraph from its beginning
