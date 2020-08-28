@@ -44,10 +44,23 @@ Vim through the `<LocalLeader> rf` command because the plugin was designed to
 connect each Vim instance with its own R instance.
 
 If you start R before Vim, it will not inherit the environment
-variables `R_DEFAULT_PACKAGES`, `NVIMR_TMPDIR`, `NVIMR_COMPLDIR`, `NVIMR_ID`, and `NVIMR_SECRET` from Vim . The first one induces R to load `nvimcom`; the second variable is the path used by the R package `nvimcom` to save temporary files used by Nvim-R to: perform omnicompletion, show R documentation in a Vim buffer, and update the Object Browser. The two last ones are used by Nvim-R and by `nvimcom` to know that the connections are valid. Unless you are running R in a Neovim's built-in terminal (which is the default on Unix), if you use Vim to start R, but then close Vim, some variables will become outdated. Additionally, Nvim-R sets the value of its internal variable `SendCmdToR` from `SendCmdToR_fake` to the appropriate value when R is successfully started. It is possible to set the values of all those variables and start the TCP client-server manually, but it is not practical to do so.
+variables `R_DEFAULT_PACKAGES`, `NVIMR_TMPDIR`, `NVIMR_COMPLDIR`, `NVIMR_ID`, 
+and `NVIMR_SECRET` from Vim . 
+
+`R_DEFAULT_PACKAGES` induces R to load `nvimcom`; `NVIMR_TMPDIR` is the path
+used by the R package `nvimcom` to save temporary files used by Nvim-R to: 
+perform omnicompletion, show R documentation in a Vim buffer, and update 
+the Object Browser. The two last ones are used by Nvim-R and by `nvimcom`
+to know that the connections are valid. Unless you are running R in a 
+Neovim's built-in terminal (which is the default on Unix), if you use Vim
+to start R, but then close Vim, some variables will become outdated. 
+Additionally, Nvim-R sets the value of its internal variable `SendCmdToR` 
+from `SendCmdToR_fake` to the appropriate value when R is successfully started.
+It is possible to set the values of all those variables and start the TCP 
+client-server manually, but it is not practical to do so.
 
 Please see the explanation on the communication between Vim and R at the end
-of the [README](https://github.com/jalvesaq/Nvim-R/blob/master/README.md)converted bugs page to markdown.
+of the [README](https://github.com/jalvesaq/Nvim-R/blob/master/README.md).
 
 
 
