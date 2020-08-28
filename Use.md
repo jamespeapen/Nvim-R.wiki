@@ -144,17 +144,12 @@ Please see |Nvim-R-key-bindings| to learn how to customize the key bindings
 without editing the plugin directly.
 
 The plugin commands that send code to R Console are the most commonly used. If
-the code to be sent to R has a single line it is sent directly to R Console.
+the code to be sent to R has a single line it is sent directly to the R Console.
 If it has more than one line (a selection of lines, a block of lines between
 two marks, a paragraph etc) the lines are written to a file and the plugin
-sends to R the command to source the file. To send to R Console the line
-currently under the cursor you should type `<LocalLeader>`d. If you want to see
-what lines are being sourced when sending a selection of lines, you can use
-either `<LocalLeader> se` or `<LocalLeader> sa` instead of `<LocalLeader>ss`. The
-`<LocalLeader> m{motion}` command sends the lines from the motion command that
-follows `<LocalLeader> m`, e.g. <LocalLeader>m} (from the current line to the end
-of paragraph) or `<LocalLeader> m3j` (the next 3 lines including the current
-line).
+sends R the command to source the file. 
+
+To send  the line currently under the cursor to the R Console you should type `<LocalLeader>`d. If you want to see what lines are being sourced when sending a selection of lines, you can use either `<LocalLeader> se` or `<LocalLeader> sa` instead of `<LocalLeader>ss`. The `<LocalLeader> m{motion}` command sends the lines from the motion command that follows `<LocalLeader> m`, e.g. <LocalLeader>m} (from the current line to the end of paragraph) or `<LocalLeader> m3j` (the next 3 lines including the current line).
 
 You can also use the command `:RSend` to type and, then, send a line of code
 to R. If you use this command frequently, you may consider creating a map for
