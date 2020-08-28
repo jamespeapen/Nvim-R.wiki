@@ -43,7 +43,7 @@ Option              | Description
 |R_paragraph_begin  |Send paragraph from its beginning
 |R_parenblock       |Send lines until closing parenthesis
 |R_bracketed_paste  |Bracket R code in special escape sequences
-|R_clear_console    |Send <C-L> to clear R's console
+|R_clear_console    |Send `<C-L>` to clear R's console
 |R_source_args      |Arguments to R `source()` function
 |R_commented_lines  |Include commented lines in code sent to `source()`
 |R_latexcmd         |Command to run on .tex files
@@ -97,7 +97,7 @@ let R_auto_start = 2
 
 ## R in Vim/Neovim built-in terminal~
 							       *R_esc_term*
-By default, R runs in a Vim/Neovim buffer created with the command |:term|,
+By default, R runs in a Vim/Neovim buffer created with the command `:term`,
 and the <Esc> key is mapped to stop the Terminal mode and go to Normal mode.
 In Terminal mode, What you type is passed directly to R while in Normal mode
 Vim's navigation commands work as usual (see |motion.txt|).
@@ -109,7 +109,7 @@ If you need the <Esc> key in R, for example if you want to use `vi`, `vim` or
 let R_esc_term = 0
 ```
 
-Then, you will have to press the default <C-\><C-N> to go from Terminal to
+Then, you will have to press the default `<C-\><C-N>` to go from Terminal to
 Normal mode.
 
 Nvim-R sets the option "editor" to a function that makes the object to be
@@ -135,7 +135,7 @@ sending a command to it, forcing the auto scrolling of the terminal.
 If you are using Neovim < 0.4.0, Nvim-R will enter the R Console to be able to
 move the cursor to its last line. This will trigger an auto command that
 relies on the cursor moving to the terminal window. If you have defined such
-auto command, you will may want to put the line below in your |init.vim| to
+auto command, you will may want to put the line below in your `init.vim` to
 disable the auto scrolling of the terminal:
 
 ```vim
@@ -214,7 +214,7 @@ Tips:
     complete description of commands.
 
   - If you have set the option 'number' and want to disable it just for the
-    built-in terminal emulator, put in your |init.vim|:
+    built-in terminal emulator, put in your `init.vim`:
 
 ```vim
 autocmd TermOpen * setlocal nonumber
@@ -226,7 +226,7 @@ or in your `vimrc`:
 autocmd TerminalOpen * setlocal nonumber
 ```
 
-  - If you want to press `gz` in Normal mode to emulate the <C-a>z Tmux
+  - If you want to press `gz` in Normal mode to emulate the `<C-a>z` Tmux
     command (zoom Window), put the following in your `vimrc`:
 
 ```vim
@@ -367,7 +367,7 @@ let R_rmdchunk = 0
 ```
 
 While editing R code, `_` is replaced with `<-`. If you want to bind other
-keys to be replaced by `<-`, set the value of |R_assign_map| in your
+keys to be replaced by `<-`, set the value of `R_assign_map` in your
 `vimrc`, as in the example below which emulates RStudio behavior (may only
 work on GVim):
 
@@ -385,7 +385,7 @@ let R_assign_map = '<M-->'
 
 where `^[` is obtained by pressing CTRL-V CTRL-[ in Insert mode.
 
-Note: You can't map <C-=>, as StatET does because in Vim only alphabetic
+Note: You can't map `<C-=>`, as StatET does because in Vim only alphabetic
 letters can be mapped in combination with the CTRL key.
 
 To completely disable this feature, put in your `vimrc`:
@@ -425,7 +425,7 @@ let R_objbr_place = 'RIGHT'
 
 
 The minimum width of the Object Browser window is 9 columns. You can change
-the object browser's default width by setting the value of |R_objbr_w| in your
+the object browser's default width by setting the value of `R_objbr_w` in your
 `vimrc`, as below:
 
 ```vim
@@ -565,13 +565,13 @@ in your system, you should set the value of `R_cmd` in your `vimrc`.
 ## Arguments to R~
 
 Set this option in your `vimrc` if you want to pass command line arguments to
-R at the startup. The value of this variable must be a |List|. Example:
+R at the startup. The value of this variable must be a `List`. Example:
 
 ```vim
 let R_args = ['--no-save', '--quiet']
 ```
 
-On Linux, there is no default value for |R_args|. On Windows, the default
+On Linux, there is no default value for `R_args`. On Windows, the default
 value is `['--sdi']`, but you may change it to `['--mdi']` if you do not like
 the SDI style of the graphical user interface.
 
@@ -666,7 +666,7 @@ change the highlighting of the text describing the object whose name is being
 completed, the line separating the description from either the function
 arguments or the object summary, and, when completing a function argument, the
 name of the argument, choose what highlighting groups you want to use (see
-|highlight-groups| )and put in your |init.vim| lines as in the example:
+|highlight-groups| )and put in your `init.vim` lines as in the example:
 
 ```vim
 hi def link previewDescr Title
@@ -785,7 +785,7 @@ and 'nosplitbelow' if you wanted it above the R script.
 
 Note: If running R in a Neovim buffer, the number of lines and columns will
 automatically change if you switch between horizontal and vertical splits (see
-|CTRL-W_K| and |CTRL-W_H|). You may request Neovim to try to keep the minimum
+`CTRL-W_K` and `CTRL-W_H`). You may request Neovim to try to keep the minimum
 width and height of a specific window by setting the options 'winwidth' and
 'winheight'. So, if the window is split horizontally and you want a small R
 Console window, you should set a large value for 'winheight' in the script
@@ -867,7 +867,7 @@ useful when you are using a version of R which is compiled against readline
 let R_bracketed_paste = 1
 ```
 
-Some versions of R's console interpret <C-L> as a command to clear the console
+Some versions of R's console interpret `<C-L>` as a command to clear the console
 while others have no command to clear the console. You should set the value of
 `R_clear_console`  as `0` if you see `^L` printed in the R's console after
 `<LocalLeader> rm`:
@@ -889,7 +889,7 @@ By default, R's `source()` is called with the arguments `print.eval=TRUE` and
 too because it is run inside another function the. But you can either add or
 change the arguments passed to it. Examples:
 
-```>vim
+```vim
 let R_source_args = 'echo = TRUE'
 let R_source_args = 'print.eval = FALSE, echo = TRUE, spaced = TRUE'
 ```
@@ -987,10 +987,10 @@ type.
 							      *R_editing_mode*
 ## Clear R Console line before sending commands
 
-When one types <C-a> in the R Console the cursor goes to the beginning of the
-line and when one types <C-k> the characters to the right of the cursor are
+When one types `<C-a>` in the R Console the cursor goes to the beginning of the
+line and when one types `<C-k>` the characters to the right of the cursor are
 deleted. This is useful to avoid characters left on the R Console being mixed
-with commands sent by Vim. Nvim-R will add <C-a><C-k> to every command if you
+with commands sent by Vim. Nvim-R will add `<C-a><C-k>` to every command if you
 put in your `vimrc`:
 
 ```vim
@@ -998,7 +998,7 @@ let R_clear_line = 1
 ```
 
 Nvim-R reads your `~/.inputrc` and, if it finds the string "set editing-mode
-vi" it will send to R <Esc>0Da instead of <C-a><C-k>. If Nvim-R fails to
+vi" it will send to R <Esc>0Da instead of `<C-a><C-k>`. If Nvim-R fails to
 detect that R is running in vi editing mode, you have to put this line in your
 `vimrc`:
 
@@ -1025,7 +1025,7 @@ $endif
 
 The plugin can automatically open the pdf file generated by pdflatex, after
 either `Sweave()` or `knit()`. This behavior is controlled by the variable
-|R_openpdf| whose value may be 0 (do not open the pdf), 1 (open only
+`R_openpdf` whose value may be 0 (do not open the pdf), 1 (open only
 the first time that pdflatex is called) or a number higher than 1 (always
 open the pdf). For example, if you want that the pdf application is started
 automatically but do not want the terminal (or GVim) losing focus every time
@@ -1241,7 +1241,7 @@ from vim-pandoc or LaTeX-Box
 
 If you want a different function for completion of non R code, you should not
 set the value 'omnifunc' in your `vimrc` because you would lose the completion
-of R objects. It is better to use an |autocmd| to set the value of buffer the
+of R objects. It is better to use an `autocmd` to set the value of buffer the
 variable `b:rplugin_non_r_omnifunc`. Examples:
 
 ```vim
