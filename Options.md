@@ -270,15 +270,15 @@ make Nvim-R to run `Rgui.exe`, and not really a terminal emulator.
 On Linux, the complete command for running the terminal is predefined for the
 following options:
 
-    1. gnome-terminal,
-    2. konsole,
-    3. xfce4-terminal,
-    4. Eterm,
-    5. (u)rxvt,
-    6. aterm,
-    7. roxterm,
-    8. lxterminal
-    9. xterm.
+ 1. gnome-terminal,
+ 2. konsole,
+ 3. xfce4-terminal,
+ 4. Eterm,
+ 5. (u)rxvt,
+ 6. aterm,
+ 7. roxterm,
+ 8. lxterminal
+ 9. xterm.
 
 The plugin runs the first terminal emulator that it finds from the above
 list. If your favorite terminal emulator is not selected, you may define it in
@@ -459,8 +459,6 @@ respectively, `data.frames` and `lists`. The options are ignored for
 `data.frames` and `lists` of libraries which are always started closed.
 
 
-
-------------------------------------------------------------------------------
 							      *R_open_example*
 							      *R_nvimpager*
 							      *R_editor_w*
@@ -488,7 +486,6 @@ changed to a suitable value if it is set to "no" after Vim startup.
 If you want to see R documentation in Vim, but are not satisfied with the
 way it works, please, read the subsection 6.6.2 below.
 
-------------------------------------------------------------------------------
 ### Details and other options:~
 
 The plugin key bindings will remain active in the documentation buffer, and,
@@ -691,8 +688,6 @@ that the file is open in a new split window, put in your `vimrc`:
 let R_routnotab = 1
 ```
 
-
-------------------------------------------------------------------------------
 							  *R_indent_commented*
 						          *R_rcomment_string*
 ## Indent commented lines
@@ -720,7 +715,6 @@ the value of `R_indent_commented` ("## " if 0 and "### " if 1; see
 |ft-r-indent|).
 
 
-------------------------------------------------------------------------------
 								*R_notmuxconf*
 ## Tmux configuration (Linux/Unix only)
 
@@ -739,7 +733,6 @@ required for the communication with R and then source your own configuration
 file (~/.tmux.conf).
 
 
-------------------------------------------------------------------------------
 							  *R_rconsole_height*
 							  *R_rconsole_width*
 							  *R_min_editor_width*
@@ -841,7 +834,6 @@ let R_specialplot = 1
 ```
 
 
-------------------------------------------------------------------------------
 							   *R_paragraph_begin*
 							   *R_parenblock*
 							   *R_bracketed_paste*
@@ -962,7 +954,6 @@ let R_cite_pattern = '\\\(cite\|bibentry\)\S*{'
 You do not need to set `R_cite_pattern` if you have already set the value of
 `LatexBox_cite_pattern`.
 
-------------------------------------------------------------------------------
 							   *R_rmd_environment*
 ## Rmd environment
 
@@ -977,7 +968,6 @@ let R_rmd_environment = 'new.env()'
 ```
 
 
-------------------------------------------------------------------------------
 							 *R_never_unmake_menu*
 ## Never unmake the R menu
 
@@ -993,7 +983,6 @@ When this option is enabled all menu items are created regardless of the file
 type.
 
 
-------------------------------------------------------------------------------
 							      *R_clear_line*
 							      *R_editing_mode*
 ## Clear R Console line before sending commands
@@ -1029,7 +1018,6 @@ $endif
 ```
 
 
-------------------------------------------------------------------------------
 							   *R_pdfviewer*
 							   *R_openpdf*
 							   *R_openhtml*
@@ -1094,7 +1082,6 @@ let R_openhtml = 0
 ```
 
 
-------------------------------------------------------------------------------
 							      *R_rrstcompiler*
 							      *R_strict_rst*
 							      *R_rst2pdfpath*
@@ -1115,7 +1102,6 @@ function knit2pdf), and R_rst2pdfargs (further arguments to be passed
 to R function knit2pdf).
 
 
-------------------------------------------------------------------------------
 							  *R_insert_mode_cmds*
 ## Allow R commands in insert mode
 
@@ -1135,7 +1121,6 @@ let R_insert_mode_cmds = 1
 See also: |Nvim-R-localleader|.
 
 
-------------------------------------------------------------------------------
 								  *R_allnames*
 								  *R_rmhidden*
 ## Show/remove hidden objects
@@ -1160,7 +1145,6 @@ want to set CTRL-L to clear the screen, as explained at
 
 https://unix.stackexchange.com/questions/104094/is-there-any-way-to-enable-ctrll-to-clear-screen-when-set-o-vi-is-set
 
-------------------------------------------------------------------------------
 								    *R_source*
 ## Source additional scripts
 
@@ -1179,7 +1163,6 @@ Currently, there is only one script known to extend Nvim-R features:
    https://github.com/mllg/vim-devtools-plugin
 
 
-------------------------------------------------------------------------------
 							       *R_non_r_compl*
 ## Completion of non R code
 
@@ -1269,7 +1252,6 @@ autocmd FileType rmd let b:rplugin_non_r_omnifunc = "g:omnifunc=pandoc#completio
 Note: On Windows, Nvim-R's bibliographic completion works only with ascii letters.
 
 
-------------------------------------------------------------------------------
 								      *R_wait*
 ## Time to wait for nvimcom loading
 
@@ -1282,7 +1264,6 @@ let R_wait = 100
 ```
 
 
-------------------------------------------------------------------------------
 								*R_wait_reply*
 ## Time to wait for R reply
 
@@ -1295,7 +1276,6 @@ let R_wait_reply = 5
 ```
 
 
-------------------------------------------------------------------------------
 								   *R_nvim_wd*
 ## Start R in working directory of Vim
 
@@ -1319,7 +1299,6 @@ let R_nvim_wd = -1
 ```
 
 
-------------------------------------------------------------------------------
 							       *R_after_start*
 							     *R_after_ob_open*
 ## Commands to be executed after either R startup or Object Browser opening
@@ -1385,7 +1364,6 @@ let R_after_ob_open = [':tabnew %']
 ```
 
 
-------------------------------------------------------------------------------
 								     *R_debug*
 ## Support for debugging functions
 
@@ -1398,7 +1376,6 @@ let R_debug = 0
 ```
 
 
-------------------------------------------------------------------------------
 							    *R_user_maps_only*
 							    *R_disable_cmds*
 ## Disable Nvim-R commands
@@ -1422,7 +1399,6 @@ let R_disable_cmds = ['RSetwd', 'RDputObj']
 ```
 
 
-------------------------------------------------------------------------------
 								  *R_tmpdir*
 								  *R_compldir*
 ## Temporary files directories
@@ -1445,14 +1421,12 @@ want to know what they are, while editing an R file, do in Normal mode:
 ```
 
 
-------------------------------------------------------------------------------
 							      *R_remote_tmpdir*
 							      *R_nvimcom_home*
 ## Options for accessing Remote R from local Vim
 
 See |Nvim-R-remote|.
 
-------------------------------------------------------------------------------
 							      *Nvim-R-df-view*
 							      *R_csv_app*
 							      *R_csv_delim*
@@ -1502,7 +1476,6 @@ The value of R_df_viewer is a string and the substring `%s` is replaced by the
 name of the object under the cursor.
 
 
-------------------------------------------------------------------------------
 							      *Nvim-R-SyncTeX*
 ## SyncTeX support
 
