@@ -155,7 +155,7 @@ You can also use the command `:RSend` to type and, then, send a line of code
 to R. If you use this command frequently, you may consider creating a map for
 it in your `vimrc`. For example:
 
-```
+```vim
 nmap `<LocalLeader>`: :RSend
 ```
 
@@ -217,7 +217,7 @@ summary(object = m)
 
 To get help on an R topic, you can also type in Vim (Normal mode):
 
-```
+```vim
 :Rhelp topic
 ```
 
@@ -261,7 +261,7 @@ R command sent to R. By using this command we can avoid the need of copying
 and pasting the output R from its console to Vim. For example, to insert
 the output of `dput(levels(var))`, where `var` is a factor vector, we could do
 in Vim:
-```
+```vim
 :Rinsert dput(levels(var))
 ```
 The output inserted by `:Rinsert` is limited to 5012 characters.
@@ -283,12 +283,12 @@ While editing Rnoweb files, the following commands are available in Normal
 mode:
 
 Go to the next chunk of R code:
-```
+```vim
 [count]`<LocalLeader> gn`  
 ```
 
 Go to the previous chunk of R code:
-```
+```vim
 [count]`<LocalLeader> gN` 
 ```
 
@@ -425,7 +425,7 @@ You can also add the string `# ` to the beginning of a line by typing
 the value of `R_rcomment_string` to control what string will be added
 to the beginning of the line. For example:
 
-```
+```vim
 let R_rcomment_string = '# '
 ```
 
@@ -434,7 +434,7 @@ Finally, you can also add comments to the right of a line with the
 which can be changed by setting the value of `r_indent_comment_column`, as
 below:
 
-```
+```vim
 let r_indent_comment_column = 20
 ```
 
@@ -449,7 +449,7 @@ Please, read the Vim help about 'formatoptions' and |fo-table|. For example,
 you can add the following line to your `vimrc` if you want the comment string
 being added after <Enter>:
 
-```
+```vim
 autocmd FileType r setlocal formatoptions-=t formatoptions+=croql
 ```
 
@@ -487,7 +487,7 @@ See `:Rh browser` for available commands in debugging mode.
 For example, if you have a file named `my_function.R` with the following
 contents:
 
-```
+```r
 add.one <- function(x){
     y <- x + 1
     print(y)
@@ -497,7 +497,7 @@ add.one <- function(x){
 
 You could debug the `add.one()` function from another script such as:
 
-```
+```r
 source("path/to/my_function.R")
 debug(add.one)
 add.one(7)
@@ -508,7 +508,7 @@ instead of calling `debug(funcname)` before calling the function, you should
 add the line `browser()` to the function at the line where the debugging
 session should start. Example:
 
-```
+```r
 add.one <- function(x){
    y <- x + 1
    browser()
@@ -520,7 +520,7 @@ add.one <- function(x){
 If you want a conditional breakpoint, you should call the `browser()` command
 only if a condition is satisfied. Example:
 
-```
+```r
 add.one <- function(x){
     y <- x + 1
     if(x > 9)
@@ -545,6 +545,6 @@ QuickFixLine (see `hl-QuickFixLine`). Its foreground and background colors are
 defined by your colorscheme, but you can change them in your `vimrc` (see
 `cterm-colors` and `gui-colors`). Example:
 
-```
+```vim
 hi QuickFixLine ctermfg=231 ctermbg=23 guifg=white guibg=#005f5f
 ```

@@ -76,7 +76,7 @@ Now, install Nvim-R. You have two options: Vimball and Vim Package.
 If you want to install from the vimball, download the file Nvim-R.vmb from http://www.vim.org/scripts/script.php?script_id=2628
 
 Then, open the file with either Vim or Neovim and do:
-```
+```vim
 :packadd vimball
 :so %
 ```
@@ -88,7 +88,7 @@ files.
 
 If you have a previous Vimball installation, you should uninstall it first:
 
-```
+```vim
 :packadd vimball
 :RmVimball Nvim-R
 ```
@@ -98,7 +98,7 @@ The Vim package is a zip file released at https://github.com/jalvesaq/Nvim-R/rel
 If, for instance, it was saved in the `/tmp` directory, to install it on an
 Unix system, you should do for Neovim:
 
-```{bash}
+```sh
 mkdir -p ~/.local/share/nvim/site/pack/R
 cd ~/.local/share/nvim/site/pack/R
 unzip /tmp/Nvim-R_0.9.6.zip
@@ -112,7 +112,7 @@ anything.
 
 Finally, in Vim (or Neovim) run `:helptags` (adjust the path according to your
 system):
-```
+```vim
 :helptags ~/.local/share/nvim/site/pack/R/start/Nvim-R/doc
 ```
 
@@ -151,10 +151,9 @@ starting R, then Nvim-R could not induce R to load nvimcom. Nvim-R sets the
 environment variable `R_DEFAULT_PACKAGES` before starting R. If the variable
 already exists, the string `,nvimcom` is appended to it. 
 
-However, if you set the option `defaultPackages` in your `.Rprofile` or in a `.Rprofile` in the
-current directory, the environment variable will be overridden. Thus, if you have to set the option `defaultPackages`, you should include "nvimcom" among the packages to be loaded. You might want to include "nvimcom" only if R was started by Nvim-R, as in the example below:
+However, if you set the option `defaultPackages` in your `.Rprofile` or in a `.Rprofile` in the current directory, the environment variable will be overridden. Thus, if you have to set the option `defaultPackages`, you should include "nvimcom" among the packages to be loaded. You might want to include "nvimcom" only if R was started by Nvim-R, as in the example below:
 
-```
+```r
 if(Sys.getenv("NVIMR_TMPDIR") == ""){
     options(defaultPackages = c("utils", "grDevices", "graphics", "stats", "methods"))
 } else {
