@@ -9,27 +9,6 @@ Version: `0.9.14.1`
 
 For Neovim >= `0.3.4` and Vim >= `8.1`
 
-
- - [Overview](#overview)
-
- - [Main Features](#main-features) 
-
- - [Installation](Installation)
-
- - [Use]
-
- - [Known bugs and Workarounds]
-
- - [Options]
- 
- - [Custom key bindings]
-
- - [License and files]
-
- - [FAQ and tips]
-
- - [News]
-
 ## Overview
 
 This plugin improves the support for editing R code with both Vim and Neovim,
