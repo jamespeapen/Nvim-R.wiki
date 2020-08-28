@@ -5,6 +5,7 @@
  - [Installation of the plugin](Installation#installation-of-the-plugin)
  - [Troubleshooting](Installation#troubleshooting)
  - [Optional steps](Installation#optional-steps)
+
 [Known Bugs and Workarounds](Known-Bugs-and-Workarounds)
 [Options](Options)
 [Custom Key Bindings](Custom-Key-Bindings)
