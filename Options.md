@@ -28,7 +28,7 @@ Option              | Description
 |[Rout_more_colors](#rout_more_colors)        |More syntax highlighting in R output
 |[R_hi_fun](#r_hi_fun)                |Highlight R functions
 |[R_hi_fun_paren](#r_hi_fun_paren)          |Highlight R functions only if followed by a `(`
-|[R_hi_fun_globenv](#r_hi_fun_glovenv)        |Highlight R functions from .GlobalEnv
+|[R_hi_fun_globenv](#r_hi_fun_globenv)        |Highlight R functions from .GlobalEnv
 |[R_routnotab](#)             |Show output of R CMD BATCH in new window
 |[R_indent_commented](#)      |Indent lines commented with the \xx command
 |[R_rcomment_string](#)       |String to comment code with \xx and \o
