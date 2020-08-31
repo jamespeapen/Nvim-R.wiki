@@ -490,9 +490,9 @@ if(interactive() && Sys.getenv("NVIM_IP_ADDRESS") != ""){
 
    3. At the local machine:
 
-      - Make the directories `~/.remoteR/NvimR_cache` and `~/.remoteR/R_library`.
+- Make the directories `~/.remoteR/NvimR_cache` and `~/.remoteR/R_library`.
 
-      - Create the shell script `~/bin/mountR` with the following contents,
+- Create the shell script `~/bin/mountR` with the following contents,
  and make it executable (of course, replace `remotelogin`, `remotehost`
  and the path to R library with valid values for your case):
 
@@ -502,7 +502,7 @@ sshfs remotelogin@remotehost:/home/remotelogin/.cache/Nvim-R ~/.remoteR/NvimR_ca
 sshfs remotelogin@remotehost:/home/remotelogin/R/x86_64-pc-linux-gnu-library/3.3 ~/.remoteR/R_library
 ```
 
-      - Create the shell script `~/bin/sshR` with the following contents, and
+- Create the shell script `~/bin/sshR` with the following contents, and
  make it executable (replace `remotelogin` and `remotehost` with the
  real values):
 
@@ -517,7 +517,7 @@ R_DEFAULT_PACKAGES=$R_DEFAULT_PACKAGES \
 NVIM_IP_ADDRESS=$NVIM_IP_ADDRESS R $@"
 ```
 
-      - Add the following lines to your `vimrc` (replace `hostname -I` with a
+- Add the following lines to your `vimrc` (replace `hostname -I` with a
  command that works in your system):
 
 ```vim
@@ -534,7 +534,7 @@ if system('df') =~ 'remoteR'
 endif
 ```
 
-      - Mount the remote directories:
+- Mount the remote directories:
 
 ```sh
 ~/bin/mountR
