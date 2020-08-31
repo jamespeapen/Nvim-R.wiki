@@ -95,7 +95,7 @@ even if Vim is already started, put in your `vimrc`:
 let R_auto_start = 2
 ```
 
-## R in Vim/Neovim built-in terminal~
+## R in Vim/Neovim built-in terminal
 By default, R runs in a Vim/Neovim buffer created with the command `:term`,
 and the <Esc> key is mapped to stop the Terminal mode and go to Normal mode.
 In Terminal mode, What you type is passed directly to R while in Normal mode
@@ -475,7 +475,7 @@ changed to a suitable value if it is set to "no" after Vim startup.
 If you want to see R documentation in Vim, but are not satisfied with the
 way it works, please, read the subsection 6.6.2 below.
 
-### Details and other options:~
+### Details and other options:
 
 The plugin key bindings will remain active in the documentation buffer, and,
 thus, you will be able to send commands to R as you do while editing an R
@@ -1503,7 +1503,7 @@ Command: nclientserver
 Arguments: '%file' %line
 ```
 
-### Qpdfview configuration~
+### Qpdfview configuration
 
 Qpdfview is only partially supported: SyncTeX backward does not work with file
 paths containing spaces, and the qpdfview window is not automatically raised
