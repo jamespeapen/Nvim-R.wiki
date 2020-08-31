@@ -1042,7 +1042,7 @@ command `getOption("browser")`, unless it is NULL. In this case, Nvim-R will
 call `open` on both Windows and Mac OS X, and `xdg-open` on Linux.
 
 Most browser will open a new tab each time they are called instead of
-refreshing a document that is already open. Please, see |Nvim-R-reload-html|
+refreshing a document that is already open. Please, see [Nvim-R-reload-html](faq-and-tips#auto-refresh-html-page)
 for a workaround.
 
 If you rather prefer that Nvim-R never tries to open the web browser, put in
@@ -1082,7 +1082,7 @@ If you want to enable commands in Insert mode, add the following to your
 let R_insert_mode_cmds = 1
 ```
 
-See also: |Nvim-R-localleader|.
+See also: [Nvim-R-localleader](use#local-leader).
 
 
 ## Show/remove hidden objects
@@ -1135,7 +1135,7 @@ For Rnoweb documents, omnicompletion of non R code is similar to that provided
 by LaTeX-Box, but better adjusted for an Rnoweb document. The completion of
 citation keys gathers data from `.bib` files in the same directory of the
 current Rnoweb document, and the completion works only if a pattern similar to
-"\cite{" precedes the cursor (see |R_cite_pattern|). Some of the most commonly
+"\cite{" precedes the cursor (see [R_cite_pattern](#latex-options)). Some of the most commonly
 used LaTeX commands are also completed. The completion of the argument for
 both `\ref{}` and `\pageref{}` includes both the label of R chunks where the
 option `fig.cap` was found prefixed with `fig:` and the string attributed to
@@ -1333,7 +1333,7 @@ let R_debug = 0
 ## Disable Nvim-R commands
 
 The Nvim-R sets many default key bindings.  The user can set custom
-key bindings (|Nvim-R-key-bindings|).  If you wish Nvim-R to only
+key bindings ([Nvim-R-key-bindings](custom-key-bindings)).  If you wish Nvim-R to only
 use those key-bindings specified by the user, put in your `vimrc`:
 
 ```vim
@@ -1373,7 +1373,7 @@ want to know what they are, while editing an R file, do in Normal mode:
 
 ## Options for accessing Remote R from local Vim
 
-See |Nvim-R-remote|.
+See [Nvim-R-remote](faq-and-tips#remote-access).
 
 ## View a data.frame or matrix
 
