@@ -33,7 +33,7 @@ If you prefer to see help pages in an html browser, put in your `~/.Rprofile`:
 options(help_type = "html")
 ```
 
-and in your `vimrc` (see |R_nvimpager|):
+and in your `vimrc` (see [R_nvimpager](options#vim-as-pager-for-r)):
 
 ```vim
 let R_nvimpager = 'no'
