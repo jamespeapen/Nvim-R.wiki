@@ -1120,7 +1120,7 @@ let R_source = '~/path/to/MyScript.vim,/path/to/AnotherScript.vim'
 
 Currently, there is only one script known to extend Nvim-R features:
 
-   Support to the devtools R package~
+   Support to the devtools R package:
    https://github.com/mllg/vim-devtools-plugin
 
 
