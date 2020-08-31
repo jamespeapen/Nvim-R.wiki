@@ -380,7 +380,7 @@ let R_assign_map = '<M-->'
 where `^[` is obtained by pressing `CTRL-V CTRL-[` in Insert mode.
 
 Note: You can't map `<C-=>`, as StatET does because in Vim only alphabetic
-letters can be mapped in combination with the CTRL key.
+letters can be mapped in combination with the `CTRL` key.
 
 To completely disable this feature, put in your `vimrc`:
 
