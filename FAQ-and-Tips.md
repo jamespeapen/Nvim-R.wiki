@@ -218,7 +218,7 @@ nmap <LocalLeader>sm :update<CR>:call g:SendCmdToR('system("make")')<CR>
 ## Edit your ~/.Rprofile
 
 You may want to edit your `~/.Rprofile` in addition to considering the
-suggestions of |Nvim-R-R-setup| you may also want to put the following
+suggestions of [Nvim-R-R-setup](faq-and-tips#suggested-setup-for-nvim-r) you may also want to put the following
 lines in your `~/.Rprofile` if you are using Linux:
 
 ```r
