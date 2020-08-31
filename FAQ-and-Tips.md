@@ -398,7 +398,7 @@ run will:
 
   4. Start R.
 
-## Auto refresh HTML pag
+## Auto refresh HTML page
 
 Nvim-R gets the value of R's "browser" option (as returned by
 `getOption("browser")` to open an HTML document. The problem is that most
