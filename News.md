@@ -56,7 +56,7 @@
 ### 0.9.10 (2017-09-08)
 
 * Change command \dt to \td and \pt to \tp.
-* New default value for `R_show_args` = 1.
+* New default value for `R_show_args = 1`.
 * New options: `R_hi_fun_paren`, `R_show_arg_help`,`R_sttline_fmt` and
    `R_set_sttline_cmd`.
 * Minor bug fixes.
