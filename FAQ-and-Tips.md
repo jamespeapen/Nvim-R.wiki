@@ -550,7 +550,7 @@ endif
 
 ## Create custom mappings for viewing data.frames or matrices
 
-Using the method described in |Nvim-R-key-bindings|, you can customize how
+Using the method described in [Nvim-R-key-bindings](custom-key-bindings), you can customize how
 data.frames or matrices are viewed by passing a string of optional arguments
 to `RAction`, starting with a comma. The accepted arguments are:
 
