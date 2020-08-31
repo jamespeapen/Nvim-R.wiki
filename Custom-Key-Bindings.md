@@ -12,7 +12,7 @@ To customize a key binding you should put in your `vimrc` something like:
 ```
 
 The above example shows how to change key binding used to start R from
-`<LocalLeader>rf` to `<LocalLeader>sr`. After changing the maps in your |vimrc|,
+`<LocalLeader>rf` to `<LocalLeader>sr`. After changing the maps in your `vimrc`,
 you have to restart Vim.
 
 Only the custom key bindings for Normal mode are shown in Vim's menu, but
