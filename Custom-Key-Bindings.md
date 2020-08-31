@@ -29,7 +29,7 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 ### Clear R console
 - RClearAll
 - RClearConsole
--
+
 ### Edit R code
 - RSimpleComment
 - RSimpleUnComment
