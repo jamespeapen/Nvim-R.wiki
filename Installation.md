@@ -126,13 +126,13 @@ The plugin is a |file-type| plugin. It will be active only if you are editing
 a .R, .Rnw, .Rd, Rmd, or Rrst file. The menu items will not be visible and the
 key bindings will not be active while editing either unnamed files or files
 with name extensions other than the mentioned above (however, see
-|Nvim-R-global|). If the plugin is active, pressing `<LocalLeader>`rf should
+|Nvim-R-global|). If the plugin is active, pressing `<LocalLeader>rf` should
 start R.
 
 Did you see warning messages but they disappeared before you have had time to
 read them? Type the command |:messages| in Normal mode to see them again.
 
-If R does not start with the `<LocalLeader> rf` command and you get an error
+If R does not start with the `<LocalLeader>rf` command and you get an error
 message instead, you may want to set the path to the R executable (see
 |R_path|).
 							  *nvimcom-not-loaded*
@@ -161,7 +161,7 @@ if(Sys.getenv("NVIMR_TMPDIR") == ""){
 }
 ```
 
-Finally, run the command `:RDebugInfo` after `<LocalLeader> rf` and check the
+Finally, run the command `:RDebugInfo` after `<LocalLeader>rf` and check the
 path where nvimcom was installed.
 
 On Windows, nvimcom compilation will fail if your `.Rprofile` outputs anything
