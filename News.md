@@ -1,4 +1,4 @@
-0.9.14.1 (2020-07-04)
+### 0.9.14.1 (2020-07-04)
 
 * Delete options `R_ls_env_tol`, `R_objbr_labelerr`, `R_show_arg_help`.
 * New options: `R_clear_console`, `R_debug`, `R_auto_start`.
@@ -7,7 +7,7 @@
 * Change default key binding for calling debug() from \db to \bg to avoid
    conflict with \d (send line).
 
-0.9.14 (2020-06-01)
+### 0.9.14 (2020-06-01)
 
 * New command \su (send all lines above the current one).
 * New command \m (send lines from motion command).
@@ -20,14 +20,14 @@
   and `Rtools_path`.
 * Limited support for debugging R functions.
 
-0.9.13 (2019-05-05)
+### 0.9.13 (2019-05-05)
 
 * Support for Python code in knitr chunks: integration with the R package
    reticulate and with the jedi-vim plugin.
 * New options: `R_editing_mode`, `R_buffer_opts`.
 * Minor bug fixes.
 
-0.9.12 (2018-08-19)
+### 0.9.12 (2018-08-19)
 
 * Minor bug fixes.
 * Bibliographic completion for Rmd.
@@ -42,7 +42,7 @@
 * The values "bottom" and "top" are no longer valid for `R_objbr_place`
      (use "below" and "above" instead).
 
-0.9.11 (2018-01-29)
+### 0.9.11 (2018-01-29)
 
 * The option `R_latexcmd` now is a list and the option `R_latexmk` no longer
    exists. By default, latexmk and xelatex will be called to compile pdf
@@ -53,7 +53,7 @@
 * New command: `:RSend`.
 * Require Neovim >= 0.2.0 (Linux, OS X) or >= 0.2.1 (Windows).
 
-0.9.10 (2017-09-08)
+### 0.9.10 (2017-09-08)
 
 * Change command \dt to \td and \pt to \tp.
 * New default value for `R_show_args` = 1.
@@ -61,7 +61,7 @@
    `R_set_sttline_cmd`.
 * Minor bug fixes.
 
-0.9.9 (2017-04-22)
+### 0.9.9 (2017-04-22)
 
 * Delete option `R_vsplit`.
 * New options: `R_min_editor_width` and `R_wait_reply`, `Rtools_path`,
@@ -70,20 +70,20 @@
 * Change in \pp behavior.
 * Minor bug fixes.
 
-0.9.8 (2016-12-10)
+### 0.9.8 (2016-12-10)
 
 * Minor bug fixes.
 * New commands: \dt and \pt
 * Require Neovim >= 0.1.7.
 
-0.9.7 (2016-09-26)
+### 0.9.7 (2016-09-26)
 
 * Require Vim >= 8.0.0 or Neovim >= 0.1.5.
 * Replaced `R_nvimcom_wait` (time in miliseconds) with `R_wait` (time in
    seconds).
 * Minor bug fixes.
 
-0.9.6 (2016-08-10)
+### 0.9.6 (2016-08-10)
 
 * New option: `R_open_example`.
 * Change default value of `R_source_args` to "print.eval=TRUE".
@@ -91,11 +91,11 @@
    to R.
 * Minor bug fixes.
 
-0.9.5 (2016-05-18)
+### 0.9.5 (2016-05-18)
 
 * Ask whether `R_LIBS_USER` directory should be created.
 
-0.9.4 (2016-05-16)
+### 0.9.4 (2016-05-16)
 
 * Delete option `R_tmux_ob`. The Object Browser will always start in a Vim
    split window, not in a Tmux split pane.
@@ -103,21 +103,21 @@
 * Minor bug fixes.
 * Require Neovim >= 0.1.4 or Vim >= 7.4.1829.
 
-0.9.3 (2016-03-26)
+### 0.9.3 (2016-03-26)
 
 * Build nvimcom even when Nvim-R directory in non-writable.
 
-0.9.2 (2016-03-19)
+### 0.9.2 (2016-03-19)
 
 * Support Vim.
 * New option: `R_app`.
 
-0.9.1 (2016-02-28)
+### 0.9.1 (2016-02-28)
 
 * New option: `R_close_term`.
 * Delete option: `R_restart`.
 
-0.9.0 (2015-11-03)
+### 0.9.0 (2015-11-03)
 
 * Initial release of Nvim-R for Neovim 0.1.0.
 
