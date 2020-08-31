@@ -25,12 +25,12 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - RCustomStart
 - RClose
 - RSaveClose
--
-- Clear R console~
+
+### Clear R console
 - RClearAll
 - RClearConsole
 -
-### Edit R code~
+### Edit R code
 - RSimpleComment
 - RSimpleUnComment
 - RToggleComment
@@ -39,7 +39,7 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - RNextRChunk
 - RPreviousRChunk
 
-### Send line or part of it to R~
+### Send line or part of it to R
 - RSendLine
 - RDSendLine
 - RSendLAndOpenNewOne
