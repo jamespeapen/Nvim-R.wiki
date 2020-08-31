@@ -4,13 +4,13 @@
 * New options: `R_clear_console`, `R_debug`, `R_auto_start`.
 * Replace options `R_in_buffer`, `R_term` and `R_term_cmd` with a single option:
    `R_external_term`.
-* Change default key binding for calling debug() from \db to \bg to avoid
-   conflict with \d (send line).
+* Change default key binding for calling debug() from `db` to `bg` to avoid
+   conflict with `d` (send line).
 
 ### 0.9.14 (2020-06-01)
 
-* New command \su (send all lines above the current one).
-* New command \m (send lines from motion command).
+* New command `su` (send all lines above the current one).
+* New command `m` (send lines from motion command).
 * New option: `R_disable_cmds`.
 * New option: `R_after_ob_open`.
 * `R_after_start` is a list now.
@@ -38,7 +38,7 @@
 * Remove option `R_tmux_split`.
 * Changes:
 
-* If the Object Browser is already open, \ro will close it.
+* If the Object Browser is already open, `ro` will close it.
 * The values "bottom" and "top" are no longer valid for `R_objbr_place`
      (use "below" and "above" instead).
 
@@ -55,7 +55,7 @@
 
 ### 0.9.10 (2017-09-08)
 
-* Change command \dt to \td and \pt to \tp.
+* Change command `dt` to `td` and `pt` to `tp`.
 * New default value for `R_show_args = 1`.
 * New options: `R_hi_fun_paren`, `R_show_arg_help`,`R_sttline_fmt` and
    `R_set_sttline_cmd`.
@@ -67,13 +67,13 @@
 * New options: `R_min_editor_width` and `R_wait_reply`, `Rtools_path`,
    `R_remote_tmpdir`, `R_nvimcom_home`, `R_paragraph_begin`.
 * Rename option `R_ca_ck` as `R_clear_line`
-* Change in \pp behavior.
+* Change in `pp` behavior.
 * Minor bug fixes.
 
 ### 0.9.8 (2016-12-10)
 
 * Minor bug fixes.
-* New commands: \dt and \pt
+* New commands: `dt` and `pt`
 * Require Neovim >= 0.1.7.
 
 ### 0.9.7 (2016-09-26)
@@ -87,7 +87,7 @@
 
 * New option: `R_open_example`.
 * Change default value of `R_source_args` to "print.eval=TRUE".
-* Change in \aa and \ae: do not save the buffer before sending the whole file
+* Change in `aa` and `ae`: do not save the buffer before sending the whole file
    to R.
 * Minor bug fixes.
 
