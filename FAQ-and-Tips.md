@@ -490,9 +490,9 @@ goal (tested on April, 2017).
 
 3. At the local machine:
 
-       - Make the directories `~/.remoteR/NvimR_cache` and `~/.remoteR/R_library`.
+    - Make the directories `~/.remoteR/NvimR_cache` and `~/.remoteR/R_library`.
 
-       - Create the shell script `~/bin/mountR` with the following contents,
+    - Create the shell script `~/bin/mountR` with the following contents,
  and make it executable (of course, replace `remotelogin`, `remotehost`
  and the path to R library with valid values for your case):
 
@@ -502,7 +502,7 @@ goal (tested on April, 2017).
     sshfs remotelogin@remotehost:/home/remotelogin/R/x86_64-pc-linux-gnu-library/3.3 ~/.remoteR/R_library
     ```
 
-       - Create the shell script `~/bin/sshR` with the following contents, and
+    - Create the shell script `~/bin/sshR` with the following contents, and
      make it executable (replace `remotelogin` and `remotehost` with the
      real values):
 
@@ -518,7 +518,7 @@ goal (tested on April, 2017).
     NVIM_IP_ADDRESS=$NVIM_IP_ADDRESS R $@"
     ```
 
-      - Add the following lines to your `vimrc` (replace `hostname -I` with a
+   - Add the following lines to your `vimrc` (replace `hostname -I` with a
  command that works in your system):
 
     ```vim
@@ -534,12 +534,12 @@ goal (tested on April, 2017).
         let R_nvimcom_home = '/home/locallogin/.remoteR/R_library/nvimcom'
     endif
     ```
-       - Mount the remote directories:
+   - Mount the remote directories:
 
     ```sh
     ~/bin/mountR
     ```
-       - Start Neovim (or Vim), and start R.
+   - Start Neovim (or Vim), and start R.
 
 ## Create custom mappings for viewing data.frames or matrices
 
