@@ -41,7 +41,7 @@ let R_nvimpager = 'no'
 
 ## How do marked blocks work
 
-Vim allows you to put several marks (bookmarks) in buffers (see [mark](faq-and-tips#how-do-marked-blocks-work)). The
+Vim allows you to put several marks (bookmarks) in buffers (see |mark|). The
 most commonly used marks are the lowercase alphabet letters. If the cursor is
 between any two marks, the plugin will send the lines between them to R if you
 press `<LocalLeader>bb`. If the cursor is above the first mark, the plugin will
