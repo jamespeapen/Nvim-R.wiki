@@ -82,17 +82,15 @@ vmap <Space> <Plug>RDSendSelection
 nmap <Space> <Plug>RDSendLine
 ```
 
-If you want to press <C-Enter> to send lines to R, see:
-
+If you want to press `<C-Enter>` to send lines to R, see:
    <https://github.com/jalvesaq/Nvim-R/issues/64>
 
-You may also want to remap <C-x><C-o>:
-
+You may also want to remap `<C-x><C-o>`:
    <http://stackoverflow.com/questions/2269005/how-can-i-change-the-keybinding-used-to-autocomplete-in-vim>
 
 Note: Not all mappings work in all versions of Vim. Some mappings may not
 work on GVim on Windows, and others may not work on Vim running in a
-terminal emulator or in Linux Console. The use of <Shift>, <Alt> and <Fn> keys
+terminal emulator or in Linux Console. The use of `<Shift>`, `<Alt>` and `<Fn>` keys
 in mappings are particularly problematic.
 
 ## Remap the `<LocalLeader>`
@@ -447,13 +445,9 @@ will not work on Mac OS X because both Firefox and Google-Chrome run on the
 native OS X environment, and the `xdotool` application can manipulate only
 applications running on the X Server.
 
-For examples of Mac OS X scripts, please, see:
+For examples of Mac OS X scripts, please, see: <https://gist.github.com/itissid/0725fc55ae837dcb0b40ce1b65511d50>
 
-   <https://gist.github.com/itissid/0725fc55ae837dcb0b40ce1b65511d50>
-
-and
-
-   <https://gist.github.com/itissid/e167e079fddc07a5b528b6bf8dbea784>
+and <https://gist.github.com/itissid/e167e079fddc07a5b528b6bf8dbea784>
 
 ## Remote access
 
