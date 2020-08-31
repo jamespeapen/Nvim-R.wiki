@@ -127,7 +127,7 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - ROpenLists
 - RCloseLists
 
-See also: |R_user_maps_only| and |R_disable_cmds|.
+See also: [R_user_maps_only](options#disable-nvim-r-commands) and [R_disable_cmds](options#disable-nvim-r-commands).
 
 The completion of function arguments only happens in Insert mode.
 
@@ -178,5 +178,5 @@ you can create a shortcut to it by following the example:
    map <silent> <LocalLeader>s :call g:SendCmdToR("search()")<CR>
 ```
 
-See also: |R_source|.
+See also: [R_source](options#arguments-to-r-source-function)
 
