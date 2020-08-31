@@ -122,19 +122,19 @@ See |packages| for details.
 
 Note: The `<LocalLeader>` is `\` by default.
 
-The plugin is a |file-type| plugin. It will be active only if you are editing
-a .R, .Rnw, .Rd, Rmd, or Rrst file. The menu items will not be visible and the
+The plugin is a `file-type` plugin. It will be active only if you are editing
+a `.R`, `.Rnw`, `.Rd`, `Rmd`, or `Rrst` file. The menu items will not be visible and the
 key bindings will not be active while editing either unnamed files or files
 with name extensions other than the mentioned above (however, see
-|Nvim-R-global|). If the plugin is active, pressing `<LocalLeader>rf` should
+[Nvim-R-global](faq-and-tips#enable-the-plugin-when-editing-any-file-type)). If the plugin is active, pressing `<LocalLeader>rf` should
 start R.
 
 Did you see warning messages but they disappeared before you have had time to
-read them? Type the command |:messages| in Normal mode to see them again.
+read them? Type the command `:messages` in Normal mode to see them again.
 
 If R does not start with the `<LocalLeader>rf` command and you get an error
 message instead, you may want to set the path to the R executable (see
-|R_path|).
+[R_path](options#r-path-and-application-names)).
 
 #### `nvimcom-not-loaded`
 If you see the following message in the R console:
@@ -204,5 +204,5 @@ install an additional plugin for this, for example: [asyncomplete-omni.vim](http
 **Other plugins**
 
 You may be interested in installing additional general plugins such as
-vim-signature. Please read |Nvim-R-tips| for more suggestions of further
+vim-signature. Please read [Nvim-R-tips](faq-and-tips) for more suggestions of further
 customization.
