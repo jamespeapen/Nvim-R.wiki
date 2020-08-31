@@ -203,7 +203,7 @@ let R_buffer_opts = "winfixwidth nobuflisted"
 
 Tips:
 
-  - Use the commands CTRL-W H and CTRL-W K to switch the editor and the R
+  - Use the commands `CTRL-W H` and `CTRL-W K` to switch the editor and the R
     console orientation (vertical and horizontal). See |window-moving| for a
     complete description of commands.
 
@@ -389,8 +389,8 @@ let R_assign = 0
 ```
 
 If you need to type many object names with underscores, you may want to change
-the value R_assign to 2. Then, you will have to type two `_` to get
-them converted into `<-`. Alternatively, if the value of R_assign is 3, the
+the value `R_assign` to 2. Then, you will have to type two `_` to get
+them converted into `<-`. Alternatively, if the value of `R_assign` is 3, the
 plugin will run the following command in each buffer containing R code (R,
 Rnoweb, Rhelp, Rrst, and Rmd):
 
@@ -405,9 +405,9 @@ is preceded by a space and followed by a non-word character.
 
 By default, the Object Browser will be created at the right of the script
 window, and with 40 columns. Valid values for the Object Browser placement are
-the combination of either "script" or "console" and "right", "left", "above",
-"below", separated by a comma. You can also simply choose "RIGHT", "LEFT",
-"TOP" or "BOTTOM" to start the Object Browser as far as possible to the
+the combination of either `script` or `console` and `right`, `left`, `above`,
+`below`, separated by a comma. You can also simply choose `RIGHT`, `LEFT`,
+`TOP` or `BOTTOM` to start the Object Browser as far as possible to the
 indicated direction. Examples:
 
 ```vim
@@ -484,16 +484,16 @@ document.
 
 The valid values of `R_nvimpager` are:
 
-   "vertical"  : Split the window vertically if the editor width is large
+- `vertical`  : Split the window vertically if the editor width is large
                  enough; otherwise, split the window horizontally and attempt
                  to set the window height to at least 20 lines.
                  This is the default.
-   "tab"       : Show the help document in a new tab. If there is already a
+- `tab`       : Show the help document in a new tab. If there is already a
                  tab with an R help document tab, use it.
                  This is the default if `R_external_term` = 1.
-   "horizontal": Split the window horizontally.
-   "tabnew"    : Show the help document in a new tab.
-   "no"        : Do not show R documentation in Vim.
+- `horizontal`: Split the window horizontally.
+- `tabnew`    : Show the help document in a new tab.
+- `no`        : Do not show R documentation in Vim.
 
 The window will be considered large enough if it has more columns than
 R_editor_w + R_help_w. These variables control the minimum
