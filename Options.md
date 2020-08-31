@@ -1126,7 +1126,7 @@ Currently, there is only one script known to extend Nvim-R features:
 
 ## Completion of non R code
 
-Rnoweb~
+### Rnoweb
 
 The omnicompletion of bibliographic data from bib files requires Python 3 and
 the PyBTeX library for Python 3.
@@ -1145,7 +1145,7 @@ the argument `label` in the R code, but only if they begin with the substring
 If the reference includes the field "file", you can open this file by typing
 `<LocalLeader>od` in Normal mode with the cursor over the citation key.
 
-Rmarkdown~
+### Rmarkdown
 
 For RMarkdown documents it is recommended the installation of zotcite for
 completing citation keys directly from Zotero database:
@@ -1187,7 +1187,7 @@ Lines of Python code are sent to R Console as arguments to
 `library(reticulate)` before sending lines of Python code.
 
 
-How to disable~
+### How to disable
 
 To disable the completion of non R code in Rmd and Rnoweb files, and use the
 omni completion provided by another plugin, put in your `vimrc`:
