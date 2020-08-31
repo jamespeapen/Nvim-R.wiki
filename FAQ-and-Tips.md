@@ -21,7 +21,7 @@ autocmd VimLeave * if exists("g:SendCmdToR") && string(g:SendCmdToR) != "functio
 ## Is it possible to stop R from within Vim
 
 Yes. In Normal mode do `:RStop` and Vim will send SIGINT to R which is the
-same signal sent when you press CTRL-C into R's Console.
+same signal sent when you press `CTRL-C` into R's Console.
 
 If R does not quit, you can kill it with the `:RKill` command.
 
@@ -111,7 +111,7 @@ information about the place where the function is defined. To generate the
 tags file, use the R function `rtags()`, which will build an Emacs tags file.
 You can use the nvimcom function `etags2ctags()` to convert the Emacs tags
 file into a Vim one. To jump to a function definition, put the cursor over
-the function name and hit CTRL-]. Please, read `tagsrch.txt` for details on
+the function name and hit `CTRL-]`. Please, read `tagsrch.txt` for details on
 how to use tags files, specially the section `tags-option`.
 
 You could, for example, download and unpack R's source code, start R inside
@@ -141,9 +141,9 @@ Note: While defining the autocmd, the Rtags path must be put before RsrcTags.
 Example on how to test whether your setup is ok:
 
    1. Type `mapply()` in an R script and save the buffer.
-   2. Press CTRL-] over "mapply" (Vim should jump to "mapply.R").
+   2. Press `CTRL-]` over "mapply" (Vim should jump to "mapply.R").
    3. Locate the string "do_mapply", which is the name of a C function.
-   4. Press CTRL-] over "do_mapply" (Vim sould jump to "mapply.c").
+   4. Press `CTRL-]` over "do_mapply" (Vim sould jump to "mapply.c").
 
 ## Folding setup
 
