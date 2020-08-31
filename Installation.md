@@ -31,14 +31,14 @@ Notes about the R package `nvimcom`:
    `nvimcom` in the list of packages to be loaded on R startup. However,
    if you set the option `defaultPackages` in a `.Rprofile`, you should
    include "nvimcom" among the packages to be loaded (see
-   |nvimcom-not-loaded|).
+   [nvimcom-not-loaded](#nvimcom-not-loaded)).
  
- - On Windows, you have to install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) to be able to build the package. You may also have to set the `PATH` environment variable in your `vimrc` (see |Rtools-path|).
+ - On Windows, you have to install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) to be able to build the package. You may also have to set the `PATH` environment variable in your `vimrc` (see [Rtools-path](options#windows-specific-options)).
  
 
 **Additional dependencies for editing Rnoweb documents:**
 
- - latexmk: Automate the compilation of LaTeX documents. See examples in |R_latexcmd|.
+ - latexmk: Automate the compilation of LaTeX documents. See examples in [R_latexcmd](options#latex-options).
 
  - PDF viewer with SyncTeX support and capable of automatically reloading documents. This is required only if you edit Rnoweb files. 
      - On Linux and other Unix systems: Zathura (recommended), Evince or Okular.
@@ -47,7 +47,7 @@ Notes about the R package `nvimcom`:
 
  - [wmctrl](http://tomas.styblo.name/wmctrl): Required for better SyncTeX support under X Server. (Not required on either Windows or OS X)
 
- - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following |R_cite_pattern|).
+ - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following [R_cite_pattern](options#latex-options)).
 
 
 **Additional dependencies for editing Rmd documents:**
@@ -59,12 +59,12 @@ Notes about the R package `nvimcom`:
 
 **Additional suggestions for Unix (Linux, OS X, Cygwin, etc.):**
 
- - [Tmux](http://tmux.sourceforge.net) >= 2.0: Tmux is required only if you want to run R in an external terminal emulator (see |R_external_term|).
+ - [Tmux](http://tmux.sourceforge.net) >= 2.0: Tmux is required only if you want to run R in an external terminal emulator (see [R_external_term](options#terminal-emulator-linuxunix-only)).
 
- - [colorout](https://github.com/jalvesaq/colorout/releases):                  Colorizes the R output in terminal emulators. (Mostly useful if running R in an external terminal emulator. See |R_external_term|). You should put in your `Rprofile`: `library(colorout)`
+ - [colorout](https://github.com/jalvesaq/colorout/releases):                  Colorizes the R output in terminal emulators. (Mostly useful if running R in an external terminal emulator. See [R_external_term](options#terminal-emulator-linuxunix-only)). You should put in your `Rprofile`: `library(colorout)`
 
 You may want to improve the configuration of your `vimrc` for a better use of
-the plugin. Please, see |Nvim-R-quick-setup| for some suggestions of
+the plugin. Please, see [Nvim-R-quick-setup](faq-and-tips#suggested-setup-for-nvim-r) for some suggestions of
 configuration.
 
 ## Installation of the plugin
@@ -135,7 +135,8 @@ read them? Type the command |:messages| in Normal mode to see them again.
 If R does not start with the `<LocalLeader>rf` command and you get an error
 message instead, you may want to set the path to the R executable (see
 |R_path|).
-							  *nvimcom-not-loaded*
+
+#### `nvimcom-not-loaded`
 If you see the following message in the R console:
 ```
 During startup - Warning messages:
@@ -171,7 +172,7 @@ during R Startup.
 
 The plugin should work without the need of any configuration right after
 installation, but if you do not like how the plugin works, you could look at the
-section |Nvim-R-options| to see if there is an option that could make you
+section [Nvim-R-options](options) to see if there is an option that could make you
 happier.
 
 You can also install additional plugins to get more useful functionality to
