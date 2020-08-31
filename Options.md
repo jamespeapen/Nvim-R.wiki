@@ -80,7 +80,7 @@ Option                                                                          
 
 ## Start R automatically
 
-By default, you have to start R manually with the command `<LocalLeader> rf`.
+By default, you have to start R manually with the command `<LocalLeader>rf`.
 If you want that R starts automatically when you load an R script while
 starting Vim, put in your `vimrc`:
 
@@ -319,7 +319,7 @@ let $PATH = "c:\\rtools40\\usr\\bin;c:\\rtools40\\mingw64\\bin;" . $PATH
 ```
 
 By default, Nvim-R will save the positions of R Console and Vim windows
-when you quit R with the `<LocalLeader> rq` command, and it will restore the
+when you quit R with the `<LocalLeader>rq` command, and it will restore the
 positions of the windows when you start R. If you do not like this behavior,
 you can put in your `vimrc`:
 
@@ -479,7 +479,7 @@ way it works, please, read the subsection 6.6.2 below.
 
 The plugin key bindings will remain active in the documentation buffer, and,
 thus, you will be able to send commands to R as you do while editing an R
-script. You can, for example, use `<LocalLeader> rh` to jump to another R help
+script. You can, for example, use `<LocalLeader>rh` to jump to another R help
 document.
 
 The valid values of `R_nvimpager` are:
@@ -670,7 +670,7 @@ The default values are, respectively, NormalFloat, NormalFloat and Special.
 
 ## How to automatically open the .Rout file
 
-After the command `<LocalLeader> ao`, Vim will save the current buffer if it
+After the command `<LocalLeader>ao`, Vim will save the current buffer if it
 has any pending changes, run `R CMD BATCH --no-restore --no-save` on the
 current file and show the resulting .Rout file in a new tab. If you prefer
 that the file is open in a new split window, put in your `vimrc`:
@@ -681,7 +681,7 @@ let R_routnotab = 1
 
 ## Indent commented lines
 
-You can type `<LocalLeader> xx` to comment out a line or selected lines. If the
+You can type `<LocalLeader>xx` to comment out a line or selected lines. If the
 line already starts with a comment string, it will be removed. After adding
 the comment string, the line will be reindented by default. To turn off the
 automatic indentation, put in your `vimrc`:
@@ -690,8 +690,8 @@ automatic indentation, put in your `vimrc`:
 let R_indent_commented = 0
 ```
 
-The string used to comment text with `<LocalLeader> xc`, `<LocalLeader> xu`,
-`<LocalLeader> xx` and `<LocalLeader> o` is defined by R_rcomment_string.
+The string used to comment text with `<LocalLeader>xc`, `<LocalLeader>xu`,
+`<LocalLeader>xx` and `<LocalLeader>o` is defined by R_rcomment_string.
 Example:
 
 ```vim
@@ -802,7 +802,7 @@ the number `1`.
 
 The R function `args()` lists the arguments of a function, but not the
 arguments of its methods. If you want that the plugin calls the function
-`nvim.list.args()` after `<LocalLeader> ra`, you have to add to your `vimrc`:
+`nvim.list.args()` after `<LocalLeader>ra`, you have to add to your `vimrc`:
 
 ```vim
 let R_listmethods = 1
@@ -810,7 +810,7 @@ let R_listmethods = 1
 
 By default, R makes a scatterplot of numeric vectors. The function
 `nvim.plot()` do both a histogram and a boxplot. The function can be called by
-the plugin after `<LocalLeader> rg` if you put the following line in your
+the plugin after `<LocalLeader>rg` if you put the following line in your
 `vimrc`:
 
 ```vim
@@ -819,7 +819,7 @@ let R_specialplot = 1
 
 ## Control how paragraphs and lines are sent
 
-By default, when you press `<LocalLeader> pp` Nvim-R sends all contiguous lines to
+By default, when you press `<LocalLeader>pp` Nvim-R sends all contiguous lines to
 R, that is all lines above and below the current one that are not separated by
 an empty line. If you prefer that only lines from the cursor position to the
 end of the paragraph are sent, put in your `vimrc`:
@@ -849,7 +849,7 @@ let R_bracketed_paste = 1
 Some versions of R's console interpret `<C-L>` as a command to clear the console
 while others have no command to clear the console. You should set the value of
 `R_clear_console`  as `0` if you see `^L` printed in the R's console after
-`<LocalLeader> rm`:
+`<LocalLeader>rm`:
 
 ```vim
 let R_clear_console = 0
@@ -1023,8 +1023,8 @@ will call Skim. On Linux, you can change the value of R_pdfviewer in your
 `vimrc` to define what PDF viewer will be called. Valid values are "zathura"
 (default, and the one best integrated with Nvim-R), "evince" and "okular".
 
-If editing an Rmd file, you can produce the html result with `<LocalLeader> kr`
-or `<LocalLeader> kh` (it may also work with other file types). The html file
+If editing an Rmd file, you can produce the html result with `<LocalLeader>kr`
+or `<LocalLeader>kh` (it may also work with other file types). The html file
 will be automatically opened if you put the following in your `vimrc`:
 
 ```vim
@@ -1094,7 +1094,7 @@ you prefer to include them, put in your `vimrc`:
 let g:R_allnames = 1
 ```
 
-Hidden objects are removed from R workspace when you do `<LocalLeader> rm`. If
+Hidden objects are removed from R workspace when you do `<LocalLeader>rm`. If
 you prefer to remove only visible objects, put in your `vimrc`:
 
 ```vim
@@ -1143,7 +1143,7 @@ the argument `label` in the R code, but only if they begin with the substring
 "tab:".
 
 If the reference includes the field "file", you can open this file by typing
-`<LocalLeader> od` in Normal mode with the cursor over the citation key.
+`<LocalLeader>od` in Normal mode with the cursor over the citation key.
 
 Rmarkdown~
 
@@ -1167,7 +1167,7 @@ the same directory of the RMarkdown document as bibliography sources. The list
 of `.bib` files is updated whenever the buffer is saved.
 
 If the reference includes the field "file", you can open this file by typing
-`<LocalLeader> od` in Normal mode with the cursor over the citation key.
+`<LocalLeader>od` in Normal mode with the cursor over the citation key.
 
 If you include Python chunks in your Rmd document, you should put the lines
 below in your `vimrc` to get them highlighted:

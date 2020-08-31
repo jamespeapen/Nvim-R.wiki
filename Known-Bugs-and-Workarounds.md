@@ -40,7 +40,7 @@ as expected again after any valid code is executed in the R Console.
  ## R must be started by Vim
 
 The communication between Vim and R will work only if R was started by
-Vim through the `<LocalLeader> rf` command because the plugin was designed to
+Vim through the `<LocalLeader>rf` command because the plugin was designed to
 connect each Vim instance with its own R instance.
 
 If you start R before Vim, it will not inherit the environment

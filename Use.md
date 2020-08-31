@@ -10,7 +10,7 @@ Note: It is recommended the use of different keys for `<Leader>` and
 key binds. See |filetype-plugins|, |maplocalleader| and |Nvim-R-localleader|.
 
 To use the plugin, open a `.R`, `.Rnw`, `.Rd`, `.Rmd` or `.Rrst` file with Vim and
-type `<LocalLeader> rf`. Then, you will be able to use the plugin key bindings to
+type `<LocalLeader>rf`. Then, you will be able to use the plugin key bindings to
 send commands to R.
 
 This plugin has many key bindings, which correspond with menu entries. In the
@@ -149,20 +149,20 @@ If it has more than one line (a selection of lines, a block of lines between
 two marks, a paragraph etc) the lines are written to a file and the plugin
 sends R the command to source the file. 
 
-To send  the line currently under the cursor to the R Console you should type `<LocalLeader>`d. If you want to see what lines are being sourced when sending a selection of lines, you can use either `<LocalLeader> se` or `<LocalLeader> sa` instead of `<LocalLeader>ss`. The `<LocalLeader> m{motion}` command sends the lines from the motion command that follows `<LocalLeader> m`, e.g. <LocalLeader>m} (from the current line to the end of paragraph) or `<LocalLeader> m3j` (the next 3 lines including the current line).
+To send  the line currently under the cursor to the R Console you should type `<LocalLeader>d`. If you want to see what lines are being sourced when sending a selection of lines, you can use either `<LocalLeader>se` or `<LocalLeader>sa` instead of `<LocalLeader>ss`. The `<LocalLeader>m{motion}` command sends the lines from the motion command that follows `<LocalLeader>m`, e.g. <LocalLeader>m} (from the current line to the end of paragraph) or `<LocalLeader>m3j` (the next 3 lines including the current line).
 
 You can also use the command `:RSend` to type and, then, send a line of code
 to R. If you use this command frequently, you may consider creating a map for
 it in your `vimrc`. For example:
 
 ```vim
-nmap `<LocalLeader>`: :RSend
+nmap <LocalLeader>: :RSend
 ```
 
 Observe that there is an empty space after `:RSend`, so you do not have to
 type it.
 
-The command `<LocalLeader> o` runs in the background the R command `print(line)`,
+The command `<LocalLeader>o` runs in the background the R command `print(line)`,
 where `line` is the line under the cursor, and adds the output as commented
 lines to the source code.
 
@@ -173,10 +173,10 @@ the command to knit the child document.
 
 After the commands that send, sweave or knit the current buffer, Vim will
 save the current buffer if it has any pending changes before performing the
-tasks. After `<LocalLeader> ao`, Vim will run `R CMD BATCH --no-restore
+tasks. After `<LocalLeader>ao`, Vim will run `R CMD BATCH --no-restore
 --no-save` on the current file and show the resulting `.Rout` file in a new tab.
 Please see |R_routnotab| if you prefer that the file is open in a new split
-window. Note: The command `<LocalLeader> ao`, silently writes the current buffer
+window. Note: The command `<LocalLeader>ao`, silently writes the current buffer
 to its file if it was modified and deletes the `.Rout` file if it exists.
 
 R syntax uses ` <- ` to assign values to variables which is inconvenient to
@@ -188,13 +188,13 @@ underscore. This behavior is similar to the EMACS ESS mode some users may be
 familiar with and is enabled by default. You have to change the value of
 |R_assign| to disable underscore replacement.
 
-When you press `<LocalLeader> rh`, the plugin shows the help for the function
+When you press `<LocalLeader>rh`, the plugin shows the help for the function
 under the cursor. The plugin also checks the class of the first object passed
 as argument to the function to try to figure out whether the function is a
 generic one and whether it is more appropriate to show a specific method. The
-same procedure is followed with `<LocalLeader> rp`, that is, while printing an
+same procedure is followed with `<LocalLeader>rp`, that is, while printing an
 object. For example, if you run the code below and, then, press
-`<LocalLeader> rh` and `<LocalLeader> rp` over the two occurrences of `summary`, the
+`<LocalLeader>rh` and `<LocalLeader>rp` over the two occurrences of `summary`, the
 plugin will show different help documents and print different function methods
 in each case:
 
@@ -228,13 +228,13 @@ of getting command-line completion). The list of objects used for completion
 is the same available for omnicompletion (see |R_start_libs|). You may close
 the R documentation buffer by simply pressing `q`.
 
-The command `<LocalLeader> td` will run `dput()` with the object under cursor as
-argument and insert the output in a new tab. The command `<LocalLeader> rv` will
+The command `<LocalLeader>td` will run `dput()` with the object under cursor as
+argument and insert the output in a new tab. The command `<LocalLeader>rv` will
 also run `dput()` with the object under cursor as argument and show the output
-in a new tab, while `<LocalLeader> vs` will show it in a horizontal split, and
-`<LocalLeader> vv` will show it in a vertical split. 
+in a new tab, while `<LocalLeader>vs` will show it in a horizontal split, and
+`<LocalLeader>vv` will show it in a vertical split. 
 
-However, if the object under the cursor is a `data.frame` or a `matrix`, instead of displaying the output of `dput()`, the commands will save the `data.frame` or `matrix` in a text file with values separated by tab characters and display this file. The command `<LocalLeader> vh` will show the `head()` of the data.frame or matrix in a horizontal split that opens above the current window. This behavior can be customized with new mappings (see |Nvim-R-df-view-mappings| and |Nvim-R-df-view|), and you can configure Nvim-R to call an external application to display the data.frame or matrix. All files involved in these operations are created in Nvim-R's temporary directory and deleted when R quits.
+However, if the object under the cursor is a `data.frame` or a `matrix`, instead of displaying the output of `dput()`, the commands will save the `data.frame` or `matrix` in a text file with values separated by tab characters and display this file. The command `<LocalLeader>vh` will show the `head()` of the data.frame or matrix in a horizontal split that opens above the current window. This behavior can be customized with new mappings (see |Nvim-R-df-view-mappings| and |Nvim-R-df-view|), and you can configure Nvim-R to call an external application to display the data.frame or matrix. All files involved in these operations are created in Nvim-R's temporary directory and deleted when R quits.
 
 When completing object names (`CTRL-X CTRL-O`) you have to press `CTRL-N` to go
 forward in the list and `CTRL-P` to go backward (see |popupmenu-completion|).
@@ -284,26 +284,26 @@ mode:
 
 Go to the next chunk of R code:
 ```vim
-[count]`<LocalLeader> gn`  
+[count]<LocalLeader>gn  
 ```
 
 Go to the previous chunk of R code:
 ```vim
-[count]`<LocalLeader> gN` 
+[count]<LocalLeader>gN 
 ```
 
-You can also press `<LocalLeader> gt` to go the corresponding line in the
+You can also press `<LocalLeader>gt` to go the corresponding line in the
 generated `.tex` file (if SyncTeX is enabled).
 
-The commands `<LocalLeader> cc`, `ce`, `cd` and `ca` send the current chunk of R code
-to R Console. The command `<LocalLeader> ch` sends the R code from the first
+The commands `<LocalLeader>cc`, `ce`, `cd` and `ca` send the current chunk of R code
+to R Console. The command `<LocalLeader>ch` sends the R code from the first
 chunk up to the current line.
 
-The commands `<LocalLeader> kn` builds the `.tex` file from the Rnoweb one using
-the knitr package and `<LocalLeader> kp` compiles the pdf; for Sweave, the
-commands are, respectively `<LocalLeader> sw` and `<LocalLeader> sp`. You can jump
+The commands `<LocalLeader>kn` builds the `.tex` file from the Rnoweb one using
+the knitr package and `<LocalLeader>kp` compiles the pdf; for Sweave, the
+commands are, respectively `<LocalLeader>sw` and `<LocalLeader>sp`. You can jump
 from the Rnoweb file to the PDF (forward search) with the command
-`<LocalLeader> gp`. The command to jump from a specific location in the PDF to
+`<LocalLeader>gp`. The command to jump from a specific location in the PDF to
 the corresponding line in the Rnoweb (backward search) is specific to each pdf
 viewer:
 
@@ -354,7 +354,7 @@ until you manually delete them.
 
 ## The Object Browser
 
-You have to use `<LocalLeader> ro` to either open or close the Object Browser.
+You have to use `<LocalLeader>ro` to either open or close the Object Browser.
 The Object Browser has two views: .GlobalEnv and Libraries. If you press
 <Enter> on the first line of the Object Browser it will toggle the view
 between the objects in .GlobalEnv and the currently loaded libraries.
@@ -418,10 +418,10 @@ Notes:
 
 ## Commenting and uncommenting lines
 
-You can toggle the state of a line as either commented or uncommented by typing `<LocalLeader> xx`. The string used to comment the line will be `# `, `## ` or `### `, depending on the values of `R_indent_commented` and `r_indent_ess_comments` (see |R_rcomment_string|).
+You can toggle the state of a line as either commented or uncommented by typing `<LocalLeader>xx`. The string used to comment the line will be `# `, `## ` or `### `, depending on the values of `R_indent_commented` and `r_indent_ess_comments` (see |R_rcomment_string|).
 
 You can also add the string `# ` to the beginning of a line by typing
-`<LocalLeader> xc` and remove it with `<LocalLeader> xu`. In this case, you can set
+`<LocalLeader>xc` and remove it with `<LocalLeader>xu`. In this case, you can set
 the value of `R_rcomment_string` to control what string will be added
 to the beginning of the line. For example:
 
@@ -430,7 +430,7 @@ let R_rcomment_string = '# '
 ```
 
 Finally, you can also add comments to the right of a line with the
-`<LocalLeader> ;` shortcut. By default, the comment starts at the 40th column,
+`<LocalLeader>;` shortcut. By default, the comment starts at the 40th column,
 which can be changed by setting the value of `r_indent_comment_column`, as
 below:
 
@@ -439,7 +439,7 @@ let r_indent_comment_column = 20
 ```
 
 If the line is longer than 38 characters, the comment will start two columns
-after the last character in the line. If you are running `<LocalLeader> ;` over a
+after the last character in the line. If you are running `<LocalLeader>;` over a
 selection of lines, the comments will be aligned according to the longest
 line.
 
@@ -477,7 +477,7 @@ following:
 
    2. In the R Console, run the command `debug(funcname)` where `funcname` is
       the name of the function (not quoted). Nvim-R will send this command to
-      R Console if you press `<LocalLeader> db` in Normal mode with the cursor
+      R Console if you press `<LocalLeader>db` in Normal mode with the cursor
       over the function name.
 
    3. Call the function.
