@@ -283,11 +283,11 @@ autocmd FileType rnoweb let b:main_tex_file = substitute(expand("%"), "\....$", 
 Of course you must run either `knitr()` or `Sweave()` before trying LaTeX-Box
 omnicompletion. Please, read LaTeX-Box documentation for more information.
 
-See also: |R_latexcmd|.
+See also: [R_latexcmd](options#latex-options).
 
 ## Suggested setup for Nvim-R
 
-Please, look at section |Nvim-R-options| if you want information about the
+Please, look at section [Nvim-R-options](options) if you want information about the
 Nvim-R customization.
 
 Here are some suggestions of configuration for Vim/Neovim. To understand what
