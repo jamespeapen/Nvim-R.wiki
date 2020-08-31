@@ -506,7 +506,6 @@ goal (tested on April, 2017).
      make it executable (replace `remotelogin` and `remotehost` with the
      real values):
 
-
     ```sh
     #!/bin/sh
     ssh -t remotelogin@remotehost "PATH=/home/remotelogin/bin:\$PATH \
@@ -534,11 +533,13 @@ goal (tested on April, 2017).
         let R_nvimcom_home = '/home/locallogin/.remoteR/R_library/nvimcom'
     endif
     ```
+
    - Mount the remote directories:
 
     ```sh
     ~/bin/mountR
     ```
+
    - Start Neovim (or Vim), and start R.
 
 ## Create custom mappings for viewing data.frames or matrices
