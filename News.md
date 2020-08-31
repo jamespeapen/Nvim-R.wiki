@@ -47,7 +47,7 @@
 * The option `R_latexcmd` now is a list and the option `R_latexmk` no longer
    exists. By default, latexmk and xelatex will be called to compile pdf
    documents.
-* Arguments completion is now done by CTRL-X CTRL-O.
+* Arguments completion is now done by `CTRL-X CTRL-O`.
 * New options: `R_OutDec`, `R_csv_delim`, `R_rmdchunk`, `R_parenblock`,
    `R_bracketed_paste`, `R_complete`.
 * New command: `:RSend`.
