@@ -24,7 +24,7 @@ to deal with. Cryptic error message are bugs. Please [open an issue](https://git
 
 Patches and git pull requests are welcome. If you want a feature that only few
 people might be interested in, you can write a script to be sourced by Nvim-R
-(see |R_source|).
+(see [R_source](options#arguments-to-r-source-function)).
 
 ## Main features
 
