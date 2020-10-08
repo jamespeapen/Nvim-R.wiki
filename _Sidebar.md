@@ -12,6 +12,8 @@
 
  - [Options](Options)
 
+ - [Use](Use)
+
  - [Custom Key Bindings](Custom-Key-Bindings)
 
  - [License](License)
