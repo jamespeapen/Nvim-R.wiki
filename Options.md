@@ -353,11 +353,19 @@ put in your `vimrc`:
 let R_rnowebchunk = 0
 ```
 
-Similarly, in Rmd files the grave accent is replaced with chunk delimiters
+Similarly, in Rmd files the grave accent (backtick) is replaced with chunk delimiters
 unless you put in your `vimrc`:
 
 ```vim
 let R_rmdchunk = 0
+```
+
+You can also define a different shortcut for `R_rmdchunk`. For example, to use two 
+backticks instead of one to trigger the completion of the chunk delimiter, put in 
+your `vimrc`:
+
+```vim
+let R_rmdchunk = '``'
 ```
 
 While editing R code, `_` is replaced with `<-`. If you want to bind other
@@ -1119,9 +1127,8 @@ let R_source = '~/path/to/MyScript.vim,/path/to/AnotherScript.vim'
 ```
 
 Currently, there is only one script known to extend Nvim-R features:
-
-   Support to the devtools R package:
-   https://github.com/mllg/vim-devtools-plugin
+Support to the devtools R package:
+https://github.com/mllg/vim-devtools-plugin
 
 
 ## Completion of non R code

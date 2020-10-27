@@ -4,6 +4,7 @@
 * New options: `R_clear_console`, `R_debug`, `R_auto_start`.
 * Replace options `R_in_buffer`, `R_term` and `R_term_cmd` with a single option:
    `R_external_term`.
+* Make R_rmdchunk more flexible.
 * Change default key binding for calling debug() from `\db` to `\bg` to avoid
    conflict with \d (send line).
 
