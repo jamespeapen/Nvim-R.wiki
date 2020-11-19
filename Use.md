@@ -25,7 +25,7 @@ Action                                               | Default shortcut
 Start R (default)                                    |            \rf
 Start R (custom)                                     |            \rc
 Close R (no save)                                    |            \rq
-Stop R                                               |            :RStop
+Stop (interrupt) R                                   |            :RStop
 
 
 **Send**
