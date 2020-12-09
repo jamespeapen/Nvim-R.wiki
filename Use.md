@@ -3,7 +3,7 @@ change this behavior (see |R_external_term|).
 
 ## Key bindings
 
-Note: The `<LocalLeader>` is '\' by default.
+Note: The `<LocalLeader>` is '\\' by default.
 
 Note: It is recommended the use of different keys for `<Leader>` and
 `<LocalLeader>` to avoid clashes between filetype plugins and general plugins
