@@ -9,8 +9,8 @@ Note: The `<LocalLeader>` is '\\' by default.
 Note: It is recommended the use of different keys for `<Leader>` and
 `<LocalLeader>` to avoid clashes between filetype plugins and general plugins
 key binds. See |filetype-plugins|,
-[maplocalleader](faq-and-tips#remap-the-localleader) and
-[Nvim-R-localleader](use#local-leader).
+|maplocalleader| and
+[Nvim-R-localleader](faq-and-tips#remap-the-localleader).
 
 To use the plugin, open a `.R`, `.Rnw`, `.Rd`, `.Rmd` or `.Rrst` file with Vim and
 type `<LocalLeader>rf`. Then, you will be able to use the plugin key bindings to
@@ -230,7 +230,7 @@ The command may be abbreviated to `:Rh` and you can either press `<Tab>` to
 trigger the autocompletion of R objects names or hit `CTRL-D` to list the
 possible completions (see |cmdline-completion| for details on the various ways
 of getting command-line completion). The list of objects used for completion
-is the same available for omnicompletion (see [R_start_libs](#omnicompletion-and-syntax-highlighting)). You may close
+is the same available for omnicompletion (see [R_start_libs](options#omnicompletion-and-syntax-highlighting)). You may close
 the R documentation buffer by simply pressing `q`.
 
 The command `<LocalLeader>td` will run `dput()` with the object under cursor as
@@ -257,7 +257,7 @@ For rnoweb, rmd and rrst file types, `CTRL-X CTRL-O` can also be used to
 complete knitr chunk options if the cursor is inside the chunk header.
 
 If R is not running the completion will be based on information from the
-packages listed by [R_start_libs](#omnicompletion-and-syntax-highlighting)
+packages listed by [R_start_libs](options#omnicompletion-and-syntax-highlighting)
 (provided that the libraries were loaded at least once during a session of
 Nvim-R usage). Otherwise, the pop up menu for completion of function arguments
 will include an additional line with the name of the library where the function
@@ -342,7 +342,7 @@ In any case, the pdf viewer must be started by the Nvim-R plugin. See
 The plugin adds some features to the default syntax highlight of R code. One
 such feature is the highlight of R functions. However, functions are
 highlighted only if their libraries are loaded by R (but see
-[R_start_libs](#omnicompletion-and-syntax-highlighting).
+[R_start_libs](options#omnicompletion-and-syntax-highlighting).
 
 Note: If you have too many loaded packages Vim may be unable to load the
 list of functions for syntax highlight.
@@ -359,7 +359,7 @@ you have inserted the '$' symbol after the `data.frame` name.
 
 Only the names of objects in `.GlobalEnv` and in loaded libraries are completed.
 If R is not running, only objects of libraries listed in
-[R_start_libs](#omnicompletion-and-syntax-highlighting) will have their names
+[R_start_libs](options#omnicompletion-and-syntax-highlighting) will have their names
 completed. The omnicompletion menu is limited to 2000 items.
 
 Vim uses one file to store the names of `.GlobalEnv` objects and a list of files
