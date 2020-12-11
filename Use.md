@@ -1,5 +1,6 @@
 By default, Nvim-R will run R in a built-in terminal emulator, but you can
-change this behavior (see |R_external_term|).
+change this behavior (see
+[R_external_term](#terminal-emulator-linuxunix-only).
 
 ## Key bindings
 
@@ -7,7 +8,9 @@ Note: The `<LocalLeader>` is '\\' by default.
 
 Note: It is recommended the use of different keys for `<Leader>` and
 `<LocalLeader>` to avoid clashes between filetype plugins and general plugins
-key binds. See |filetype-plugins|, |maplocalleader| and |Nvim-R-localleader|.
+key binds. See |filetype-plugins|,
+[maplocalleader](faq-and-tips#remap-the-localleader) and
+[Nvim-R-localleader](use#local-leader).
 
 To use the plugin, open a `.R`, `.Rnw`, `.Rd`, `.Rmd` or `.Rrst` file with Vim and
 type `<LocalLeader>rf`. Then, you will be able to use the plugin key bindings to
@@ -140,7 +143,7 @@ Action                                               | Default shortcut
 Help (plugin)                                        |
 Help (R)                                             |             :Rhelp
 
-Please see |Nvim-R-key-bindings| to learn how to customize the key bindings
+Please see [Nvim-R-key-bindings](custom-key-bindings) to learn how to customize the key bindings
 without editing the plugin directly.
 
 The plugin commands that send code to R Console are the most commonly used. If
@@ -175,7 +178,8 @@ After the commands that send, sweave or knit the current buffer, Vim will
 save the current buffer if it has any pending changes before performing the
 tasks. After `<LocalLeader>ao`, Vim will run `R CMD BATCH --no-restore
 --no-save` on the current file and show the resulting `.Rout` file in a new tab.
-Please see |R_routnotab| if you prefer that the file is open in a new split
+Please see [R_routnotab](#how-to-automatically-open-the-rout-file) if you prefer
+that the file is open in a new split
 window. Note: The command `<LocalLeader>ao`, silently writes the current buffer
 to its file if it was modified and deletes the `.Rout` file if it exists.
 
@@ -186,7 +190,8 @@ syntax highlighting is off (see `:syn-on` and `:syn-off`). If necessary, it is
 possible to insert an actual underscore into your file by typing a second
 underscore. This behavior is similar to the EMACS ESS mode some users may be
 familiar with and is enabled by default. You have to change the value of
-|R_assign| to disable underscore replacement.
+[R_assign](#assignment-operator-and-rnoweb-completion-of-code-block) to disable
+underscore replacement.
 
 When you press `<LocalLeader>rh`, the plugin shows the help for the function
 under the cursor. The plugin also checks the class of the first object passed
@@ -225,7 +230,7 @@ The command may be abbreviated to `:Rh` and you can either press `<Tab>` to
 trigger the autocompletion of R objects names or hit `CTRL-D` to list the
 possible completions (see |cmdline-completion| for details on the various ways
 of getting command-line completion). The list of objects used for completion
-is the same available for omnicompletion (see |R_start_libs|). You may close
+is the same available for omnicompletion (see [R_start_libs](#omnicompletion-and-syntax-highlighting)). You may close
 the R documentation buffer by simply pressing `q`.
 
 The command `<LocalLeader>td` will run `dput()` with the object under cursor as
@@ -234,7 +239,17 @@ also run `dput()` with the object under cursor as argument and show the output
 in a new tab, while `<LocalLeader>vs` will show it in a horizontal split, and
 `<LocalLeader>vv` will show it in a vertical split. 
 
-However, if the object under the cursor is a `data.frame` or a `matrix`, instead of displaying the output of `dput()`, the commands will save the `data.frame` or `matrix` in a text file with values separated by tab characters and display this file. The command `<LocalLeader>vh` will show the `head()` of the data.frame or matrix in a horizontal split that opens above the current window. This behavior can be customized with new mappings (see |Nvim-R-df-view-mappings| and |Nvim-R-df-view|), and you can configure Nvim-R to call an external application to display the data.frame or matrix. All files involved in these operations are created in Nvim-R's temporary directory and deleted when R quits.
+However, if the object under the cursor is a `data.frame` or a `matrix`, instead
+of displaying the output of `dput()`, the commands will save the `data.frame` or
+`matrix` in a text file with values separated by tab characters and display this
+file. The command `<LocalLeader>vh` will show the `head()` of the data.frame or
+matrix in a horizontal split that opens above the current window. This behavior
+can be customized with new mappings (see
+[Nvim-R-df-view-mappings](faq-and-tips#create-custom-mappings-for-viewing-dataframes-or-matrices)
+and [Nvim-R-df-view](#view-a-data-frame-or-matrix), and you can configure Nvim-R
+to call an external application to display the data.frame or matrix. All files
+involved in these operations are created in Nvim-R's temporary directory and
+deleted when R quits.
 
 When completing object names (`CTRL-X CTRL-O`) you have to press `CTRL-N` to go
 forward in the list and `CTRL-P` to go backward (see |popupmenu-completion|).
@@ -242,14 +257,15 @@ For rnoweb, rmd and rrst file types, `CTRL-X CTRL-O` can also be used to
 complete knitr chunk options if the cursor is inside the chunk header.
 
 If R is not running the completion will be based on information from the
-packages listed by |R_start_libs| (provided that the libraries were loaded at
-least once during a session of Nvim-R usage). Otherwise, the pop up menu for
-completion of function arguments will include an additional line with the name
-of the library where the function is (if the function name can be found in
-more than one library) and the function method (if what is being shown are the
-arguments of a method and not of the function itself). For both `library()`
-and `require()`, when completing the first argument, the popup list shows the
-names of installed packages, but only if R is running.
+packages listed by [R_start_libs](#omnicompletion-and-syntax-highlighting)
+(provided that the libraries were loaded at least once during a session of
+Nvim-R usage). Otherwise, the pop up menu for completion of function arguments
+will include an additional line with the name of the library where the function
+is (if the function name can be found in more than one library) and the function
+method (if what is being shown are the arguments of a method and not of the
+function itself). For both `library()` and `require()`, when completing the
+first argument, the popup list shows the names of installed packages, but only
+if R is running.
 
 You can source all `.R` files in a directory with the Normal mode command
 `:RSourceDir`, which accepts an optional argument (the directory to be sourced).
@@ -318,7 +334,7 @@ viewer:
  - Sumatra: `<Double-click>`
 
 In any case, the pdf viewer must be started by the Nvim-R plugin. See
-|Nvim-R-SyncTeX| for details.
+[Nvim-R-SyncTeX](#synctex-support) for details.
 
 
 ## Omni completion and syntax highlighting
@@ -326,7 +342,7 @@ In any case, the pdf viewer must be started by the Nvim-R plugin. See
 The plugin adds some features to the default syntax highlight of R code. One
 such feature is the highlight of R functions. However, functions are
 highlighted only if their libraries are loaded by R (but see
-|R_start_libs|).
+[R_start_libs](#omnicompletion-and-syntax-highlighting).
 
 Note: If you have too many loaded packages Vim may be unable to load the
 list of functions for syntax highlight.
@@ -342,8 +358,9 @@ the data.frame are added to the list but they are shown in the menu only after
 you have inserted the '$' symbol after the `data.frame` name.
 
 Only the names of objects in `.GlobalEnv` and in loaded libraries are completed.
-If R is not running, only objects of libraries listed in |R_start_libs| will
-have their names completed. The omnicompletion menu is limited to 2000 items.
+If R is not running, only objects of libraries listed in
+[R_start_libs](#omnicompletion-and-syntax-highlighting) will have their names
+completed. The omnicompletion menu is limited to 2000 items.
 
 Vim uses one file to store the names of `.GlobalEnv` objects and a list of files
 for all other objects. The `.GlobalEnv` list is stored in the `$NVIMR_TMPDIR`
@@ -412,18 +429,25 @@ obj <- obj
 
 Notes:
 
- - The Object Browser enables the automatic update of the data for the omni completion of .GlobalEnv objects, and this may slowdown R if its workspace has too many objects, data.frames with too many columns or lists with too many elements (see |R_hi_fun_globenv|).
+ - The Object Browser enables the automatic update of the data for the omni
+ - completion of .GlobalEnv objects, and this may slowdown R if its workspace
+ - has too many objects, data.frames with too many columns or lists with too
+ - many elements (see [R_hi_fun_globenv](#r_hi_fun_globenv).
 
- - Names of objects are stupidly truncated if they occupy more than 62 bytes. This means that Unicode sequences might be split and become invalid.
+ - Names of objects are stupidly truncated if they occupy more than 62 bytes.
+ - This means that Unicode sequences might be split and become invalid.
 
 ## Commenting and uncommenting lines
 
-You can toggle the state of a line as either commented or uncommented by typing `<LocalLeader>xx`. The string used to comment the line will be `# `, `## ` or `### `, depending on the values of `R_indent_commented` and `r_indent_ess_comments` (see |R_rcomment_string|).
+You can toggle the state of a line as either commented or uncommented by typing
+`<LocalLeader>xx`. The string used to comment the line will be `#`, `##` or
+`###`, depending on the values of `R_indent_commented` and
+`r_indent_ess_comments` (see [R_rcomment_string](#intent-commented-lines)).
 
-You can also add the string `# ` to the beginning of a line by typing
-`<LocalLeader>xc` and remove it with `<LocalLeader>xu`. In this case, you can set
-the value of `R_rcomment_string` to control what string will be added
-to the beginning of the line. For example:
+You can also add the string `#` to the beginning of a line by typing
+`<LocalLeader>xc` and remove it with `<LocalLeader>xu`. In this case, you can
+set the value of `R_rcomment_string` to control what string will be added to the
+beginning of the line. For example:
 
 ```vim
 let R_rcomment_string = '# '
