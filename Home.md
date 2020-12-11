@@ -2,10 +2,11 @@
 
 This is a markdown version of the [official
 documentation](https://github.com/jalvesaq/Nvim-R/blob/master/doc/Nvim-R.txt).
-Most references to sections of the documentation have been hyperlinked. Any that
+I have tried to hyperlink all references to sections within the documentation. Any that
 are still enclosed in pipes (eg: see |packages| for details) refer to the vim
-documentation and can be accessed from vim (`:h packages`). If there are any
-links that have not been set or are broken, please open an issue in this repo.
+help and can be accessed from vim (`:h packages`). If there are any Nvim-R
+documentation links that have not been set or are broken, please open an issue
+in this repo.
 
 ## Authors
 
