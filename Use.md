@@ -246,7 +246,7 @@ file. The command `<LocalLeader>vh` will show the `head()` of the data.frame or
 matrix in a horizontal split that opens above the current window. This behavior
 can be customized with new mappings (see
 [Nvim-R-df-view-mappings](faq-and-tips#create-custom-mappings-for-viewing-dataframes-or-matrices)
-and [Nvim-R-df-view](#view-a-data-frame-or-matrix), and you can configure Nvim-R
+and [Nvim-R-df-view](options#view-a-data-frame-or-matrix), and you can configure Nvim-R
 to call an external application to display the data.frame or matrix. All files
 involved in these operations are created in Nvim-R's temporary directory and
 deleted when R quits.
