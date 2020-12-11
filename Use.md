@@ -342,7 +342,7 @@ In any case, the pdf viewer must be started by the Nvim-R plugin. See
 The plugin adds some features to the default syntax highlight of R code. One
 such feature is the highlight of R functions. However, functions are
 highlighted only if their libraries are loaded by R (but see
-[R_start_libs](options#omnicompletion-and-syntax-highlighting).
+[R_start_libs](options#omnicompletion-and-syntax-highlighting)).
 
 Note: If you have too many loaded packages Vim may be unable to load the
 list of functions for syntax highlight.
