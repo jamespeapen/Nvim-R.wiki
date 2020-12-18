@@ -556,7 +556,7 @@ to `RAction`, starting with a comma. The accepted arguments are:
 Examples:
 
 ```vim
-nmap <silent> <LocalLeader>vl :call RAction("viewdf", ", location='aboveleft vsp'")<CR>
-nmap <silent> <LocalLeader>vt :call RAction("viewdf", ", location='topleft 11sp', nrows=10")<CR>
+nmap <silent> <LocalLeader>vl :call RAction("viewobj", ", howto='aboveleft vsp'")<CR>
+nmap <silent> <LocalLeader>vt :call RAction("viewobj", ", howto='topleft 11sp', nrows=10")<CR>
 ```
 
