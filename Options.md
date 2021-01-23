@@ -1329,7 +1329,7 @@ let R_after_ob_open = [':tabnew %']
 ## Support for debugging functions
 
 Put the line below in your `vimrc` if do not want that the cursor jumps to the
-line being debugged when by `browser()`. Highlighting of the line being
+line being debugged (when by `browser()` is run). Highlighting of the line being
 debugged will also be disabled.
 
 ```vim
@@ -1418,7 +1418,7 @@ let R_csv_delim = ','
 ```
 
 There is also the option of configuring Nvim-R to run an R command to
-display the data. Example:
+display the data. Examples:
 
 ```vim
 let R_df_viewer = "relimp::showData(%s, font = 'Courier 14')"

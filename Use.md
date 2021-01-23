@@ -107,7 +107,7 @@ Open attachment of reference (Rmd, Rnoweb)           |            \oa
 Open PDF (cur file)                                  |            \op
 Search forward (SyncTeX)                             |            \gp
 Go to LaTeX (SyncTeX)                                |            \gt
-Debug (function)                                     |            \db
+Debug (function)                                     |            \bg
 Undebug (function)                                   |            \ud
 Build tags file (cur dir)                            |    :RBuildTags
 
