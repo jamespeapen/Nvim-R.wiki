@@ -447,7 +447,7 @@ control the behavior of the Object Browser:
 ```vim
 let R_objbr_opendf = 1    " Show data.frames elements
 let R_objbr_openlist = 0  " Show lists elements
-let R_objbr_allnames = 0  " Show .GlobalEnv hidden objects
+let R_objbr_allnames = 0  " Show hidden objects
 ```
 
 Objects whose names start with a "." are hidden by default. If you want them
@@ -1334,6 +1334,13 @@ debugged will also be disabled.
 
 ```vim
 let R_debug = 0
+```
+
+Nvim-R puts the cursor in the R Console when the debugging starts. If you do
+not want this, put this in your `vimrc`:
+
+```vim
+let R_dbg_jump = 0
 ```
 
 

@@ -1,7 +1,7 @@
 ### 0.9.14.1 (2020-07-04)
 
 * Delete options `R_ls_env_tol`, `R_objbr_labelerr`, `R_show_arg_help`.
-* New options: `R_clear_console`, `R_debug`, `R_auto_start`.
+* New options: `R_clear_console`, `R_debug`, `R_auto_start`, `R_dbg_jump`.
 * Replace options `R_in_buffer`, `R_term` and `R_term_cmd` with a single option:
    `R_external_term`.
 * Make R_rmdchunk more flexible.
