@@ -15,7 +15,7 @@ in this repo.
 
 Version: `0.9.14.1`
 
-For Neovim >= `0.3.4` and Vim >= `8.1`
+For Neovim >= `0.4.3` and Vim >= `8.1.1705`
 
 ## Overview
 

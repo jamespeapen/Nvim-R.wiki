@@ -659,17 +659,18 @@ in your `vimrc`:
 let R_hi_fun = 0
 ```
 
-In either Neovim >= 0.4.3 or Vim >= 8.1.1705, a float window with addtional
-information is shown during omni completion. In Neovim only, if you want to
-change the highlighting of the text describing the object whose name is being
-completed, the line separating the description from either the function
-arguments or the object summary, and, when completing a function argument, the
-name of the argument, choose what highlighting groups you want to use (see
-|highlight-groups| )and put in your `init.vim` lines as in the example:
+A float window with addtional information is shown during omni completion.
+In Neovim only, if you want to change the highlighting of the float window,
+you should choose what highlighting groups you want to use (see
+|highlight-groups|) and put in your `init.vim` lines as in the example:
 
 ```vim
+" text describing the object whose name is being completed
 hi def link previewDescr Title
+" the line separating the description from either the function arguments or
+" the object summary 
 hi def link previewSep   PreProc
+" the name of the argument (when completing function arguments)
 hi def link previewArg Statement
 ```
 
