@@ -487,15 +487,18 @@ document.
 
 The valid values of `R_nvimpager` are:
 
-- `vertical`  : Split the window vertically if the editor width is large
-                 enough; otherwise, split the window horizontally and attempt
-                 to set the window height to at least 20 lines.
-                 This is the default.
-- `tab`       : Show the help document in a new tab. If there is already a
-                 tab with an R help document tab, use it.
-                 This is the default if `R_external_term` = 1.
+- `vertical`  : Split the window vertically if the editor width is large enough;
+  otherwise, split the window horizontally and attempt to set the window height
+  to at least 20 lines.  This is the default.
+
+- `tab`       : Show the help document in a new tab. If there is already a tab
+  with an R help document tab, use it.  This is the default if
+  [`R_external_term`](#terminal-emulator-linuxunix-only) = 1.
+
 - `horizontal`: Split the window horizontally.
+
 - `tabnew`    : Show the help document in a new tab.
+
 - `no`        : Do not show R documentation in Vim.
 
 The window will be considered large enough if it has more columns than
@@ -1403,7 +1406,7 @@ display the data. Examples:
 let R_df_viewer = "relimp::showData(%s, font = 'Courier 14')"
 ```
 
-The value of R_df_viewer is a string and the substring `%s` is replaced by the
+The value of `R_df_viewer` is a string and the substring `%s` is replaced by the
 name of the object under the cursor.
 
 ## SyncTeX support

@@ -21,7 +21,7 @@ The above example shows how to add a key binding to start R for <Leader>sr
 for just r buffers. The default <LocalLeader>rf still exists. After changing
 the maps in your `vimrc`, you have to restart Vim. If you want to remove the
 default mappings, you can set
-[R_user_maps_only](options#disable-nvim-r-commands).
+[`R_user_maps_only`](options#disable-nvim-r-commands).
 
 Only the custom key bindings for Normal mode are shown in Vim's menu, but
 you can type `:map` to see the complete list of current mappings, and below is
@@ -135,7 +135,8 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - ROpenLists
 - RCloseLists
 
-See also: [R_user_maps_only](options#disable-nvim-r-commands) and [R_disable_cmds](options#disable-nvim-r-commands).
+See also: [`R_user_maps_only`](options#disable-nvim-r-commands) and
+[`R_disable_cmds`](options#disable-nvim-r-commands).
 
 The completion of function arguments only happens in Insert mode.
 
@@ -186,4 +187,4 @@ you can create a shortcut to it by following the example:
    map <silent> <LocalLeader>s :call g:SendCmdToR("search()")<CR>
 ```
 
-See also: [R_source](options#arguments-to-r-source-function)
+See also: [`R_source`](options#arguments-to-r-source-function)
