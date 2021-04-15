@@ -7,7 +7,7 @@ others would be very time consuming to fix without breaking anything.
 The R's `source()` function of the base package prints an extra new line
 between commands if the option `echo = TRUE`, and error and warning messages are
 printed only after the entire code is sourced. This makes it more difficult to
-find errors in the code sent to R. 
+find errors in the code sent to R.
 
 Details: https://stat.ethz.ch/pipermail/r-devel/2012-December/065352.html
 
@@ -20,7 +20,7 @@ Normal, Visual and Insert modes.
 ## Functions are not always correctly sent to R
 
 The plugin is only capable of recognizing functions defined using the `<-`
-operator. Also, only current function scope is sent to R. 
+operator. Also, only current function scope is sent to R.
 
 See: https://github.com/jalvesaq/Nvim-R/issues/34
 
@@ -37,26 +37,26 @@ do the tasks to avoid any risk of corrupting R's memory. It will tell Vim
 that "R is busy" and Vim will display this message. Everything should work
 as expected again after any valid code is executed in the R Console.
 
- ## R must be started by Vim
+## R must be started by Vim
 
 The communication between Vim and R will work only if R was started by
 Vim through the `<LocalLeader>rf` command because the plugin was designed to
 connect each Vim instance with its own R instance.
 
 If you start R before Vim, it will not inherit the environment
-variables `R_DEFAULT_PACKAGES`, `NVIMR_TMPDIR`, `NVIMR_COMPLDIR`, `NVIMR_ID`, 
-and `NVIMR_SECRET` from Vim . 
+variables `R_DEFAULT_PACKAGES`, `NVIMR_TMPDIR`, `NVIMR_COMPLDIR`, `NVIMR_ID`,
+and `NVIMR_SECRET` from Vim .
 
 `R_DEFAULT_PACKAGES` induces R to load `nvimcom`; `NVIMR_TMPDIR` is the path
-used by the R package `nvimcom` to save temporary files used by Nvim-R to: 
-perform omnicompletion, show R documentation in a Vim buffer, and update 
+used by the R package `nvimcom` to save temporary files used by Nvim-R to:
+perform omnicompletion, show R documentation in a Vim buffer, and update
 the Object Browser. The two last ones are used by Nvim-R and by `nvimcom`
-to know that the connections are valid. Unless you are running R in a 
+to know that the connections are valid. Unless you are running R in a
 Neovim's built-in terminal (which is the default on Unix), if you use Vim
-to start R, but then close Vim, some variables will become outdated. 
-Additionally, Nvim-R sets the value of its internal variable `SendCmdToR` 
+to start R, but then close Vim, some variables will become outdated.
+Additionally, Nvim-R sets the value of its internal variable `SendCmdToR`
 from `SendCmdToR_fake` to the appropriate value when R is successfully started.
-It is possible to set the values of all those variables and start the TCP 
+It is possible to set the values of all those variables and start the TCP
 client-server manually, but it is not practical to do so.
 
 Please see the explanation on the communication between Vim and R at the end

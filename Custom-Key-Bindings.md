@@ -187,4 +187,3 @@ you can create a shortcut to it by following the example:
 ```
 
 See also: [R_source](options#arguments-to-r-source-function)
-

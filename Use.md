@@ -1,6 +1,6 @@
 By default, Nvim-R will run R in a built-in terminal emulator, but you can
 change this behavior (see
-[R_external_term](#terminal-emulator-linuxunix-only).
+[`R_external_term`](#terminal-emulator-linuxunix-only).
 
 ## Key bindings
 
@@ -8,8 +8,7 @@ Note: The `<LocalLeader>` is '\\' by default.
 
 Note: It is recommended the use of different keys for `<Leader>` and
 `<LocalLeader>` to avoid clashes between filetype plugins and general plugins
-key binds. See |filetype-plugins|,
-|maplocalleader| and
+key binds. See `|filetype-plugins|`, `|maplocalleader|` and
 [Nvim-R-localleader](faq-and-tips#remap-the-localleader).
 
 To use the plugin, open a `.R`, `.Rnw`, `.Rd`, `.Rmd` or `.Rrst` file with Vim and
@@ -21,7 +20,7 @@ list below, the backslash represents the `<LocalLeader>`. Not all menu items and
 key bindings are enabled in all filetypes supported by the plugin (r, rnoweb,
 rhelp, rrst, rmd).
 
-**Start/Close**
+#### Start/Close
 
 Action                                               | Default shortcut
 -----------------------------------------------------|--------------------
@@ -31,7 +30,7 @@ Close R (no save)                                    |            \rq
 Stop (interrupt) R                                   |            :RStop
 
 
-**Send**
+#### Send
 
 Action                                               | Default shortcut
 -----------------------------------------------------|--------------------
@@ -69,7 +68,7 @@ Right part of line (cur)                             |            \r<Right>
 Line (evaluate and insert the output a comment)      |            \o
 All lines above the current one                      |            \su
 
-**Command**
+## Command
 
 Action                                               | Default shortcut
 -----------------------------------------------------|--------------------
@@ -111,7 +110,7 @@ Debug (function)                                     |            \bg
 Undebug (function)                                   |            \ud
 Build tags file (cur dir)                            |    :RBuildTags
 
-**Edit**
+## Edit
 
 Action                                               | Default shortcut
 -----------------------------------------------------|--------------------
@@ -127,7 +126,7 @@ Add/Align right comment (line, sel)                  |             \;
 Go (next R chunk)                                    |            \gn
 Go (previous R chunk)                                |            \gN
 
-**Object Browser**
+## Object Browser
 
 Action                                               | Default shortcut
 -----------------------------------------------------|--------------------
@@ -136,23 +135,29 @@ Expand (all lists)                                   |            \r=
 Collapse (all lists)                                 |            \r-
 Toggle (cur)                                         |          Enter
 
-**Help**
+## Help
 
 Action                                               | Default shortcut
 -----------------------------------------------------|--------------------
 Help (plugin)                                        |
 Help (R)                                             |             :Rhelp
 
-Please see [Nvim-R-key-bindings](custom-key-bindings) to learn how to customize the key bindings
-without editing the plugin directly.
+Please see [Nvim-R-key-bindings](custom-key-bindings) to learn how to customize
+the key bindings without editing the plugin directly.
 
 The plugin commands that send code to R Console are the most commonly used. If
 the code to be sent to R has a single line it is sent directly to the R Console.
 If it has more than one line (a selection of lines, a block of lines between
 two marks, a paragraph etc) the lines are written to a file and the plugin
-sends R the command to source the file. 
+sends R the command to source the file.
 
-To send  the line currently under the cursor to the R Console you should type `<LocalLeader>d`. If you want to see what lines are being sourced when sending a selection of lines, you can use either `<LocalLeader>se` or `<LocalLeader>sa` instead of `<LocalLeader>ss`. The `<LocalLeader>m{motion}` command sends the lines from the motion command that follows `<LocalLeader>m`, e.g. <LocalLeader>m} (from the current line to the end of paragraph) or `<LocalLeader>m3j` (the next 3 lines including the current line).
+To send  the line currently under the cursor to the R Console you should type
+`<LocalLeader>d`. If you want to see what lines are being sourced when sending a
+selection of lines, you can use either `<LocalLeader>se` or `<LocalLeader>sa`
+instead of `<LocalLeader>ss`. The `<LocalLeader>m{motion}` command sends the
+lines from the motion command that follows `<LocalLeader>m`, e.g.
+`<LocalLeader>m}` (from the current line to the end of paragraph) or
+`<LocalLeader>m3j` (the next 3 lines including the current line).
 
 You can also use the command `:RSend` to type and, then, send a line of code
 to R. If you use this command frequently, you may consider creating a map for
@@ -178,20 +183,20 @@ After the commands that send, sweave or knit the current buffer, Vim will
 save the current buffer if it has any pending changes before performing the
 tasks. After `<LocalLeader>ao`, Vim will run `R CMD BATCH --no-restore
 --no-save` on the current file and show the resulting `.Rout` file in a new tab.
-Please see [R_routnotab](#how-to-automatically-open-the-rout-file) if you prefer
-that the file is open in a new split
-window. Note: The command `<LocalLeader>ao`, silently writes the current buffer
-to its file if it was modified and deletes the `.Rout` file if it exists.
+Please see [`R_routnotab`](#how-to-automatically-open-the-rout-file) if you
+prefer that the file is open in a new split window. Note: The command
+`<LocalLeader>ao`, silently writes the current buffer to its file if it was
+modified and deletes the `.Rout` file if it exists.
 
 R syntax uses ` <- ` to assign values to variables which is inconvenient to
-type. In insert mode, typing a single underscore, `_`, will write ` <- `,
-unless you are typing inside a string. The replacement will always happen if
-syntax highlighting is off (see `:syn-on` and `:syn-off`). If necessary, it is
-possible to insert an actual underscore into your file by typing a second
-underscore. This behavior is similar to the EMACS ESS mode some users may be
-familiar with and is enabled by default. You have to change the value of
-[R_assign](#assignment-operator-and-rnoweb-completion-of-code-block) to disable
-underscore replacement.
+type. In insert mode, typing a single underscore, `_`, will write ` <- `, unless
+you are typing inside a string. The replacement will always happen if syntax
+highlighting is off (see `:syn-on` and `:syn-off`). If necessary, it is possible
+to insert an actual underscore into your file by typing a second underscore.
+This behavior is similar to the EMACS ESS mode some users may be familiar with
+and is enabled by default. You have to change the value of
+[`R_assign`](#assignment-operator-and-rnoweb-completion-of-code-block) to
+disable underscore replacement.
 
 When you press `<LocalLeader>rh`, the plugin shows the help for the function
 under the cursor. The plugin also checks the class of the first object passed
@@ -199,9 +204,9 @@ as argument to the function to try to figure out whether the function is a
 generic one and whether it is more appropriate to show a specific method. The
 same procedure is followed with `<LocalLeader>rp`, that is, while printing an
 object. For example, if you run the code below and, then, press
-`<LocalLeader>rh` and `<LocalLeader>rp` over the two occurrences of `summary`, the
-plugin will show different help documents and print different function methods
-in each case:
+`<LocalLeader>rh` and `<LocalLeader>rp` over the two occurrences of `summary`,
+the plugin will show different help documents and print different function
+methods in each case:
 
 ```r
 y <- rnorm(100)
@@ -228,16 +233,16 @@ To get help on an R topic, you can also type in Vim (Normal mode):
 
 The command may be abbreviated to `:Rh` and you can either press `<Tab>` to
 trigger the autocompletion of R objects names or hit `CTRL-D` to list the
-possible completions (see |cmdline-completion| for details on the various ways
+possible completions (see `|cmdline-completion|` for details on the various ways
 of getting command-line completion). The list of objects used for completion
-is the same available for omnicompletion (see [R_start_libs](options#omnicompletion-and-syntax-highlighting)). You may close
+is the same available for omnicompletion (see [`R_start_libs`](options#omnicompletion-and-syntax-highlighting)). You may close
 the R documentation buffer by simply pressing `q`.
 
 The command `<LocalLeader>td` will run `dput()` with the object under cursor as
 argument and insert the output in a new tab. The command `<LocalLeader>rv` will
 also run `dput()` with the object under cursor as argument and show the output
 in a new tab, while `<LocalLeader>vs` will show it in a horizontal split, and
-`<LocalLeader>vv` will show it in a vertical split. 
+`<LocalLeader>vv` will show it in a vertical split.
 
 However, if the object under the cursor is a `data.frame` or a `matrix`, instead
 of displaying the output of `dput()`, the commands will save the `data.frame` or
@@ -252,12 +257,12 @@ involved in these operations are created in Nvim-R's temporary directory and
 deleted when R quits.
 
 When completing object names (`CTRL-X CTRL-O`) you have to press `CTRL-N` to go
-forward in the list and `CTRL-P` to go backward (see |popupmenu-completion|).
+forward in the list and `CTRL-P` to go backward (see `|popupmenu-completion|`).
 For rnoweb, rmd and rrst file types, `CTRL-X CTRL-O` can also be used to
 complete knitr chunk options if the cursor is inside the chunk header.
 
 If R is not running the completion will be based on information from the
-packages listed by [R_start_libs](options#omnicompletion-and-syntax-highlighting)
+packages listed by [`R_start_libs`](options#omnicompletion-and-syntax-highlighting)
 (provided that the libraries were loaded at least once during a session of
 Nvim-R usage). Otherwise, the pop up menu for completion of function arguments
 will include an additional line with the name of the library where the function
@@ -305,12 +310,12 @@ mode:
 
 Go to the next chunk of R code:
 ```vim
-[count]<LocalLeader>gn  
+[count]<LocalLeader>gn
 ```
 
 Go to the previous chunk of R code:
 ```vim
-[count]<LocalLeader>gN 
+[count]<LocalLeader>gN
 ```
 
 You can also press `<LocalLeader>gt` to go the corresponding line in the
@@ -347,13 +352,13 @@ In any case, the pdf viewer must be started by the Nvim-R plugin. See
 The plugin adds some features to the default syntax highlight of R code. One
 such feature is the highlight of R functions. However, functions are
 highlighted only if their libraries are loaded by R (but see
-[R_start_libs](options#omnicompletion-and-syntax-highlighting)).
+[`R_start_libs`](options#omnicompletion-and-syntax-highlighting)).
 
 Note: If you have too many loaded packages Vim may be unable to load the
 list of functions for syntax highlight.
 
 Vim can automatically complete the names of R objects when `CTRL-X CTRL-O` is
-pressed in insert mode (see |omni-completion| for details). Omni completion
+pressed in insert mode (see `|omni-completion|` for details). Omni completion
 shows in a pop up menu the name of the object, its class and its environment
 (most frequently, its package name). If the object is a function, the plugin
 also shows the function arguments in a attached float  window.
@@ -364,7 +369,7 @@ you have inserted the '$' symbol after the `data.frame` name.
 
 Only the names of objects in `.GlobalEnv` and in loaded libraries are completed.
 If R is not running, only objects of libraries listed in
-[R_start_libs](options#omnicompletion-and-syntax-highlighting) will have their names
+[`R_start_libs`](options#omnicompletion-and-syntax-highlighting) will have their names
 completed. The omnicompletion menu is limited to 2000 items.
 
 Vim uses one file to store the names of `.GlobalEnv` objects and a list of files
@@ -395,8 +400,8 @@ for(n in names(vlabs))
 In the Object Browser window, while in Normal mode, you can either press
 <Enter> or double click (GVim only) over a `data.frame` or list to show/hide its
 elements (not if viewing the content of loaded libraries). If you are running
-R in an environment where the string UTF-8 is part of either LC_MESSAGES or
-LC_ALL variables, Unicode line drawing characters will be used to draw lines
+R in an environment where the string UTF-8 is part of either `LC_MESSAGES` or
+`LC_ALL` variables, Unicode line drawing characters will be used to draw lines
 in the Object Browser. This is the case of most Linux distributions.
 
 In the Libraries view, you can either double click or press <Enter> on a
@@ -434,20 +439,20 @@ obj <- obj
 
 Notes:
 
- - The Object Browser enables the automatic update of the data for the omni
- - completion of .GlobalEnv objects, and this may slowdown R if its workspace
- - has too many objects, data.frames with too many columns or lists with too
- - many elements (see [R_hi_fun_globenv](#r_hi_fun_globenv).
+- The Object Browser enables the automatic update of the data for the omni
+  completion of .GlobalEnv objects, and this may slowdown R if its workspace has
+  too many objects, data.frames with too many columns or lists with too many
+  elements (see [`R_hi_fun_globenv`](#r_hi_fun_globenv).
 
- - Names of objects are stupidly truncated if they occupy more than 62 bytes.
- - This means that Unicode sequences might be split and become invalid.
+- Names of objects are stupidly truncated if they occupy more than 62 bytes.
+  This means that Unicode sequences might be split and become invalid.
 
 ## Commenting and uncommenting lines
 
 You can toggle the state of a line as either commented or uncommented by typing
 `<LocalLeader>xx`. The string used to comment the line will be `#`, `##` or
 `###`, depending on the values of `R_indent_commented` and
-`r_indent_ess_comments` (see [R_rcomment_string](#intent-commented-lines)).
+`r_indent_ess_comments` (see [`R_rcomment_string`](#intent-commented-lines)).
 
 You can also add the string `#` to the beginning of a line by typing
 `<LocalLeader>xc` and remove it with `<LocalLeader>xu`. In this case, you can
@@ -473,25 +478,25 @@ selection of lines, the comments will be aligned according to the longest
 line.
 
 Note: While typing comments the leader comment string is automatically added
-to new lines when you reach 'textwidth' but not when you press <Enter>.
-Please, read the Vim help about 'formatoptions' and |fo-table|. For example,
+to new lines when you reach 'textwidth' but not when you press `<Enter>`.
+Please, read the Vim help about 'formatoptions' and `|fo-table|`. For example,
 you can add the following line to your `vimrc` if you want the comment string
-being added after <Enter>:
+being added after `<Enter>`:
 
 ```vim
 autocmd FileType r setlocal formatoptions-=t formatoptions+=croql
 ```
 
 Tip: You can use Vim substitution command `:%s/#.*//` to delete all comments
-in a buffer (see |:s| and |pattern-overview|).
+in a buffer (see `|:s|` and `|pattern-overview|`).
 
-##JBuild a tags file to jump to function definitions
+## JBuild a tags file to jump to function definitions
 
 Vim can jump to functions defined in other files if you press `CTRL-]` over the
 name of a function, but it needs a tags file to be able to find the function
-definition (see |tags-and-searches|). The command `:RBuildTags` calls the R
+definition (see `|tags-and-searches|`). The command `:RBuildTags` calls the R
 functions `rtags()` and `etags2ctags` to build the tags file for the R scripts
-in the current directory. Please read |Nvim-R-tagsfile| to learn how to create
+in the current directory. Please read `|Nvim-R-tagsfile|` to learn how to create
 a tags file referencing source code located in other directories, including
 the entire R source code.
 

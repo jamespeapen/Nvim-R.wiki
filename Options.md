@@ -77,7 +77,6 @@ Option                                                                          
 |[Nvim-R-df-view](#view-a-data-frame-or-matrix)                                 |Options for visualizing a data.frame or matrix
 |[Nvim-R-SyncTeX](#synctex-support)                                             |Options for SyncTeX
 
-
 ## Start R automatically
 
 By default, you have to start R manually with the command `<LocalLeader>rf`.
@@ -96,12 +95,13 @@ let R_auto_start = 2
 ```
 
 ## R in Vim/Neovim built-in terminal
-By default, R runs in a Vim/Neovim buffer created with the command `:term`,
-and the <Esc> key is mapped to stop the Terminal mode and go to Normal mode.
-In Terminal mode, What you type is passed directly to R while in Normal mode
-Vim's navigation commands work as usual (see |motion.txt|).
 
-If you need the <Esc> key in R, for example if you want to use `vi`, `vim` or
+By default, R runs in a Vim/Neovim buffer created with the command `:term`,
+and the `<Esc>` key is mapped to stop the Terminal mode and go to Normal mode.
+In Terminal mode, What you type is passed directly to R while in Normal mode
+Vim's navigation commands work as usual (see `|motion.txt|`).
+
+If you need the `<Esc>` key in R, for example if you want to use `vi`, `vim` or
 `nvim` within R Console, put in your `vimrc`:
 
 ```vim
@@ -142,10 +142,10 @@ You may either use the package colorout (Unix only) to colorize R output or
 let Neovim highlight the terminal contents as it was a .Rout file type. Two
 advantages of colorout are the possibility of highlighting numbers close to
 zero in a different color and the distinction between stdout and stderr. The
-value of R_hl_term (0 or 1) determines whether Neovim should syntax highlight
+value of `R_hl_term` (0 or 1) determines whether Neovim should syntax highlight
 the R output, and its default value will be set to 0 if the package colorout
 is loaded. If you prefer do not rely on the auto detection of colorout, you
-should set the value of R_hl_term in your `vimrc`. Example:
+should set the value of `R_hl_term` in your `vimrc`. Example:
 
 ```vim
 let R_hl_term = 0
@@ -163,7 +163,7 @@ let R_OutDec = ','
 
 On Unix systems, BEFORE sending a command to R Console, if the terminal width
 has changed, Vim/Neovim will send to nvimcom the command `options(width=X)`,
-where X is the new terminal width. You can set the value of R_setwidth to 0 to
+where X is the new terminal width. You can set the value of `R_setwidth` to 0 to
 avoid the width being set. Example:
 
 ```vim
@@ -202,12 +202,12 @@ let R_buffer_opts = "winfixwidth nobuflisted"
 
 Tips:
 
-  - Use the commands `CTRL-W H` and `CTRL-W K` to switch the editor and the R
-    console orientation (vertical and horizontal). See |window-moving| for a
-    complete description of commands.
+- Use the commands `CTRL-W H` and `CTRL-W K` to switch the editor and the R
+  console orientation (vertical and horizontal). See `|window-moving|` for a
+  complete description of commands.
 
-  - If you have set the option 'number' and want to disable it just for the
-    built-in terminal emulator, put in your `init.vim`:
+- If you have set the option 'number' and want to disable it just for the
+  built-in terminal emulator, put in your `init.vim`:
 
 ```vim
 autocmd TermOpen * setlocal nonumber
@@ -219,8 +219,8 @@ or in your `vimrc`:
 autocmd TerminalOpen * setlocal nonumber
 ```
 
-  - If you want to press `gz` in Normal mode to emulate the `<C-a>z` Tmux
-    command (zoom Window), put the following in your `vimrc`:
+- If you want to press `gz` in Normal mode to emulate the `<C-a>z` Tmux command
+  (zoom Window), put the following in your `vimrc`:
 
 ```vim
  " Emulate Tmux ^az
@@ -247,7 +247,6 @@ let R_external_term = 1
 Then, R will start in an external terminal emulator (useful if you use two
 monitors and want Vim/Neovim and R separate from each other), and Tmux will be
 used to send commands from Vim/Neovim to R.
-
 
 ## Terminal emulator (Linux/Unix only)
 
@@ -327,7 +326,6 @@ let R_save_win_pos = 0
 let R_arrange_windows = 0
 ```
 
-
 If you want R and GVim windows always in a specific arrangement, regardless of
 their state when you have quited R for the last time, you should arrange them
 in the way you want, quit R, change in your `vimrc` only the value of
@@ -341,7 +339,6 @@ by R, you will want to put in your `vimrc`:
 ```vim
 let R_set_home_env = 0
 ```
-
 
 ## Assignment operator and Rnoweb completion of code block
 
@@ -359,8 +356,8 @@ unless you put in your `vimrc`:
 let R_rmdchunk = 0
 ```
 
-You can also define a different shortcut for `R_rmdchunk`. For example, to use two 
-backticks instead of one to trigger the completion of the chunk delimiter, put in 
+You can also define a different shortcut for `R_rmdchunk`. For example, to use two
+backticks instead of one to trigger the completion of the chunk delimiter, put in
 your `vimrc`:
 
 ```vim
@@ -424,7 +421,6 @@ let R_objbr_place = 'LEFT'
 let R_objbr_place = 'RIGHT'
 ```
 
-
 The minimum width of the Object Browser window is 9 columns. You can change
 the object browser's default width by setting the value of `R_objbr_w` in your
 `vimrc`, as below:
@@ -482,7 +478,7 @@ changed to a suitable value if it is set to "no" after Vim startup.
 If you want to see R documentation in Vim, but are not satisfied with the
 way it works, please, read the [subsection](#details-and-other-options) below.
 
-### Details and other options:
+### Details and other options
 
 The plugin key bindings will remain active in the documentation buffer, and,
 thus, you will be able to send commands to R as you do while editing an R
@@ -503,21 +499,20 @@ The valid values of `R_nvimpager` are:
 - `no`        : Do not show R documentation in Vim.
 
 The window will be considered large enough if it has more columns than
-R_editor_w + R_help_w. These variables control the minimum
-width of the editor window and the help window, and their default values are,
-respectively, 66 and 46. Thus, if you want to have more control over Vim's
-behavior while opening R's documentations, you will want to set different
-values to some variables in your `vimrc`, as in the example:
+`R_editor_w` + `R_help_w`. These variables control the minimum width of the
+editor window and the help window, and their default values are, respectively,
+66 and 46. Thus, if you want to have more control over Vim's behavior while
+opening R's documentations, you will want to set different values to some
+variables in your `vimrc`, as in the example:
 
 ```vim
 let R_editor_w = 80
 let R_editor_h = 60
 ```
 
-Unless the value of `R_nvimpager` is "tabnew", the buffer name will always be
-"R_doc" to force the reuse of the window when users jump from one help page to
+Unless the value of `R_nvimpager` is `tabnew`, the buffer name will always be
+`R_doc` to force the reuse of the window when users jump from one help page to
 another.
-
 
 ## R path and application names
 
@@ -557,7 +552,6 @@ R CMD BATCH current_script.R
 If it is necessary to call a different application to run the above commands
 in your system, you should set the value of `R_cmd` in your `vimrc`.
 
-
 ## Arguments to R~
 
 Set this option in your `vimrc` if you want to pass command line arguments to
@@ -570,7 +564,6 @@ let R_args = ['--no-save', '--quiet']
 On Linux, there is no default value for `R_args`. On Windows, the default
 value is `['--sdi']`, but you may change it to `['--mdi']` if you do not like
 the SDI style of the graphical user interface.
-
 
 ## Omnicompletion and syntax highlighting
 
@@ -585,7 +578,6 @@ value of R_start_libs:
 ```vim
 let R_start_libs = 'base,stats,graphics,grDevices,utils,methods'
 ```
-
 
 ### `Rout_more_colors`
 
@@ -611,6 +603,7 @@ let g:Rout_continue_str = '… '
 ```
 
 ### `R_hi_fun_paren`
+
 By default, Nvim-R highlights the names of R functions even if they are not
 followed by a parenthesis. If you prefer to highlight R functions only if
 the `(` is typed, put in your `vimrc`:
@@ -623,6 +616,7 @@ Note: The syntax highlighting is slower when `R_hi_fun_paren` is 1, and,
 depending on your system configuration, the slowness might be noticeable.
 
 ### `R_hi_fun_globenv`
+
 By default, functions from `.GlobalEnv` and other environments in the
 `search()` path whose names do not start with `"package:"` are not immediately
 highlighted to avoid the need of nvimcom saving a temporary file with the list
@@ -661,20 +655,19 @@ let R_hi_fun = 0
 A float window with addtional information is shown during omni completion.
 In Neovim only, if you want to change the highlighting of the float window,
 you should choose what highlighting groups you want to use (see
-|highlight-groups|) and put in your `init.vim` lines as in the example:
+`|highlight-groups|`) and put in your `init.vim` lines as in the example:
 
 ```vim
 " text describing the object whose name is being completed
 hi def link previewDescr Title
 " the line separating the description from either the function arguments or
-" the object summary 
+" the object summary
 hi def link previewSep   PreProc
 " the name of the argument (when completing function arguments)
 hi def link previewArg Statement
 ```
 
 The default values are, respectively, NormalFloat, NormalFloat and Special.
-
 
 ## How to automatically open the .Rout file
 
@@ -699,7 +692,7 @@ let R_indent_commented = 0
 ```
 
 The string used to comment text with `<LocalLeader>xc`, `<LocalLeader>xu`,
-`<LocalLeader>xx` and `<LocalLeader>o` is defined by R_rcomment_string.
+`<LocalLeader>xx` and `<LocalLeader>o` is defined by `R_rcomment_string`.
 Example:
 
 ```vim
@@ -709,11 +702,9 @@ let R_rcomment_string = '# '
 If the value of `r_indent_ess_comments` is 1, `R_rcomment_string` will be
 overridden and the string used to comment the line will change according to
 the value of `R_indent_commented` ("## " if 0 and "### " if 1; see
-|ft-r-indent|).
-
+`|ft-r-indent|`).
 
 ## Tmux configuration (Linux/Unix only)
-
 
 If Vim is running R in an external terminal emulator, R will run in a Tmux
 session with a specially built Tmux configuration file. If you want to use
@@ -766,11 +757,9 @@ let R_rconsole_width = 0
 
 For a horizontal split, you can set the number of lines of the R window:
 
-
 ```vim
 let R_rconsole_height = 15
 ```
-
 
 You should set 'nosplitright' if you wanted the R Console on the left side,
 and 'nosplitbelow' if you wanted it above the R script.
@@ -794,7 +783,7 @@ let R_applescript = 1
 ```
 
 If you want to run RStudio instead of R set in your `vimrc` the value of
-`RStudio_cmd` to the complete path of the RStudio_cmd binary. Example:
+`RStudio_cmd` to the complete path of the `RStudio_cmd` binary. Example:
 
 ```vim
 let R_external_term = 1
@@ -804,7 +793,6 @@ let RStudio_cmd = 'C:\Program Files\RStudio\bin\rstudio'
 Note: You must manually run a successful comand in RStudio Console before
 sending code from Vim to RStudio. The command might be something as simple as
 the number `1`.
-
 
 ## Special R functions
 
@@ -863,7 +851,6 @@ while others have no command to clear the console. You should set the value of
 let R_clear_console = 0
 ```
 
-
 ## Arguments to R source() function
 
 When you send multiple lines of code to R (a selection of lines, a paragraph,
@@ -917,7 +904,7 @@ above), but not single quotes, because Nvim-R will use single quotes to
 separate them in an R's `c()` command.
 
 If you want to pass arguments to the `Sweave()` function, set the value of the
-R_sweaveargs variable.
+`R_sweaveargs` variable.
 
 If the value of `R_texerr` is `1`, nvmimcom will output to R Console LaTeX
 errors and warnings produced by the compilation of the .tex document into
@@ -1027,7 +1014,7 @@ endif
 The default value of `R_openpdf` is 1 on Mac OS X and 2 on other systems.
 
 On Windows, Nvim-R will call Sumatra to open the PDF, and, on Mac OS X, it
-will call Skim. On Linux, you can change the value of R_pdfviewer in your
+will call Skim. On Linux, you can change the value of `R_pdfviewer` in your
 `vimrc` to define what PDF viewer will be called. Valid values are "zathura"
 (default, and the one best integrated with Nvim-R), "evince" and "okular".
 
@@ -1039,7 +1026,7 @@ will be automatically opened if you put the following in your `vimrc`:
 let R_openhtml = 1
 ```
 
-The meanings of different values of R_openhtml are:
+The meanings of different values of `R_openhtml` are:
 
    0: Never open the html.
    1: Always open the html.
@@ -1050,8 +1037,8 @@ command `getOption("browser")`, unless it is NULL. In this case, Nvim-R will
 call `open` on both Windows and Mac OS X, and `xdg-open` on Linux.
 
 Most browser will open a new tab each time they are called instead of
-refreshing a document that is already open. Please, see [Nvim-R-reload-html](faq-and-tips#auto-refresh-html-page)
-for a workaround.
+refreshing a document that is already open. Please, see
+[Nvim-R-reload-html](faq-and-tips#auto-refresh-html-page) for a workaround.
 
 If you rather prefer that Nvim-R never tries to open the web browser, put in
 your `vimrc`:
@@ -1070,10 +1057,10 @@ you prefer the non strict rst code, put the following in your `vimrc`:
 let R_strict_rst = 0
 ```
 
-You can also set the value of R_rst2pdfpath (the path to rst2pdf
-application), R_rrstcompiler (the compiler argument to be passed to R
-function knit2pdf), and R_rst2pdfargs (further arguments to be passed
-to R function knit2pdf).
+You can also set the value of `R_rst2pdfpath` (the path to `rst2pdf`
+application), `R_rrstcompiler` (the compiler argument to be passed to R
+function `knit2pdf`), and `R_rst2pdfargs` (further arguments to be passed
+to R function `knit2pdf`).
 
 ## Allow R commands in insert mode
 
@@ -1091,7 +1078,6 @@ let R_insert_mode_cmds = 1
 ```
 
 See also: [Nvim-R-localleader](use#local-leader).
-
 
 ## Show/remove hidden objects
 
@@ -1126,10 +1112,8 @@ scripts, put in your `vimrc`:
 let R_source = '~/path/to/MyScript.vim,/path/to/AnotherScript.vim'
 ```
 
-Currently, there is only one script known to extend Nvim-R features:
-Support to the devtools R package:
-https://github.com/mllg/vim-devtools-plugin
-
+Currently, there is only one script known to extend Nvim-R features - support
+for the devtools R package: https://github.com/mllg/vim-devtools-plugin
 
 ## Completion of non R code
 
@@ -1142,28 +1126,26 @@ For Rnoweb documents, omnicompletion of non R code is similar to that provided
 by LaTeX-Box, but better adjusted for an Rnoweb document. The completion of
 citation keys gathers data from `.bib` files in the same directory of the
 current Rnoweb document, and the completion works only if a pattern similar to
-"\cite{" precedes the cursor (see [R_cite_pattern](#latex-options)). Some of the most commonly
-used LaTeX commands are also completed. The completion of the argument for
-both `\ref{}` and `\pageref{}` includes both the label of R chunks where the
-option `fig.cap` was found prefixed with `fig:` and the string attributed to
-the argument `label` in the R code, but only if they begin with the substring
-"tab:".
+"\cite{" precedes the cursor (see [`R_cite_pattern`](#latex-options)). Some of
+the most commonly used LaTeX commands are also completed. The completion of the
+argument for both `\ref{}` and `\pageref{}` includes both the label of R chunks
+where the option `fig.cap` was found prefixed with `fig:` and the string
+attributed to the argument `label` in the R code, but only if they begin with
+the substring "tab:".
 
 If the reference includes the field "file", you can open this file by typing
 `<LocalLeader>od` in Normal mode with the cursor over the citation key.
 
 ### Rmarkdown
 
-For RMarkdown documents it is recommended the installation of zotcite for
-completing citation keys directly from Zotero database:
-
-   https://github.com/jalvesaq/zotcite
+For RMarkdown documents it is recommended to install
+[zotcite](https://github.com/jalvesaq/zotcite) for completing citation keys
+directly from Zotero database:
 
 You can also use another plugin to insert citation keys if they use the same
-@zotero_key#your_citation_key scheme for building citation keys. The
-citation.vim plugin does just this, providing a source for Unite:
-
-   https://github.com/rafaqz/citation.vim
+`@zotero_key#your_citation_key` scheme for building citation keys. The
+[citation.vim](https://github.com/rafaqz/citation.vim) plugin does just this,
+providing a source for Unite.
 
 If zotcite is not installed, Nvim-R will do omni completion of bibliographic
 citation keys from `.bib` files, requiring Python 3 and the PyBTeX library for
@@ -1193,7 +1175,6 @@ Lines of Python code are sent to R Console as arguments to
 `reticulate::py_run_string()`. Hence, you must send to R the command
 `library(reticulate)` before sending lines of Python code.
 
-
 ### How to disable
 
 To disable the completion of non R code in Rmd and Rnoweb files, and use the
@@ -1218,7 +1199,6 @@ autocmd FileType rmd let b:rplugin_non_r_omnifunc = "g:omnifunc=pandoc#completio
 
 Note: On Windows, Nvim-R's bibliographic completion works only with ascii letters.
 
-
 ## Time to wait for nvimcom loading
 
 Nvim-R asynchronously waits 60 seconds for the nvimcom package to be loaded
@@ -1229,7 +1209,6 @@ higher value for the variable in your `vimrc`. Example:
 let R_wait = 100
 ```
 
-
 ## Time to wait for R reply
 
 By default Nvim-R waits 2 seconds for R to reply after a request for omni
@@ -1239,7 +1218,6 @@ in your `vimrc`.  Example:
 ```vim
 let R_wait_reply = 5
 ```
-
 
 ## Start R in working directory of Vim
 
@@ -1261,7 +1239,6 @@ in `vimrc`:
 ```vim
 let R_nvim_wd = -1
 ```
-
 
 ## Commands to be executed after either R startup or Object Browser opening
 
@@ -1300,7 +1277,7 @@ let R_after_start = ['!after_R_start']
 Similarly, on Mac OS X, the script below (developed by songcai) will bring the
 focus to Neovim terminal window:
 
-```
+```applescript
 #!/usr/bin/env osascript
 
 --Raise the Terminal window containing name ".R".
@@ -1325,7 +1302,6 @@ is open, set the value of `R_after_ob_open` as a list of commands. Example:
 let R_after_ob_open = [':tabnew %']
 ```
 
-
 ## Support for debugging functions
 
 Put the line below in your `vimrc` if do not want that the cursor jumps to the
@@ -1343,12 +1319,11 @@ not want this, put this in your `vimrc`:
 let R_dbg_jump = 0
 ```
 
-
 ## Disable Nvim-R commands
 
 The Nvim-R sets many default key bindings.  The user can set custom
-key bindings ([Nvim-R-key-bindings](custom-key-bindings)).  If you wish Nvim-R to only
-use those key-bindings specified by the user, put in your `vimrc`:
+key bindings ([Nvim-R-key-bindings](custom-key-bindings)).  If you wish Nvim-R
+to only use those key-bindings specified by the user, put in your `vimrc`:
 
 ```vim
 let R_user_maps_only = 1
@@ -1364,12 +1339,11 @@ Below is an example on how to disable the commands that sends `setwd()` and
 let R_disable_cmds = ['RSetwd', 'RDputObj']
 ```
 
-
 ## Temporary files directories
 
 You can change the directories where temporary files are created and
-stored by setting in your `vimrc` the values of R_tmpdir and
-R_compldir, as in the example below:
+stored by setting in your `vimrc` the values of `R_tmpdir` and
+`R_compldir`, as in the example below:
 
 ```vim
 let R_tmpdir = '/dev/shm/R_tmp_dir'
@@ -1384,13 +1358,11 @@ want to know what they are, while editing an R file, do in Normal mode:
 :echo g:rplugin.compldir
 ```
 
-
 ## Options for accessing Remote R from local Vim
 
 See [Nvim-R-remote](faq-and-tips#remote-access).
 
 ## View a data.frame or matrix
-
 
 You can see data.frames and matrices in external applications. You should
 prefix the application name with `terminal:` if it is a terminal application
@@ -1434,7 +1406,6 @@ let R_df_viewer = "relimp::showData(%s, font = 'Courier 14')"
 The value of R_df_viewer is a string and the substring `%s` is replaced by the
 name of the object under the cursor.
 
-
 ## SyncTeX support
 
 SyncTeX is a set of communication systems used by some PDF viewers and by some
@@ -1469,7 +1440,7 @@ document:
 If you work with a master document and child subdocuments, each child
 subdocument (TeX and Rnoweb alike) should include the following line:
 
-```
+```tex
 % !Rnw root = master.Rnw
 ```
 
@@ -1478,14 +1449,14 @@ document.
 
 Note: The current knitr package (version 1.7) has at least two limitations:
 
-   - It has no SyncTeX support for child documents. The correspondence data
-     point to lines right below child chunks in the master document and not to
-     somewhere in the child documents themselves. See:
-     https://github.com/yihui/knitr/issues/225
+- It has no SyncTeX support for child documents. The correspondence data point
+  to lines right below child chunks in the master document and not to somewhere
+  in the child documents themselves. See:
+  https://github.com/yihui/knitr/issues/225
 
-   - It only starts registering the concordance after the first chunk. So, it
-     is recommended that you put the first chunk of R code just after the
-     `\begin{document}` command.
+- It only starts registering the concordance after the first chunk. So, it is
+  recommended that you put the first chunk of R code just after the
+  `\begin{document}` command.
 
 ## Okular configuration
 
@@ -1524,6 +1495,7 @@ paths containing spaces, and the qpdfview window is not automatically raised
 during SyncTeX forward search. If you want to use it despite these
 limitations, click in its drop down menu as illustrated below and fill the
 field Source editor:
+
 ```
 Edit
 Settings

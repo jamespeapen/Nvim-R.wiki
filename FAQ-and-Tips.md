@@ -216,8 +216,9 @@ nmap <LocalLeader>sm :update<CR>:call g:SendCmdToR('system("make")')<CR>
 ## Edit your ~/.Rprofile
 
 You may want to edit your `~/.Rprofile` in addition to considering the
-suggestions of [Nvim-R-R-setup](faq-and-tips#suggested-setup-for-nvim-r) you may also want to put the following
-lines in your `~/.Rprofile` if you are using Linux:
+suggestions of [Nvim-R-R-setup](faq-and-tips#suggested-setup-for-nvim-r) you may
+also want to put the following lines in your `~/.Rprofile` if you are using
+Linux:
 
 ```r
 grDevices::X11.options(width = 4.5, height = 4, ypos = 0,
@@ -285,8 +286,8 @@ See also: [R_latexcmd](options#latex-options).
 
 ## Suggested setup for Nvim-R
 
-Please, look at section [Nvim-R-options](options) if you want information about the
-Nvim-R customization.
+Please, look at section [Nvim-R-options](options) if you want information about
+the Nvim-R customization.
 
 Here are some suggestions of configuration for Vim/Neovim. To understand what
 you are doing, and change the configuration to your taste, please read this
@@ -445,8 +446,8 @@ will not work on Mac OS X because both Firefox and Google-Chrome run on the
 native OS X environment, and the `xdotool` application can manipulate only
 applications running on the X Server.
 
-For examples of Mac OS X scripts, please, see: <https://gist.github.com/itissid/0725fc55ae837dcb0b40ce1b65511d50>
-
+For examples of Mac OS X scripts, please, see:
+<https://gist.github.com/itissid/0725fc55ae837dcb0b40ce1b65511d50>
 and <https://gist.github.com/itissid/e167e079fddc07a5b528b6bf8dbea784>
 
 ## Remote access
@@ -544,9 +545,10 @@ goal (tested on April, 2017).
 
 ## Create custom mappings for viewing data.frames or matrices
 
-Using the method described in [Nvim-R-key-bindings](custom-key-bindings), you can customize how
-data.frames or matrices are viewed by passing a string of optional arguments
-to `RAction`, starting with a comma. The accepted arguments are:
+Using the method described in [Nvim-R-key-bindings](custom-key-bindings), you
+can customize how data.frames or matrices are viewed by passing a string of
+optional arguments to `RAction`, starting with a comma. The accepted arguments
+are:
 
 - `location` which should be a string like `"vsplit"` or `"above 10split"`,
      and determines where the data is opened (see |opening-window|).
@@ -559,4 +561,3 @@ Examples:
 nmap <silent> <LocalLeader>vl :call RAction("viewobj", ", howto='aboveleft vsp'")<CR>
 nmap <silent> <LocalLeader>vt :call RAction("viewobj", ", howto='topleft 11sp', nrows=10")<CR>
 ```
-

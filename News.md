@@ -4,9 +4,9 @@
 * New options: `R_clear_console`, `R_debug`, `R_auto_start`, `R_dbg_jump`.
 * Replace options `R_in_buffer`, `R_term` and `R_term_cmd` with a single option:
    `R_external_term`.
-* Make R_rmdchunk more flexible.
+* Make `R_rmdchunk` more flexible.
 * Change default key binding for calling debug() from `\db` to `\bg` to avoid
-   conflict with \d (send line).
+   conflict with `\d` (send line).
 * Require either Neovim >= 0.4.3 or Vim >= 8.1.1705.
 
 ### 0.9.14 (2020-06-01)
@@ -124,4 +124,3 @@
 * Initial release of Nvim-R for Neovim 0.1.0.
 
 VIM:TW=78:TS=8:FT=HELP:NORL
-

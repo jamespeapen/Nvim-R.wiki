@@ -2,11 +2,11 @@
 
 This is a markdown version of the [official
 documentation](https://github.com/jalvesaq/Nvim-R/blob/master/doc/Nvim-R.txt).
-I have tried to hyperlink all references to sections within the documentation. Any that
-are still enclosed in pipes (eg: see |packages| for details) refer to the vim
-help and can be accessed from vim (`:h packages`). If there are any Nvim-R
-documentation links that have not been set or are broken, please open an issue
-in this repo.
+I have tried to hyperlink all references to sections within the documentation.
+Any that are still enclosed in pipes (eg: see `|packages|` for details) refer to
+the vim help and can be accessed from vim (`:h packages`). If there are any
+Nvim-R documentation links that have not been set or are broken, please open an
+issue in this repo.
 
 ## Authors
 
@@ -25,10 +25,12 @@ available under [Releases](https://github.com/jalvesaq/Nvim-R/releases).
 
 Feedback is welcomed. Please submit bug reports to the developers. Do not like
 a feature? Tell us and we may add an option to disable it. If you have any
-comments or questions, please post them at https://groups.google.com/forum/#!forum/vim-r-plugin.
+comments or questions, please post them at
+https://groups.google.com/forum/#!forum/vim-r-plugin.
 
 The plugin should emit useful warnings if you do things it was not programmed
-to deal with. Cryptic error message are bugs. Please [open an issue](https://github.com/jalvesaq/Nvim-R/issues) if you find errors.
+to deal with. Cryptic error message are bugs. Please [open an
+issue](https://github.com/jalvesaq/Nvim-R/issues) if you find errors.
 
 Patches and git pull requests are welcome. If you want a feature that only few
 people might be interested in, you can write a script to be sourced by Nvim-R
@@ -58,7 +60,8 @@ people might be interested in, you can write a script to be sourced by Nvim-R
 
 - Omni completion of bibliographic entries (Rmd and Rnoweb)
 
-- Omni completion of python code in knitr chunks if the jedi-vim plugin is installed
+- Omni completion of python code in knitr chunks if the jedi-vim plugin is
+  installed
 
 - Limited support for debugging R functions
 
