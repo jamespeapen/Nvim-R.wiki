@@ -17,8 +17,8 @@ send commands to R.
 
 This plugin has many key bindings, which correspond with menu entries. In the
 list below, the backslash represents the `<LocalLeader>`. Not all menu items and
-key bindings are enabled in all filetypes supported by the plugin (r, rnoweb,
-rhelp, rrst, rmd).
+key bindings are enabled in all filetypes supported by the plugin (`r`, `rnoweb`,
+`rhelp`, `rrst`, `rmd`).
 
 #### Start/Close
 
