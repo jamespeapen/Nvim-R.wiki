@@ -129,11 +129,10 @@ send a command to it, and (2) when we send a command to R, we want to see its
 output, Nvim-R will move the cursor to the last line of R Console before
 sending a command to it, forcing the auto scrolling of the terminal.
 
-If you are using Neovim < 0.4.0, Nvim-R will enter the R Console to be able to
-move the cursor to its last line. This will trigger an auto command that
-relies on the cursor moving to the terminal window. If you have defined such
-auto command, you will may want to put the line below in your `init.vim` to
-disable the auto scrolling of the terminal:
+If you are using Neovim, Nvim-R will move the cursor to the end of R Console's
+buffer before sending a command to force the scrolling R output, but you can
+put the line below in your `init.vim` to disable the auto scrolling of the
+terminal:
 
 ```vim
 let R_auto_scroll = 0

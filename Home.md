@@ -13,7 +13,7 @@ in this repo.
  - Jakson A. Aquino, <jalvesaq@gmail.com>
  - Jose Claudio Faria, <joseclaudio.faria@gmail.com>
 
-Version: `0.9.14.1`
+Version: `0.9.15`
 
 For Neovim >= `0.4.3` and Vim >= `8.1.1705`
 

@@ -11,14 +11,15 @@ Before installing the plugin, you should install its dependencies:
 
 **Main dependencies:**
 
- - [Neovim](https://github.com/neovim/neovim/releases) >= `0.2.0` (Linux, OS X) or >= `0.2.1` (Windows). See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
+ - [Neovim](https://github.com/neovim/neovim/releases) >= `0.4.3`
+ See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
 
- - [Vim](http://www.vim.org/download.php) >= `8.1`:
+ - [Vim](http://www.vim.org/download.php) >= `8.1.1705`:
       Vim must be compiled with `+channel`, `+job` and `+conceal` features.
    In Normal mode, do `:version` to check if your Vim has these features.
 
 
- - [R](http://www.r-project.org/) >= `3.0.0`:
+ - [R](http://www.r-project.org/) >= `4.0.0`:
 
 Notes about the R package `nvimcom`:
 
@@ -47,19 +48,19 @@ Notes about the R package `nvimcom`:
 
  - [wmctrl](http://tomas.styblo.name/wmctrl): Required for better SyncTeX support under X Server. (Not required on either Windows or OS X)
 
- - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following [R_cite_pattern](options#latex-options)).
+ - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following [R_cite_pattern](options#latex-options)) in Rnoweb documents.
 
 
 **Additional dependencies for editing Rmd documents:**
 
  - xdotool: Required to reload the page on the web browser (Linux only).
 
- - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following the `@` symbol).
+ - Python 3 and python3-pybtex library: required for omnicompletion of citation keys (following the `@` symbol) if [zotzite](https://github.com/jalvesaq/zotcite) is not installed.
 
 
 **Additional suggestions for Unix (Linux, OS X, Cygwin, etc.):**
 
- - [Tmux](http://tmux.sourceforge.net) >= 2.0: Tmux is required only if you want to run R in an external terminal emulator (see [R_external_term](options#terminal-emulator-linuxunix-only)).
+ - [Tmux](http://tmux.sourceforge.net) >= 3.0: Tmux is required only if you want to run R in an external terminal emulator (see [R_external_term](options#terminal-emulator-linuxunix-only)).
 
  - [colorout](https://github.com/jalvesaq/colorout/releases):                  Colorizes the R output in terminal emulators. (Mostly useful if running R in an external terminal emulator. See [R_external_term](options#terminal-emulator-linuxunix-only)). You should put in your `Rprofile`: `library(colorout)`
 
@@ -69,23 +70,6 @@ configuration.
 
 ## Installation of the plugin
 
-Now, install Nvim-R. You have two options: Vimball and Vim Package.
-
-**Vimball**
-
-If you want to install from the vimball, download the file Nvim-R.vmb from http://www.vim.org/scripts/script.php?script_id=2628
-
-Then, open the file with either Vim or Neovim and do:
-```vim
-:packadd vimball
-:so %
-```
-
-Finally, press the space bar a few times to ensure the installation of all
-files.
-
-**Vim Package**
-
 If you have a previous Vimball installation, you should uninstall it first:
 
 ```vim
@@ -93,30 +77,9 @@ If you have a previous Vimball installation, you should uninstall it first:
 :RmVimball Nvim-R
 ```
 
-The Vim package is a zip file released at https://github.com/jalvesaq/Nvim-R/releases
-
-If, for instance, it was saved in the `/tmp` directory, to install it on an
-Unix system, you should do for Neovim:
-
-```sh
-mkdir -p ~/.local/share/nvim/site/pack/R
-cd ~/.local/share/nvim/site/pack/R
-unzip /tmp/Nvim-R_0.9.6.zip
-```
-
-The directory for Vim on Unix is `~/.vim/pack/R`.
-For Neovim on Windows, it is `~/AppData/Local/nvim/pack/R`.
-And, for Vim on Windows, it is `~/vimfiles/pack/R`.
-The name of the last subdirectory does not need to be `R`; it might be
-anything.
-
-Finally, in Vim (or Neovim) run `:helptags` (adjust the path according to your
-system):
-```vim
-:helptags ~/.local/share/nvim/site/pack/R/start/Nvim-R/doc
-```
-
-See |packages| for details.
+Either use a plugin manager to install Nvim-R or follow the instructions
+on Vim `|packages|` to install the Nvim-R package (either the zip or the
+tar.gz file) released at https://github.com/jalvesaq/Nvim-R/releases.
 
 ## Troubleshooting 
 

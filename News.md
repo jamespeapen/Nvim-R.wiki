@@ -1,4 +1,4 @@
-### 0.9.14.1 (2020-07-04)
+### 0.9.15 (2021-04-14)
 
 * Delete options `R_ls_env_tol`, `R_objbr_labelerr`, `R_show_arg_help`.
 * New options: `R_clear_console`, `R_debug`, `R_auto_start`, `R_dbg_jump`.
@@ -7,6 +7,7 @@
 * Make R_rmdchunk more flexible.
 * Change default key binding for calling debug() from `\db` to `\bg` to avoid
    conflict with \d (send line).
+* Require either Neovim >= 0.4.3 or Vim >= 8.1.1705.
 
 ### 0.9.14 (2020-06-01)
 
