@@ -1,7 +1,7 @@
 ### 0.9.15 (2021-04-14)
 
 * Delete options `R_ls_env_tol`, `R_objbr_labelerr`, `R_show_arg_help`.
-* New options: [`R_clear_console`](#control-how-paragraphs-and-lines-are-sent), [`R_debug`](#support-for-r-debugging-functions), [`R_auto_start`](#start-r-automatically), `R_dbg_jump`.
+* New options: [`R_clear_console`](options#control-how-paragraphs-and-lines-are-sent), [`R_debug`](options#support-for-r-debugging-functions), [`R_auto_start`](options#start-r-automatically), `R_dbg_jump`.
 * Replace options `R_in_buffer`, `R_term` and `R_term_cmd` with a single option:
    `R_external_term`.
 * Make `R_rmdchunk` more flexible.
@@ -13,8 +13,8 @@
 
 * New command `\su` (send all lines above the current one).
 * New command `\m` (send lines from motion command).
-* New option: [`R_disable_cmds`](#disable-nvim-r-commands).
-* New option: [`R_after_ob_open`](#commands-to-be-executed-after-either-r-startup-or-object-browser-opening).
+* New option: [`R_disable_cmds`](options#disable-nvim-r-commands).
+* New option: [`R_after_ob_open`](options#commands-to-be-executed-after-either-r-startup-or-object-browser-opening).
 * `R_after_start` is a list now.
 * Recommend Visidata and delete option `R_csv_warn`.
 * Delete command triggered by `LocalLeader>tp`.
@@ -26,7 +26,7 @@
 
 * Support for Python code in knitr chunks: integration with the R package
    reticulate and with the jedi-vim plugin.
-* New options: [`R_editing_mode`](#clear-r-console-before-sending-commands), `R_buffer_opts`.
+* New options: [`R_editing_mode`](options#clear-r-console-before-sending-commands), `R_buffer_opts`.
 * Minor bug fixes.
 
 ### 0.9.12 (2018-08-19)
@@ -34,7 +34,7 @@
 * Minor bug fixes.
 * Bibliographic completion for Rmd.
 * New command:  `:RDebugInfo`
-* New options: [`R_hi_fun_globenv`](#r_hi_fun_globenv), `R_auto_scroll`, `R_ls_env_tol`,
+* New options: [`R_hi_fun_globenv`](options#r_hi_fun_globenv), `R_auto_scroll`, `R_ls_env_tol`,
    `R_non_r_compl`, `R_cite_pattern`.
 * Accept prefix "terminal:" in `R_csv_app`.
 * Remove option `R_tmux_split`.
@@ -59,16 +59,16 @@
 
 * Change command `\dt` to `\td` and `\pt` to `\tp`.
 * New default value for `R_show_args = 1`.
-* New options: [`R_hi_fun_paren`](#r_hi_fun_paren), `R_show_arg_help`,`R_sttline_fmt` and
+* New options: [`R_hi_fun_paren`](options#r_hi_fun_paren), `R_show_arg_help`,`R_sttline_fmt` and
    `R_set_sttline_cmd`.
 * Minor bug fixes.
 
 ### 0.9.9 (2017-04-22)
 
 * Delete option `R_vsplit`.
-* New options: [`R_min_editor_width`](#control-of-r-window) and [`R_wait_reply`](#time-to-wait-for-r-reply), `Rtools_path`,
-   [`R_remote_tmpdir`](#options-for-accessing-remote-r-from-local-vim), [`R_nvimcom_home`](#options-for-accessing-remote-r-from-local-vim), [`R_paragraph_begin`](#control-how-paragraphs-and-lines-are-sent).
-* Rename option `R_ca_ck` as [`R_clear_line`](#clear-r-console-before-sending-commands)
+* New options: [`R_min_editor_width`](options#control-of-r-window) and [`R_wait_reply`](options#time-to-wait-for-r-reply), `Rtools_path`,
+   [`R_remote_tmpdir`](options#options-for-accessing-remote-r-from-local-vim), [`R_nvimcom_home`](options#options-for-accessing-remote-r-from-local-vim), [`R_paragraph_begin`](options#control-how-paragraphs-and-lines-are-sent).
+* Rename option `R_ca_ck` as [`R_clear_line`](options#clear-r-console-before-sending-commands)
 * Change in `\pp` behavior.
 * Minor bug fixes.
 
