@@ -183,7 +183,7 @@ After the commands that send, sweave or knit the current buffer, Vim will
 save the current buffer if it has any pending changes before performing the
 tasks. After `<LocalLeader>ao`, Vim will run `R CMD BATCH --no-restore
 --no-save` on the current file and show the resulting `.Rout` file in a new tab.
-Please see [`R_routnotab`](#how-to-automatically-open-the-rout-file) if you
+Please see [`R_routnotab`](options#how-to-automatically-open-the-rout-file) if you
 prefer that the file is open in a new split window. Note: The command
 `<LocalLeader>ao`, silently writes the current buffer to its file if it was
 modified and deletes the `.Rout` file if it exists.
@@ -195,7 +195,7 @@ highlighting is off (see `:syn-on` and `:syn-off`). If necessary, it is possible
 to insert an actual underscore into your file by typing a second underscore.
 This behavior is similar to the EMACS ESS mode some users may be familiar with
 and is enabled by default. You have to change the value of
-[`R_assign`](#assignment-operator-and-rnoweb-completion-of-code-block) to
+[`R_assign`](options#assignment-operator-and-rnoweb-completion-of-code-block) to
 disable underscore replacement.
 
 When you press `<LocalLeader>rh`, the plugin shows the help for the function
@@ -236,7 +236,7 @@ trigger the autocompletion of R objects names or hit `CTRL-D` to list the
 possible completions (see `|cmdline-completion|` for details on the various ways
 of getting command-line completion). The list of objects used for completion
 is the same available for omni completion (see
-[`R_start_libs`](options#omnicompletion-and-syntax-highlighting)). You may close
+[`R_start_libs`](options#omni-completion-and-syntax-highlighting)). You may close
 the R documentation buffer by simply pressing `q`.
 
 The command `<LocalLeader>td` will run `dput()` with the object under cursor as
@@ -264,7 +264,7 @@ complete knitr chunk options if the cursor is inside the chunk header.
 
 If R is not running the completion will be based on information from the
 packages listed by
-[`R_start_libs`](options#omnicompletion-and-syntax-highlighting) (provided that
+[`R_start_libs`](options#omni-completion-and-syntax-highlighting) (provided that
 the libraries were loaded at least once during a session of Nvim-R usage).
 Otherwise, the pop up menu for completion of function arguments will include an
 additional line with the name of the library where the function is (if the
@@ -357,7 +357,7 @@ In any case, the pdf viewer must be started by the Nvim-R plugin. See
 The plugin adds some features to the default syntax highlight of R code. One
 such feature is the highlight of R functions. However, functions are
 highlighted only if their libraries are loaded by R (but see
-[`R_start_libs`](options#omnicompletion-and-syntax-highlighting)).
+[`R_start_libs`](options#omni-completion-and-syntax-highlighting)).
 
 Note: If you have too many loaded packages Vim may be unable to load the
 list of functions for syntax highlight.
@@ -374,7 +374,7 @@ you have inserted the '$' symbol after the `data.frame` name.
 
 Only the names of objects in `.GlobalEnv` and in loaded libraries are completed.
 If R is not running, only objects of libraries listed in
-[`R_start_libs`](options#omnicompletion-and-syntax-highlighting) will have their
+[`R_start_libs`](options#omni-completion-and-syntax-highlighting) will have their
 names completed. The omni completion menu will be truncated if the buffer being
 transmitted becomes too big (see `|R_omni_size|`).
 
