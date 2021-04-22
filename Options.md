@@ -1029,9 +1029,11 @@ let R_openhtml = 1
 
 The meanings of different values of `R_openhtml` are:
 
-   0: Never open the html.
-   1: Always open the html.
-   2: Decide between opening the html and reloading the page (Linux only).
+   `0`: Never open the html.
+
+   `1`: Always open the html.
+
+   `2`: Decide between opening the html and reloading the page (Linux only).
 
 The browser application called by Nvim-R is whatever is returned by the R
 command `getOption("browser")`, unless it is NULL. In this case, Nvim-R will
