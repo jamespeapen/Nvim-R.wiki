@@ -7,12 +7,15 @@
 ### 0.9.15 (2021-04-14)
 
 * Delete options `R_ls_env_tol`, `R_objbr_labelerr`, `R_show_arg_help`.
-* New options: [`R_clear_console`](options#control-how-paragraphs-and-lines-are-sent), [`R_debug`](options#support-for-r-debugging-functions), [`R_auto_start`](options#start-r-automatically), `R_dbg_jump`.
+* New options:
+  [`R_clear_console`](options#control-how-paragraphs-and-lines-are-sent),
+  [`R_debug`](options#support-for-r-debugging-functions),
+  [`R_auto_start`](options#start-r-automatically), `R_dbg_jump`.
 * Replace options `R_in_buffer`, `R_term` and `R_term_cmd` with a single option:
-   `R_external_term`.
+  `R_external_term`.
 * Make `R_rmdchunk` more flexible.
 * Change default key binding for calling debug() from `\db` to `\bg` to avoid
-   conflict with `\d` (send line).
+  conflict with `\d` (send line).
 * Require either Neovim >= 0.4.3 or Vim >= 8.1.1705.
 
 ### 0.9.14 (2020-06-01)
@@ -32,7 +35,9 @@
 
 * Support for Python code in knitr chunks: integration with the R package
    reticulate and with the jedi-vim plugin.
-* New options: [`R_editing_mode`](options#clear-r-console-before-sending-commands), `R_buffer_opts`.
+* New options:
+  [`R_editing_mode`](options#clear-r-console-before-sending-commands),
+  `R_buffer_opts`.
 * Minor bug fixes.
 
 ### 0.9.12 (2018-08-19)
@@ -40,8 +45,8 @@
 * Minor bug fixes.
 * Bibliographic completion for Rmd.
 * New command:  `:RDebugInfo`
-* New options: [`R_hi_fun_globenv`](options#r_hi_fun_globenv), `R_auto_scroll`, `R_ls_env_tol`,
-   `R_non_r_compl`, `R_cite_pattern`.
+* New options: [`R_hi_fun_globenv`](options#r_hi_fun_globenv), `R_auto_scroll`,
+  `R_ls_env_tol`, `R_non_r_compl`, `R_cite_pattern`.
 * Accept prefix "terminal:" in `R_csv_app`.
 * Remove option `R_tmux_split`.
 * Changes:
@@ -65,16 +70,20 @@
 
 * Change command `\dt` to `\td` and `\pt` to `\tp`.
 * New default value for `R_show_args = 1`.
-* New options: [`R_hi_fun_paren`](options#r_hi_fun_paren), `R_show_arg_help`,`R_sttline_fmt` and
-   `R_set_sttline_cmd`.
+* New options: [`R_hi_fun_paren`](options#r_hi_fun_paren),
+  `R_show_arg_help`,`R_sttline_fmt` and `R_set_sttline_cmd`.
 * Minor bug fixes.
 
 ### 0.9.9 (2017-04-22)
 
 * Delete option `R_vsplit`.
-* New options: [`R_min_editor_width`](options#control-of-r-window) and [`R_wait_reply`](options#time-to-wait-for-r-reply), `Rtools_path`,
-   [`R_remote_tmpdir`](options#options-for-accessing-remote-r-from-local-vim), [`R_nvimcom_home`](options#options-for-accessing-remote-r-from-local-vim), [`R_paragraph_begin`](options#control-how-paragraphs-and-lines-are-sent).
-* Rename option `R_ca_ck` as [`R_clear_line`](options#clear-r-console-before-sending-commands)
+* New options: [`R_min_editor_width`](options#control-of-r-window) and
+  [`R_wait_reply`](options#time-to-wait-for-r-reply), `Rtools_path`,
+  [`R_remote_tmpdir`](options#options-for-accessing-remote-r-from-local-vim),
+  [`R_nvimcom_home`](options#options-for-accessing-remote-r-from-local-vim),
+  [`R_paragraph_begin`](options#control-how-paragraphs-and-lines-are-sent).
+* Rename option `R_ca_ck` as
+  [`R_clear_line`](options#clear-r-console-before-sending-commands)
 * Change in `\pp` behavior.
 * Minor bug fixes.
 
@@ -88,15 +97,15 @@
 
 * Require Vim >= 8.0.0 or Neovim >= 0.1.5.
 * Replaced `R_nvimcom_wait` (time in miliseconds) with `R_wait` (time in
-   seconds).
+  seconds).
 * Minor bug fixes.
 
 ### 0.9.6 (2016-08-10)
 
 * New option: `R_open_example`.
 * Change default value of `R_source_args` to "print.eval=TRUE".
-* Change in `\aa` and `\ae`: do not save the buffer before sending the whole file
-   to R.
+* Change in `\aa` and `\ae`: do not save the buffer before sending the whole
+  file to R.
 * Minor bug fixes.
 
 ### 0.9.5 (2016-05-18)

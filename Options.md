@@ -331,7 +331,7 @@ let R_arrange_windows = 0
 If you want R and GVim windows always in a specific arrangement, regardless of
 their state when you have quited R for the last time, you should arrange them
 in the way you want, quit R, change in your `vimrc` only the value of
-R_save_win_pos and, finally, quit Vim.
+`R_save_win_pos` and, finally, quit Vim.
 
 The plugin sets `$HOME` as the Windows register value for "Personal" "Shell
 Folders" which is the same value set by R. However, if you have set `$HOME`
@@ -351,16 +351,16 @@ put in your `vimrc`:
 let R_rnowebchunk = 0
 ```
 
-Similarly, in Rmd files the grave accent (backtick) is replaced with chunk delimiters
-unless you put in your `vimrc`:
+Similarly, in Rmd files the grave accent (backtick) is replaced with chunk
+delimiters unless you put in your `vimrc`:
 
 ```vim
 let R_rmdchunk = 0
 ```
 
-You can also define a different shortcut for `R_rmdchunk`. For example, to use two
-backticks instead of one to trigger the completion of the chunk delimiter, put in
-your `vimrc`:
+You can also define a different shortcut for `R_rmdchunk`. For example, to use
+two backticks instead of one to trigger the completion of the chunk delimiter,
+put in your `vimrc`:
 
 ```vim
 let R_rmdchunk = '``'
@@ -820,9 +820,9 @@ let R_specialplot = 1
 
 ## Control how paragraphs and lines are sent
 
-By default, when you press `<LocalLeader>pp` Nvim-R sends all contiguous lines to
-R, that is all lines above and below the current one that are not separated by
-an empty line. If you prefer that only lines from the cursor position to the
+By default, when you press `<LocalLeader>pp` Nvim-R sends all contiguous lines
+to R, that is all lines above and below the current one that are not separated
+by an empty line. If you prefer that only lines from the cursor position to the
 end of the paragraph are sent, put in your `vimrc`:
 
 ```vim
@@ -856,7 +856,7 @@ while others have no command to clear the console. You should set the value of
 let R_clear_console = 0
 ```
 
-## Arguments to R source() function
+## Arguments to R `source()` function
 
 When you send multiple lines of code to R (a selection of lines, a paragraph,
 code between two marks or an R chunk of code), Nvim-R saves the lines in a
@@ -879,7 +879,6 @@ in your `vimrc`:
 ```vim
 let R_commented_lines = 1
 ```
-
 
 ## LaTeX options
 
@@ -945,7 +944,6 @@ you can set
 let R_rmd_environment = 'new.env()'
 ```
 
-
 ## Never unmake the R menu
 
 Use this option if you want that the "R" menu item in GVim is not deleted when
@@ -958,7 +956,6 @@ let R_never_unmake_menu = 1
 
 When this option is enabled all menu items are created regardless of the file
 type.
-
 
 ## Clear R Console line before sending commands
 
@@ -984,7 +981,7 @@ let R_editing_mode = "vi"
 This might produce a beep when sending commands, and you may want to disable
 the audible bell only for R by putting in your `~/.inputrc`:
 
-```
+```readline
 $if R
     set bell-style none
 $else
@@ -1001,7 +998,6 @@ the first time that pdflatex is called) or a number higher than 1 (always
 open the pdf). For example, if you want that the pdf application is started
 automatically but do not want the terminal (or GVim) losing focus every time
 that you generate the pdf, you should put in put in your `vimrc`:
-
 
 ```vim
 let R_openpdf = 1
@@ -1103,7 +1099,6 @@ let g:R_rmhidden = 0
 After removing the objects, Nvim-R will also send CTRL-L to the R Console to
 clear the screen. If you have set vi mode in your `~/.inputrc` you might also
 want to set CTRL-L to clear the screen, as explained at
-
 https://unix.stackexchange.com/questions/104094/is-there-any-way-to-enable-ctrll-to-clear-screen-when-set-o-vi-is-set
 
 ## Source additional scripts
@@ -1131,12 +1126,12 @@ For Rnoweb documents, omni completion of non R code is similar to that
 provided by LaTeX-Box, but better adjusted for an Rnoweb document. The
 completion of citation keys gathers data from `.bib` files in the same
 directory of the current Rnoweb document, and the completion works only if a
-pattern similar to "\cite{" precedes the cursor (see |R_cite_pattern|). Some
-of the most commonly used LaTeX commands are also completed. The completion of
-the argument for both `\ref{}` and `\pageref{}` includes both the label of R
-chunks where the option `fig.cap` was found prefixed with `fig:` and the
-string attributed to the argument `label` in the R code, but only if they
-begin with the substring "tab:".
+pattern similar to "\cite{" precedes the cursor (see
+[`R_cite_pattern`](#latex-options)). Some of the most commonly used LaTeX
+commands are also completed. The completion of the argument for both `\ref{}`
+and `\pageref{}` includes both the label of R chunks where the option `fig.cap`
+was found prefixed with `fig:` and the string attributed to the argument `label`
+in the R code, but only if they begin with the substring "tab:".
 
 If the reference includes the field "file", you can open this file by typing
 `<LocalLeader>od` in Normal mode with the cursor over the citation key.
@@ -1171,10 +1166,9 @@ let g:markdown_fenced_languages = ['r', 'python']
 let g:rmd_fenced_languages = ['r', 'python']
 ```
 
-You may also want to install the jedi-vim plugin to get omni completion of
+You may also want to install the [jedi-vim
+plugin](https://github.com/davidhalter/jedi-vim) to get omni completion of
 Python code when the cursor is within a Python chunk:
-
-   https://github.com/davidhalter/jedi-vim
 
 Lines of Python code are sent to R Console as arguments to
 `reticulate::py_run_string()`. Hence, you must send to R the command
@@ -1248,7 +1242,7 @@ let R_nvim_wd = -1
 ## Commands to be executed after either R startup or Object Browser opening
 
 If you want that Vim executes either Vim or external commands right after R
-startup, set the value of R_after_start in your `vimrc`. The `R_after_start`
+startup, set the value of `R_after_start` in your `vimrc`. The `R_after_start`
 variable must be a list of strings. Strings representing Vim commands must
 start with `:` and strings representing external commands must start with `!`.
 

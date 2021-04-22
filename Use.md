@@ -1,6 +1,6 @@
 By default, Nvim-R will run R in a built-in terminal emulator, but you can
 change this behavior (see
-[`R_external_term`](#terminal-emulator-linuxunix-only).
+[`R_external_term`](#terminal-emulator-linuxunix-only)).
 
 ## Key bindings
 
@@ -17,8 +17,8 @@ send commands to R.
 
 This plugin has many key bindings, which correspond with menu entries. In the
 list below, the backslash represents the `<LocalLeader>`. Not all menu items and
-key bindings are enabled in all filetypes supported by the plugin (`r`, `rnoweb`,
-`rhelp`, `rrst`, `rmd`).
+key bindings are enabled in all filetypes supported by the plugin (`r`,
+`rnoweb`, `rhelp`, `rrst`, `rmd`).
 
 #### Start/Close
 
@@ -36,7 +36,7 @@ Action                                               | Default shortcut
 -----------------------------------------------------|--------------------
 File                                                 |            \aa
 File (echo)                                          |            \ae
-File (open .Rout)                                    |            \ao
+File (open `.Rout`)                                    |            \ao
 Block (cur)                                          |            \bb
 Block (cur, echo)                                    |            \be
 Block (cur, down)                                    |            \bd
@@ -122,7 +122,7 @@ Indent (whole buffer)                                |           gg=G
 Toggle comment (line, sel)                           |            \xx
 Comment (line, sel)                                  |            \xc
 Uncomment (line, sel)                                |            \xu
-Add/Align right comment (line, sel)                  |             \;
+Add/Align right comment (line, sel)                  |             \\;
 Go (next R chunk)                                    |            \gn
 Go (previous R chunk)                                |            \gN
 
@@ -235,7 +235,8 @@ The command may be abbreviated to `:Rh` and you can either press `<Tab>` to
 trigger the autocompletion of R objects names or hit `CTRL-D` to list the
 possible completions (see `|cmdline-completion|` for details on the various ways
 of getting command-line completion). The list of objects used for completion
-is the same available for omni completion (see [`R_start_libs`](options#omnicompletion-and-syntax-highlighting)). You may close
+is the same available for omni completion (see
+[`R_start_libs`](options#omnicompletion-and-syntax-highlighting)). You may close
 the R documentation buffer by simply pressing `q`.
 
 The command `<LocalLeader>td` will run `dput()` with the object under cursor as
@@ -251,10 +252,10 @@ file. The command `<LocalLeader>vh` will show the `head()` of the data.frame or
 matrix in a horizontal split that opens above the current window. This behavior
 can be customized with new mappings (see
 [Nvim-R-df-view-mappings](faq-and-tips#create-custom-mappings-for-viewing-dataframes-or-matrices)
-and [Nvim-R-df-view](options#view-a-dataframe-or-matrix)), and you can configure Nvim-R
-to call an external application to display the data.frame or matrix. All files
-involved in these operations are created in Nvim-R's temporary directory and
-deleted when R quits.
+and [Nvim-R-df-view](options#view-a-dataframe-or-matrix)), and you can configure
+Nvim-R to call an external application to display the data.frame or matrix. All
+files involved in these operations are created in Nvim-R's temporary directory
+and deleted when R quits.
 
 When completing object names (`CTRL-X CTRL-O`) you have to press `CTRL-N` to go
 forward in the list and `CTRL-P` to go backward (see `|popupmenu-completion|`).
@@ -262,15 +263,16 @@ For rnoweb, rmd and rrst file types, `CTRL-X CTRL-O` can also be used to
 complete knitr chunk options if the cursor is inside the chunk header.
 
 If R is not running the completion will be based on information from the
-packages listed by [`R_start_libs`](options#omnicompletion-and-syntax-highlighting)
-(provided that the libraries were loaded at least once during a session of
-Nvim-R usage). Otherwise, the pop up menu for completion of function arguments
-will include an additional line with the name of the library where the function
-is (if the function name can be found in more than one library) and the function
-method (if what is being shown are the arguments of a method and not of the
-function itself). For both `library()` and `require()`, when completing the
-first argument, the popup list shows the names of installed packages, but only
-if R is running.
+packages listed by
+[`R_start_libs`](options#omnicompletion-and-syntax-highlighting) (provided that
+the libraries were loaded at least once during a session of Nvim-R usage).
+Otherwise, the pop up menu for completion of function arguments will include an
+additional line with the name of the library where the function is (if the
+function name can be found in more than one library) and the function method (if
+what is being shown are the arguments of a method and not of the function
+itself). For both `library()` and `require()`, when completing the first
+argument, the popup list shows the names of installed packages, but only if R is
+running.
 
 You can source all `.R` files in a directory with the Normal mode command
 `:RSourceDir`, which accepts an optional argument (the directory to be sourced).
@@ -282,9 +284,11 @@ R command sent to R. By using this command we can avoid the need of copying
 and pasting the output R from its console to Vim. For example, to insert
 the output of `dput(levels(var))`, where `var` is a factor vector, we could do
 in Vim:
+
 ```vim
 :Rinsert dput(levels(var))
 ```
+
 The output inserted by `:Rinsert` is limited to 5012 characters.
 
 **`Rformat`**
@@ -309,11 +313,13 @@ While editing Rnoweb files, the following commands are available in Normal
 mode:
 
 Go to the next chunk of R code:
+
 ```vim
 [count]<LocalLeader>gn
 ```
 
 Go to the previous chunk of R code:
+
 ```vim
 [count]<LocalLeader>gN
 ```
@@ -321,8 +327,8 @@ Go to the previous chunk of R code:
 You can also press `<LocalLeader>gt` to go the corresponding line in the
 generated `.tex` file (if SyncTeX is enabled).
 
-The commands `<LocalLeader>cc`, `ce`, `cd` and `ca` send the current chunk of R code
-to R Console. The command `<LocalLeader>ch` sends the R code from the first
+The commands `<LocalLeader>cc`, `ce`, `cd` and `ca` send the current chunk of R
+code to R Console. The command `<LocalLeader>ch` sends the R code from the first
 chunk up to the current line.
 
 The commands `<LocalLeader>kn` builds the `.tex` file from the Rnoweb one using
@@ -333,19 +339,18 @@ from the Rnoweb file to the PDF (forward search) with the command
 the corresponding line in the Rnoweb (backward search) is specific to each pdf
 viewer:
 
- - Zathura: `<C-LeftMouse>`
+- Zathura: `<C-LeftMouse>`
 
- - Evince:  `<C-LeftMouse>`
+- Evince:  `<C-LeftMouse>`
 
- - Okular:  `<S-LeftMouse>`
+- Okular:  `<S-LeftMouse>`
 
- - Skim:    `<S-Cmd-Click>`
+- Skim:    `<S-Cmd-Click>`
 
- - Sumatra: `<Double-click>`
+- Sumatra: `<Double-click>`
 
 In any case, the pdf viewer must be started by the Nvim-R plugin. See
 [Nvim-R-SyncTeX](#synctex-support) for details.
-
 
 ## Omni completion and syntax highlighting
 
@@ -369,8 +374,8 @@ you have inserted the '$' symbol after the `data.frame` name.
 
 Only the names of objects in `.GlobalEnv` and in loaded libraries are completed.
 If R is not running, only objects of libraries listed in
-[`R_start_libs`](options#omnicompletion-and-syntax-highlighting) will have their names
-completed. The omni completion menu will be truncated if the buffer being
+[`R_start_libs`](options#omnicompletion-and-syntax-highlighting) will have their
+names completed. The omni completion menu will be truncated if the buffer being
 transmitted becomes too big (see `|R_omni_size|`).
 
 Vim uses one file to store the names of `.GlobalEnv` objects and a list of files
@@ -378,7 +383,6 @@ for all other objects. The `.GlobalEnv` list is stored in the `$NVIMR_TMPDIR`
 directory and is deleted when you quit Vim. The other files are stored in the
 `$NVIMR_COMPLDIR` directory, are automatically updated and remain available
 until you manually delete them.
-
 
 ## The Object Browser
 
@@ -398,6 +402,7 @@ vlabs <- attr(d, "variable.labels")
 for(n in names(vlabs))
     attr(d[[n]], "label") <- vlabs[[n]]
 ```
+
 In the Object Browser window, while in Normal mode, you can either press
 <Enter> or double click (GVim only) over a `data.frame` or list to show/hide its
 elements (not if viewing the content of loaded libraries). If you are running
@@ -413,18 +418,18 @@ table below shows a highlighting group and the corresponding type of R object:
 
 Highlighting Group  |   Object type
 --------------------|-----------------------
-PreProc	            |   libraries
-Include	            |   environment
-Number		        |   numeric
-String		        |   character
-Special	            |   factor
-Boolean	            |   logical
-Type		        |   data.frame
+PreProc             |   libraries
+Include             |   environment
+Number              |   numeric
+String              |   character
+Special             |   factor
+Boolean             |   logical
+Type                |   data.frame
 StorageClass        |   list
-Structure	        |   s4
-Function	        |   function
-Statement	        |   control flow (for, while, break, etc)
-Comment	            |   promise (lazy load object)
+Structure           |   s4
+Function            |   function
+Statement           |   control flow (for, while, break, etc)
+Comment             |   promise (lazy load object)
 
 One limitation of the Object Browser is that objects made available by the
 command `data()` are only links to the actual objects (promises of lazily
@@ -501,7 +506,7 @@ in the current directory. Please read `|Nvim-R-tagsfile|` to learn how to create
 a tags file referencing source code located in other directories, including
 the entire R source code.
 
-## Debugging R functions (Unix only)~
+## Debugging R functions (Unix only)
 
 The Nvim-R-Plugin has limited debugging facilities available on Unix systems
 (not available on Windows). To debug a function with Nvim-R you have to do the

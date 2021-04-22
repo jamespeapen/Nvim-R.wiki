@@ -40,7 +40,7 @@ Notes about the R package `nvimcom`:
 **Additional dependencies for editing Rnoweb documents:**
 
 - latexmk: Automate the compilation of LaTeX documents. See examples in
-  [R_latexcmd](options#latex-options).
+  [`R_latexcmd`](options#latex-options).
 
 - PDF viewer with SyncTeX support and capable of automatically reloading
   documents. This is required only if you edit Rnoweb files.
@@ -52,7 +52,7 @@ Notes about the R package `nvimcom`:
   under X Server. (Not required on either Windows or OS X)
 
 - Python 3 and python3-pybtex library: required for omni completion of citation
-  keys (following [R_cite_pattern](options#latex-options)) in Rnoweb documents.
+  keys (following [`R_cite_pattern`](options#latex-options)) in Rnoweb documents.
 
 **Additional dependencies for editing Rmd documents:**
 
@@ -62,17 +62,16 @@ Notes about the R package `nvimcom`:
   keys (following the `@` symbol) if
   [zotzite](https://github.com/jalvesaq/zotcite) is not installed.
 
-
 **Additional suggestions for Unix (Linux, OS X, Cygwin, etc.):**
 
 - [Tmux](http://tmux.sourceforge.net) >= 3.0: Tmux is required only if you want
   to run R in an external terminal emulator (see
-  [R_external_term](options#terminal-emulator-linuxunix-only)).
+  [`R_external_term`](options#terminal-emulator-linuxunix-only)).
 
 - [colorout](https://github.com/jalvesaq/colorout/releases): Colorizes the R
   output in terminal emulators. (Mostly useful if running R in an external
   terminal emulator. See
-  [R_external_term](options#terminal-emulator-linuxunix-only)). You should put
+  [`R_external_term`](options#terminal-emulator-linuxunix-only)). You should put
   in your `Rprofile`: `library(colorout)`
 
 You may want to improve the configuration of your `vimrc` for a better use of
@@ -90,8 +89,8 @@ If you have a previous Vimball installation, you should uninstall it first:
 ```
 
 Either use a plugin manager to install Nvim-R or follow the instructions
-on Vim `|packages|` to install the Nvim-R package (either the zip or the
-tar.gz file) released at https://github.com/jalvesaq/Nvim-R/releases.
+on Vim `|packages|` to install the Nvim-R package (either the zip or the tar.gz
+file) released at https://github.com/jalvesaq/Nvim-R/releases.
 
 ## Troubleshooting
 
