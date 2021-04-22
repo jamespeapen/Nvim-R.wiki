@@ -7,20 +7,19 @@ others would be very time consuming to fix without breaking anything.
 The R's `source()` function of the base package prints an extra new line
 between commands if the option `echo = TRUE`, and error and warning messages are
 printed only after the entire code is sourced. This makes it more difficult to
-find errors in the code sent to R.
-
-Details: https://stat.ethz.ch/pipermail/r-devel/2012-December/065352.html
+find errors in the code sent to R. Details:
+https://stat.ethz.ch/pipermail/r-devel/2012-December/065352.html
 
 ## The menu may not reflect some of your custom key bindings
 
-If you have created a custom key binding for Nvim-R, the menu in
-GVim will not always reflect the correct key binding if it is not the same for
-Normal, Visual and Insert modes.
+If you have created a custom key binding for Nvim-R, the menu in GVim will not
+always reflect the correct key binding if it is not the same for Normal,
+Visual and Insert modes.
 
 ## Functions are not always correctly sent to R
 
 The plugin is only capable of recognizing functions defined using the `<-`
-operator. Also, only current function scope is sent to R.
+operator. Also, only the current function scope is sent to R.
 
 See: https://github.com/jalvesaq/Nvim-R/issues/34
 
@@ -49,7 +48,7 @@ and `NVIMR_SECRET` from Vim .
 
 `R_DEFAULT_PACKAGES` induces R to load `nvimcom`; `NVIMR_TMPDIR` is the path
 used by the R package `nvimcom` to save temporary files used by Nvim-R to:
-perform omnicompletion, show R documentation in a Vim buffer, and update
+perform omni completion, show R documentation in a Vim buffer, and update
 the Object Browser. The two last ones are used by Nvim-R and by `nvimcom`
 to know that the connections are valid. Unless you are running R in a
 Neovim's built-in terminal (which is the default on Unix), if you use Vim

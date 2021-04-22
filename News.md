@@ -1,3 +1,9 @@
+### 0.9.15.1 (2021-04-22)
+
+* Minor bug fixes.
+* New options: [`R_omni_size`](options#number-of-results-in-omni-completion) and
+  [`R_omni_tmp_file`](options#number-of-results-in-omni-completion).
+
 ### 0.9.15 (2021-04-14)
 
 * Delete options `R_ls_env_tol`, `R_objbr_labelerr`, `R_show_arg_help`.

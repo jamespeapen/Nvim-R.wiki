@@ -13,7 +13,7 @@ issue in this repo.
  - Jakson A. Aquino, <jalvesaq@gmail.com>
  - Jose Claudio Faria, <joseclaudio.faria@gmail.com>
 
-Version: `0.9.15`
+Version: `0.9.15.1`
 
 For Neovim >= `0.4.3` and Vim >= `8.1.1705`
 
@@ -52,16 +52,11 @@ people might be interested in, you can write a script to be sourced by Nvim-R
     `plot`, `print`, `str`, `summary`, `example`, `names`
     - Send to R the `Sweave`, `knit` and `pdflatex` commands
 
-- Omni completion for R objects (`.GlobalEnv` and loaded packages)
-
-- Omni completion of function arguments
-
-- Omni completion of `knitr` chunk options
-
-- Omni completion of bibliographic entries (Rmd and Rnoweb)
-
-- Omni completion of python code in knitr chunks if the jedi-vim plugin is
-  installed
+- Omni completion of:
+  - R objects (.globalEnv and loaded packages).
+  - function arguments.
+  - knitr chunk options.
+  - python code in knitr chunks if the jedi-vim plugin is installed (Rmd).
 
 - Limited support for debugging R functions
 

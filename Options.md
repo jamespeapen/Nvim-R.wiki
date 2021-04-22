@@ -24,7 +24,7 @@ Option                                                                          
 |[R_path](#r-path-and-application-names)                                        |Directory where R is
 |[R_app, R_cmd](#r-path-and-application-names)                                  |  Names of R applications
 |[R_args](#arguments-to-r)                                                      |Arguments to pass to R
-|[R_start_libs](#omnicompletion-and-syntax-highlighting)                        |Objects for omnicompletion and syntax highlight
+|[R_start_libs](#omni-completion-and-syntax-highlighting)                       |Objects for omni completion and syntax highlight
 |[Rout_more_colors](#rout_more_colors)                                          |More syntax highlighting in R output
 |[R_hi_fun](#r_hi_fun)                                                          |Highlight R functions
 |[R_hi_fun_paren](#r_hi_fun_paren)                                              |Highlight R functions only if followed by a `(`
@@ -71,7 +71,9 @@ Option                                                                          
 |[R_user_maps_only](#disable-nvim-r-commands)                                   |Only user specified key bindings
 |[R_disable_cmds](#disable-nvim-r-commands)                                     |List of commands to be disabled
 |[R_tmpdir](#temporary-files-directories)                                       |Where temporary files are created
-|[R_compldir](#temporary-files-directories)                                     |Where lists for omnicompletion are stored
+|[R_compldir](#temporary-files-directories)                                     |Where lists for omni completion are stored
+|[R_omni_size](#number-of-results-in-omni-completion)                           |Maximum size of buffer during omni completion
+|[R_omni_tmp_file](#number-of-results-in-omni-completion)                       |Save omni buffer in temporary file
 |[R_remote_tmpdir](#options-for-accessing-remote-r-from-local-vim)              |Mount point of remote temporary directory
 |[R_nvimcom_home](#options-for-accessing-remote-r-from-local-vim)               |Mount point of remote R library
 |[Nvim-R-df-view](#view-a-data-frame-or-matrix)                                 |Options for visualizing a data.frame or matrix
@@ -568,13 +570,13 @@ On Linux, there is no default value for `R_args`. On Windows, the default
 value is `['--sdi']`, but you may change it to `['--mdi']` if you do not like
 the SDI style of the graphical user interface.
 
-## Omnicompletion and syntax highlighting
+## Omni completion and syntax highlighting
 
 The list of functions to be highlighted and the list of objects for
-omnicompletion are built dynamically as the libraries are loaded by R.
+omni completion are built dynamically as the libraries are loaded by R.
 However, you can set the value of R_start_libs if you want that
 the functions and objects of specific packages are respectively highlighted
-and available for omnicompletion even if R is not running yet. By default,
+and available for omni completion even if R is not running yet. By default,
 only the functions of vanilla R are always highlighted. Below is the default
 value of R_start_libs:
 
@@ -636,7 +638,7 @@ let R_hi_fun_globenv = 2 " Highlight immediately
 ```
 
 If the value of `R_hi_fun_globenv` is 0, it is automatically increased to 1 if
-you either trigger omnicompletion or open the Object Browser.
+you either trigger omni completion or open the Object Browser.
 
 Functions from environments in the search path are highlighted as functions
 from packages, but in Neovim (not in Vim) you can set a different highlight
@@ -1122,19 +1124,19 @@ for the devtools R package: https://github.com/mllg/vim-devtools-plugin
 
 ### Rnoweb
 
-The omnicompletion of bibliographic data from bib files requires Python 3 and
+The omni completion of bibliographic data from bib files requires Python 3 and
 the PyBTeX library for Python 3.
 
-For Rnoweb documents, omnicompletion of non R code is similar to that provided
-by LaTeX-Box, but better adjusted for an Rnoweb document. The completion of
-citation keys gathers data from `.bib` files in the same directory of the
-current Rnoweb document, and the completion works only if a pattern similar to
-"\cite{" precedes the cursor (see [`R_cite_pattern`](#latex-options)). Some of
-the most commonly used LaTeX commands are also completed. The completion of the
-argument for both `\ref{}` and `\pageref{}` includes both the label of R chunks
-where the option `fig.cap` was found prefixed with `fig:` and the string
-attributed to the argument `label` in the R code, but only if they begin with
-the substring "tab:".
+For Rnoweb documents, omni completion of non R code is similar to that
+provided by LaTeX-Box, but better adjusted for an Rnoweb document. The
+completion of citation keys gathers data from `.bib` files in the same
+directory of the current Rnoweb document, and the completion works only if a
+pattern similar to "\cite{" precedes the cursor (see |R_cite_pattern|). Some
+of the most commonly used LaTeX commands are also completed. The completion of
+the argument for both `\ref{}` and `\pageref{}` includes both the label of R
+chunks where the option `fig.cap` was found prefixed with `fig:` and the
+string attributed to the argument `label` in the R code, but only if they
+begin with the substring "tab:".
 
 If the reference includes the field "file", you can open this file by typing
 `<LocalLeader>od` in Normal mode with the cursor over the citation key.
@@ -1360,6 +1362,33 @@ want to know what they are, while editing an R file, do in Normal mode:
 :echo g:rplugin.tmpdir
 :echo g:rplugin.compldir
 ```
+
+## Number of results in omni completion
+
+Nvim-R receives the list of objects for omni completion from the nclientserver
+job running in the background. If the list is not too big, it is transmitted
+through nclientserver's stdout; otherwise, it is transmitted through a
+temporary file. The default size limit is 7600 bytes in Neovim running on Mac
+OS X and 65000 bytes on other systems. Higher values may cause errors during
+completion (malformed `|Dictionary|` due to unmatched single quotes, missing
+colons, etc.). If you see such bugs during omni completion you should choose a
+value lower than the default, but if you believe that your system support a
+higher you can increase it by setting the value of `R_omni_size` in your
+`vimrc`, as in the example:
+
+```vim
+let R_omni_size = 36000
+```
+
+If saving the list in a temporary file is too slow for you --- for instance,
+if you are using a plugin to run omni completion automatically --- you can put
+the following line in your `vimrc`:
+
+```vim
+R_omni_tmp_file = 0
+```
+
+Then no temporary file will be used, but big lists will be truncated.
 
 ## Options for accessing Remote R from local Vim
 

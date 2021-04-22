@@ -51,14 +51,14 @@ Notes about the R package `nvimcom`:
 - [wmctrl](http://tomas.styblo.name/wmctrl): Required for better SyncTeX support
   under X Server. (Not required on either Windows or OS X)
 
-- Python 3 and python3-pybtex library: required for omnicompletion of citation
+- Python 3 and python3-pybtex library: required for omni completion of citation
   keys (following [R_cite_pattern](options#latex-options)) in Rnoweb documents.
 
 **Additional dependencies for editing Rmd documents:**
 
 - xdotool: Required to reload the page on the web browser (Linux only).
 
-- Python 3 and python3-pybtex library: required for omnicompletion of citation
+- Python 3 and python3-pybtex library: required for omni completion of citation
   keys (following the `@` symbol) if
   [zotzite](https://github.com/jalvesaq/zotcite) is not installed.
 
