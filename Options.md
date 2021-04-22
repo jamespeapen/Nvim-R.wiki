@@ -7,8 +7,8 @@ Option                                                                          
 |[R_set_home_env](#windows-specific-options)                                    |Set the value of $HOME for R (Windows only)
 |[R_save_win_pos](#windows-specific-options)                                    |Save positions of R and GVim windows (Windows only)
 |[R_arrange_windows](#windows-specific-options)                                 |Restore positions of R and GVim windows (Windows only)
-|[R_assign](#assignment-operator-and-rnoweb-completion-of-code-block)           |Convert `_` into ` <- `
-|[R_assign_map](#assignment-operator-and-rnoweb-completion-of-code-block)       |Choose what to convert into ` <- `
+|[R_assign](#assignment-operator-and-rnoweb-completion-of-code-block)           |Convert `_` into `<-`
+|[R_assign_map](#assignment-operator-and-rnoweb-completion-of-code-block)       |Choose what to convert into `<-`
 |[R_rnowebchunk](#assignment-operator-and-rnoweb-completion-of-code-block)      |Convert `<` into `<<>>=\n@` in Rnoweb files
 |[R_rmdchunk](#assignment-operator-and-rnoweb-completion-of-code-block)         |Convert grave accent chunk into delimiters in Rmd files
 |[R_objbr_place](#object-browser-options)                                       |Placement of Object Browser
@@ -30,8 +30,8 @@ Option                                                                          
 |[R_hi_fun_paren](#r_hi_fun_paren)                                              |Highlight R functions only if followed by a `(`
 |[R_hi_fun_globenv](#r_hi_fun_globenv)                                          |Highlight R functions from .GlobalEnv
 |[R_routnotab](#how-to-automatically-open-the-rout-file)                        |Show output of R CMD BATCH in new window
-|[R_indent_commented](#indent-commented-lines)                                  |Indent lines commented with the \xx command
-|[R_rcomment_string](#indent-commented-lines)                                   |String to comment code with \xx and \o
+|[R_indent_commented](#indent-commented-lines)                                  |Indent lines commented with the \\xx command
+|[R_rcomment_string](#indent-commented-lines)                                   |String to comment code with \\xx and \\o
 |[R_notmuxconf](#tmux-configuration-linuxunix-only)                             |Don't use a specially built Tmux config file
 |[R_rconsole_height](#control-of-r-window)                                      |Number of lines of R Console
 |[R_rconsole_width](#control-of-r-window)                                       |Number of columns of R Console
@@ -264,15 +264,15 @@ make Nvim-R to run `Rgui.exe`, and not really a terminal emulator.
 On Linux, the complete command for running the terminal is predefined for the
 following options:
 
- 1. gnome-terminal,
- 2. konsole,
- 3. xfce4-terminal,
- 4. Eterm,
- 5. (u)rxvt,
- 6. aterm,
- 7. roxterm,
- 8. lxterminal
- 9. xterm.
+1. gnome-terminal,
+1. konsole,
+1. xfce4-terminal,
+1. Eterm,
+1. (u)rxvt,
+1. aterm,
+1. roxterm,
+1. lxterminal
+1. xterm.
 
 The plugin runs the first terminal emulator that it finds from the above
 list. If your favorite terminal emulator is not selected, you may define it in
@@ -736,7 +736,7 @@ R_min_editor_width + R_rconsole_width + 1 + (&number * &numberwidth)
 That is, if it is large enough to guarantee that both the script and the R
 windows will have at least the desired number of columns even if 'number' is
 set. The default value of both `R_min_editor_width` and `R_rconsole_width` is
-80. If you prefer the window is always split vertically, set these two options
+80\. If you prefer the window is always split vertically, set these two options
 with lower values in your `vimrc`. Example:
 
 ```vim
@@ -1029,11 +1029,11 @@ let R_openhtml = 1
 
 The meanings of different values of `R_openhtml` are:
 
-   `0`: Never open the html.
+`0`: Never open the html.
 
-   `1`: Always open the html.
+`1`: Always open the html.
 
-   `2`: Decide between opening the html and reloading the page (Linux only).
+`2`: Decide between opening the html and reloading the page (Linux only).
 
 The browser application called by Nvim-R is whatever is returned by the R
 command `getOption("browser")`, unless it is NULL. In this case, Nvim-R will
@@ -1128,7 +1128,7 @@ For Rnoweb documents, omni completion of non R code is similar to that
 provided by LaTeX-Box, but better adjusted for an Rnoweb document. The
 completion of citation keys gathers data from `.bib` files in the same
 directory of the current Rnoweb document, and the completion works only if a
-pattern similar to "\cite{" precedes the cursor (see
+pattern similar to "\\cite{" precedes the cursor (see
 [`R_cite_pattern`](#latex-options)). Some of the most commonly used LaTeX
 commands are also completed. The completion of the argument for both `\ref{}`
 and `\pageref{}` includes both the label of R chunks where the option `fig.cap`
@@ -1441,9 +1441,9 @@ text editors which allow users to jump from a specific line in the text editor
 to the corresponding line in the PDF viewer and vice-versa. The Nvim-R
 has support for the SyncTeX systems of five applications:
 
-   Linux:   Zathura, Evince and Okular
-   OS X:    Skim
-   Windows: SumatraPDF
+Linux:   Zathura, Evince and Okular
+OS X:    Skim
+Windows: SumatraPDF
 
 On Linux, the application `wmctrl` is required to raise both the PDF viewer
 and Vim windows.
