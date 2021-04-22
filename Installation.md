@@ -1,9 +1,9 @@
 The installation process is described in four sections:
 
-   1. [Installation of dependencies](#installation-of-dependencies)
-   2. [Installation of the plugin](#installation-of-the-plugin)
-   3. [Troubleshooting](#troubleshooting)
-   4. [Optional steps](#optional-steps)
+1. [Installation of dependencies](#installation-of-dependencies)
+1. [Installation of the plugin](#installation-of-the-plugin)
+1. [Troubleshooting](#troubleshooting)
+1. [Optional steps](#optional-steps)
 
 ## Installation of dependencies
 
@@ -12,30 +12,31 @@ Before installing the plugin, you should install its dependencies:
 **Main dependencies:**
 
 - [Neovim](https://github.com/neovim/neovim/releases) >= `0.4.3`
- See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
+  See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
 
 - [Vim](http://www.vim.org/download.php) >= `8.1.1705`:
-      Vim must be compiled with `+channel`, `+job` and `+conceal` features.
-   In Normal mode, do `:version` to check if your Vim has these features.
+  Vim must be compiled with `+channel`, `+job` and `+conceal` features.
+  In Normal mode, do `:version` to check if your Vim has these features.
 
 - [R](http://www.r-project.org/) >= `4.0.0`:
 
 Notes about the R package `nvimcom`:
 
 - The R package `nvimcom` is included in Nvim-R and is automatically
-   installed and updated whenever necessary. The package requires
-   compilation by a C compiler (e.g. `gcc` or `clang`).
+  installed and updated whenever necessary. The package requires
+  compilation by a C compiler (e.g. `gcc` or `clang`).
+
 - You do not need to load `nvimcom` in your `.Rprofile` because the Nvim-R
-   plugin sets the environment variable `R_DEFAULT_PACKAGES`, including
-   `nvimcom` in the list of packages to be loaded on R startup. However,
-   if you set the option `defaultPackages` in a `.Rprofile`, you should
-   include "nvimcom" among the packages to be loaded (see
-   [nvimcom-not-loaded](#nvimcom-not-loaded)).
+  plugin sets the environment variable `R_DEFAULT_PACKAGES`, including
+  `nvimcom` in the list of packages to be loaded on R startup. However,
+  if you set the option `defaultPackages` in a `.Rprofile`, you should
+  include "nvimcom" among the packages to be loaded (see
+  [nvimcom-not-loaded](#nvimcom-not-loaded)).
 
 - On Windows, you have to install
-   [Rtools](https://cran.r-project.org/bin/windows/Rtools/) to be able to build
-   the package. You may also have to set the `PATH` environment variable in your
-   `vimrc` (see [Rtools-path](options#windows-specific-options)).
+  [Rtools](https://cran.r-project.org/bin/windows/Rtools/) to be able to build
+  the package. You may also have to set the `PATH` environment variable in your
+  `vimrc` (see [Rtools-path](options#windows-specific-options)).
 
 **Additional dependencies for editing Rnoweb documents:**
 
@@ -44,6 +45,7 @@ Notes about the R package `nvimcom`:
 
 - PDF viewer with SyncTeX support and capable of automatically reloading
   documents. This is required only if you edit Rnoweb files.
+
   - On Linux and other Unix systems: Zathura (recommended), Evince or Okular.
   - On OS X: Skim.
   - On Windows: SumatraPDF.

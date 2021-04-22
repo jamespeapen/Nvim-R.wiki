@@ -29,16 +29,19 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 "cursor down"; RED, both "echo" and "down"):
 
 ### Star/Close R
+
 - RStart
 - RCustomStart
 - RClose
 - RSaveClose
 
 ### Clear R console
+
 - RClearAll
 - RClearConsole
 
 ### Edit R code
+
 - RSimpleComment
 - RSimpleUnComment
 - RToggleComment
@@ -48,6 +51,7 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - RPreviousRChunk
 
 ### Send line or part of it to R
+
 - RSendLine
 - RDSendLine
 - RSendLAndOpenNewOne
@@ -58,6 +62,7 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - RDSendLineAndInsertOutput
 
 ### Send code to R console
+
 - RSendAboveLines
 - RSendSelection
 - RESendSelection
@@ -80,6 +85,7 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - RSendFile
 
 ### Send command to R
+
 - RHelp
 - RPlot
 - RSPlot
@@ -99,6 +105,7 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - RListSpace
 
 ### Support to Sweave and knitr
+
 - RSendChunk
 - RDSendChunk
 - RESendChunk
@@ -124,13 +131,16 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - RPreviousRChunk
 
 ### Open attachment of bib item
+
 - ROpenRefFile
 
 ### Debugging functions
+
 - RDebug
 - RUndebug
 
 ### Object browser
+
 - RUpdateObjBrowser
 - ROpenLists
 - RCloseLists

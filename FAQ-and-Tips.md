@@ -1,4 +1,3 @@
-
 ## How to start and quit R automatically
 
 If you want that R is started automatically when you start editing an R
@@ -53,15 +52,15 @@ be sent to R. To create a mark, press m<letter> in Normal mode.
 We recommended the use of either ShowMarks or vim-signature which show what
 lines have marks defined. The plugins are available at:
 
-   <http://www.vim.org/scripts/script.php?script_id=152>
-   <https://github.com/kshenoy/vim-signature>
+<http://www.vim.org/scripts/script.php?script_id=152>
+<https://github.com/kshenoy/vim-signature>
 
 ## Use snipMate
 
 You probably will want to use the snipMate plugin to insert snippets of code
 in your R script. The plugin may be downloaded from:
 
-   <http://www.vim.org/scripts/script.php?script_id=2540>
+<http://www.vim.org/scripts/script.php?script_id=2540>
 
 The snipMate plugin does not come with snippets for R, but you can copy the
 files r.snippets and rmd.snippets that ship with Nvim-R (look at the R
@@ -83,10 +82,10 @@ nmap <Space> <Plug>RDSendLine
 ```
 
 If you want to press `<C-Enter>` to send lines to R, see:
-   <https://github.com/jalvesaq/Nvim-R/issues/64>
+<https://github.com/jalvesaq/Nvim-R/issues/64>
 
 You may also want to remap `<C-x><C-o>`:
-   <http://stackoverflow.com/questions/2269005/how-can-i-change-the-keybinding-used-to-autocomplete-in-vim>
+<http://stackoverflow.com/questions/2269005/how-can-i-change-the-keybinding-used-to-autocomplete-in-vim>
 
 Note: Not all mappings work in all versions of Vim. Some mappings may not
 work on GVim on Windows, and others may not work on Vim running in a
@@ -140,10 +139,10 @@ Note: While defining the autocmd, the Rtags path must be put before RsrcTags.
 
 Example on how to test whether your setup is ok:
 
-   1. Type `mapply()` in an R script and save the buffer.
-   2. Press `CTRL-]` over "mapply" (Vim should jump to "mapply.R").
-   3. Locate the string "do_mapply", which is the name of a C function.
-   4. Press `CTRL-]` over "do_mapply" (Vim sould jump to "mapply.c").
+1. Type `mapply()` in an R script and save the buffer.
+1. Press `CTRL-]` over "mapply" (Vim should jump to "mapply.R").
+1. Locate the string "do_mapply", which is the name of a C function.
+1. Press `CTRL-]` over "do_mapply" (Vim sould jump to "mapply.c").
 
 ## Folding setup
 
@@ -191,7 +190,7 @@ Some people want Vim automatically inserting a closing parenthesis, bracket
 or brace when an open one has being typed. The page below explains how to
 achieve this goal:
 
-   <http://vim.wikia.com/wiki/Automatically_append_closing_characters>
+<http://vim.wikia.com/wiki/Automatically_append_closing_characters>
 
 ## Automatic line breaks
 
@@ -261,19 +260,19 @@ You have to tell LaTeX-Box that the .tex file compiled by either `knitr()` or
 `Sweave()` is the main LaTeX file. You can do this in two ways. Suppose that
 your Rnoweb file is called report.Rnw... You can:
 
-   (1) Create an empty file called "report.tex.latexmain".
+(1) Create an empty file called "report.tex.latexmain".
 
-   or
+or
 
-   (2) Put in the first 5 lines of report.Rnw:
+(2) Put in the first 5 lines of report.Rnw:
 
 ```tex
 % For LaTeX-Box: root = report.tex
 ```
 
-   or
+or
 
-   (3) If you do not use child rnoweb documents, put in your `vimrc`:
+(3) If you do not use child rnoweb documents, put in your `vimrc`:
 
 ```vim
 autocmd FileType rnoweb let b:main_tex_file = substitute(expand("%"), "\....$", ".tex", "")
@@ -293,7 +292,7 @@ Here are some suggestions of configuration for Vim/Neovim. To understand what
 you are doing, and change the configuration to your taste, please read this
 document from the beginning.
 
-   ~/.vimrc or ~/.config/nvim/init.vim or ~\AppData\Local\nvim\init.vim~
+~/.vimrc or ~/.config/nvim/init.vim or ~\\AppData\\Local\\nvim\\init.vim~
 
 ```vim
 " Change Leader and LocalLeader keys:
@@ -388,14 +387,14 @@ command RStart let oldft=&ft | set ft=r | exe 'set ft='.oldft | let b:IsInRCode 
 The above Vim line will create the Normal mode command `:RStart` which when
 run will:
 
-  1. Set the file-type of the buffer being edited as "r" and, consequently,
-     enable Nvim-R.
+1. Set the file-type of the buffer being edited as "r" and, consequently,
+   enable Nvim-R.
 
-  2. Set the file-type back to its original value.
+1. Set the file-type back to its original value.
 
-  3. Avoid an internal error when you type "_".
+1. Avoid an internal error when you type "\_".
 
-  4. Start R.
+1. Start R.
 
 ## Auto refresh HTML page
 
@@ -470,7 +469,7 @@ goal (tested on April, 2017).
 1. Setup the remote machine to accept ssh login from the local machine without
    password (search the Internet to discover how to do it).
 
-2. At the remote machine:
+1. At the remote machine:
 
 - You have to edit your `~/.Rprofile` to create the environment variable
   `R_IP_ADDRESS`. R will save this value in a file that Vim has to read to be
@@ -493,8 +492,8 @@ address of the remote machine (perhaps parsing the output of `ifconfig`).
 - Make the directories `~/.remoteR/NvimR_cache` and `~/.remoteR/R_library`.
 
 - Create the shell script `~/bin/mountR` with the following contents,
- and make it executable (of course, replace `remotelogin`, `remotehost`
- and the path to R library with valid values for your case):
+  and make it executable (of course, replace `remotelogin`, `remotehost`
+  and the path to R library with valid values for your case):
 
 ```sh
 #!/bin/sh
@@ -503,8 +502,8 @@ sshfs remotelogin@remotehost:/home/remotelogin/R/x86_64-pc-linux-gnu-library/3.3
 ```
 
 - Create the shell script `~/bin/sshR` with the following contents, and
- make it executable (replace `remotelogin` and `remotehost` with the
- real values):
+  make it executable (replace `remotelogin` and `remotehost` with the
+  real values):
 
 ```sh
 #!/bin/sh
@@ -518,7 +517,7 @@ NVIM_IP_ADDRESS=$NVIM_IP_ADDRESS R $@"
 ```
 
 - Add the following lines to your `vimrc` (replace `hostname -I` with a
- command that works in your system):
+  command that works in your system):
 
 ```vim
 " Setup Vim to use the remote R only if the output of df includes
@@ -532,7 +531,7 @@ if system('df') =~ 'remoteR'
     let R_remote_tmpdir = '/home/remotelogin/.cache/NvimR_cache/tmp'
     let R_nvimcom_home = '/home/locallogin/.remoteR/R_library/nvimcom'
 endif
-    ```
+```
 
 - Mount the remote directories:
 
@@ -550,7 +549,7 @@ optional arguments to `RAction`, starting with a comma. The accepted arguments
 are:
 
 - `location` which should be a string like `"vsplit"` or `"above 10split"`,
-     and determines where the data is opened (see |opening-window|).
+  and determines where the data is opened (see |opening-window|).
 
 - `nrows` which is the number of rows of the data to open.
 

@@ -1,23 +1,24 @@
- - [Overview](Home#overview)
+- [Overview](Home#overview)
 
- - [Main Features](Home#main-features)
+- [Main Features](Home#main-features)
 
- - [Installation](Installation)
-   - [Installation of dependencies](Installation#installation-of-dependencies)
-   - [Installation of the plugin](Installation#installation-of-the-plugin)
-   - [Troubleshooting](Installation#troubleshooting)
-   - [Optional steps](Installation#optional-steps)
+- [Installation](Installation)
 
- - [Known Bugs and Workarounds](Known-Bugs-and-Workarounds)
+  - [Installation of dependencies](Installation#installation-of-dependencies)
+  - [Installation of the plugin](Installation#installation-of-the-plugin)
+  - [Troubleshooting](Installation#troubleshooting)
+  - [Optional steps](Installation#optional-steps)
 
- - [Options](Options)
+- [Known Bugs and Workarounds](Known-Bugs-and-Workarounds)
 
- - [Use](Use)
+- [Options](Options)
 
- - [Custom Key Bindings](Custom-Key-Bindings)
+- [Use](Use)
 
- - [License](License)
+- [Custom Key Bindings](Custom-Key-Bindings)
 
- - [FAQ and Tips](FAQ-and-Tips)
+- [License](License)
 
- - [News](News)
+- [FAQ and Tips](FAQ-and-Tips)
+
+- [News](News)

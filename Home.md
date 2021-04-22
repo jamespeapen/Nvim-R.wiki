@@ -39,6 +39,7 @@ people might be interested in, you can write a script to be sourced by Nvim-R
 ## Main features
 
 - Syntax highlighting for R code, including:
+
   - Special characters in strings
   - Functions of loaded packages
   - Special highlighting for R output (`.Rout` files)
@@ -46,13 +47,15 @@ people might be interested in, you can write a script to be sourced by Nvim-R
   - Fold code when `foldmethod=syntax`
 
 - Integrated communication with R:
+
   - Start/Close R
   - Send lines, selection, paragraphs, functions, blocks, entire file
   - Send commands with the object under cursor as argument: `help`, `args`,
-  `plot`, `print`, `str`, `summary`, `example`, `names`
+    `plot`, `print`, `str`, `summary`, `example`, `names`
   - Send to R the `Sweave`, `knit` and `pdflatex` commands
 
 - Omni completion of:
+
   - R objects (.globalEnv and loaded packages).
   - function arguments.
   - knitr chunk options.
@@ -63,14 +66,19 @@ people might be interested in, you can write a script to be sourced by Nvim-R
 - Ability to see R's documentation in an editor buffer:
 
 - Automatic calculation of the best layout of the R documentation buffer
- (split the window either horizontally or vertically according to the
- available room)
+  (split the window either horizontally or vertically according to the
+  available room)
+
 - Automatic formatting of the text to fit the panel width
+
 - Send code and commands to R (useful to run examples)
+
 - Jump to another R documentation
+
 - Syntax highlighting of R documentation
 
 - Object Browser (`.GlobalEnv` and loaded packages):
+
   - Send commands with the object under cursor as argument
   - Call R's `help()` with the object under cursor as argument
   - Syntax highlighting of the Object Browser
