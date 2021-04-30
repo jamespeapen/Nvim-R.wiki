@@ -149,7 +149,8 @@ On Windows, nvimcom compilation will fail if your `.Rprofile` outputs anything
 during R Startup. It will also fail with a message about `--slave` not being a
 `gcc` option if either `make.exe` or `gcc.exe` from RTools40 are not the first
 ones found in your systems's `PATH` (see
-[`R_path`](optins#r-path-and-application-names)).
+[`R_path`](optins#r-path-and-application-names) and
+[`Rtools-path`](options#windows-specific-options)).
 
 ## Optional steps
 
