@@ -33,10 +33,8 @@ Notes about the R package `nvimcom`:
   include "nvimcom" among the packages to be loaded (see
   [nvimcom-not-loaded](#nvimcom-not-loaded)).
 
-- On Windows, you have to install
-  [Rtools](https://cran.r-project.org/bin/windows/Rtools/) to be able to build
-  the package. You may also have to set the `PATH` environment variable in your
-  `vimrc` (see [Rtools-path](options#windows-specific-options)).
+- On Windows, you have to install Rtools40 to be able to build the package:
+  https://cran.r-project.org/bin/windows/Rtools/
 
 **Additional dependencies for editing Rnoweb documents:**
 
@@ -148,7 +146,10 @@ Finally, run the command `:RDebugInfo` after `<LocalLeader>rf` and check the
 path where nvimcom was installed.
 
 On Windows, nvimcom compilation will fail if your `.Rprofile` outputs anything
-during R Startup.
+during R Startup. It will also fail with a message about `--slave` not being a
+`gcc` option if either `make.exe` or `gcc.exe` from RTools40 are not the first
+ones found in your systems's `PATH` (see
+[`R_path`](optins#r-path-and-application-names)).
 
 ## Optional steps
 

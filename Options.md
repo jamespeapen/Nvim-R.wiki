@@ -315,7 +315,7 @@ should add their directories to the beginning of the `PATH` environment
 variable in your `vimrc`:
 
 ```vim
-let $PATH = "c:\\rtools40\\usr\\bin;c:\\rtools40\\mingw64\\bin;" . $PATH
+let $PATH = "C:\\rtools40\\mingw64\\bin;C:\\rtools40\\usr\\bin;" . $PATH
 ```
 
 By default, Nvim-R will save the positions of R Console and Vim windows
@@ -526,7 +526,7 @@ path to R in your `vimrc` as in the examples:
 
 ```vim
 let R_path = '/path/to/my/preferred/R/version/bin'
-let R_path = "C:\\Program Files\\R\\R-3.3.1\\bin\\i386"
+let R_path = "C:\\Program Files\\R\\R-3.3.1\\bin\\x64"
 ```
 
 On Windows, Vim will try to find the R install path in the Windows Registry.
@@ -535,7 +535,16 @@ You can set the path to a different R version for specific R scripts in your
 `vimrc`. Example:
 
 ```vim
-autocmd BufReadPre ~/old* let R_path='~/app/R-2.8.1/bin'
+autocmd BufReadPre ~/old* let R_path='~/app/R-4.0.0/bin'
+```
+
+The `R_path` variable can also be prefixed to the `PATH` environment variable.
+So, it can include more than one directory separated by a `;` on Windows or a
+`:` on other systems. This is specially important to include the path to RTools
+`bin` directories on Windows. Example:
+
+```vim
+let R_path = 'C:\rtools40\mingw64\bin;C:\rtools40\usr\bin;C:\Program Files\R\R-4.0.1\bin\x64'
 ```
 
 By default the value of `R_app` is `"R"` on Unix systems (such as Linux and

@@ -529,7 +529,7 @@ if system('df') =~ 'remoteR'
     let R_compldir = '/home/locallogin/.remoteR/NvimR_cache'
     let R_tmpdir = '/home/locallogin/.remoteR/NvimR_cache/tmp'
     let R_remote_tmpdir = '/home/remotelogin/.cache/NvimR_cache/tmp'
-    let R_nvimcom_home = '/home/locallogin/.remoteR/R_library/nvimcom'
+    let R_nvimcom_home = '/home/locallogin/.remoteR/library/nvimcom'
 endif
 ```
 

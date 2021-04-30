@@ -13,7 +13,7 @@ issue in this repo.
 - Jakson A. Aquino, <jalvesaq@gmail.com>
 - Jose Claudio Faria, <joseclaudio.faria@gmail.com>
 
-Version: `0.9.15.1`
+Version: `0.9.16`
 
 For Neovim >= `0.4.3` and Vim >= `8.1.1705`
 
@@ -34,7 +34,7 @@ issue](https://github.com/jalvesaq/Nvim-R/issues) if you find errors.
 
 Patches and git pull requests are welcome. If you want a feature that only few
 people might be interested in, you can write a script to be sourced by Nvim-R
-(see [R_source](options#arguments-to-r-source-function)).
+(see [`R_source`](options#arguments-to-r-source-function)).
 
 ## Main features
 
