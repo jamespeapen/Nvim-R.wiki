@@ -1,16 +1,6 @@
-## How to start and quit R automatically
+## How to quit R automatically
 
-If you want that R is started automatically when you start editing an R
-script, you should create in `vimrc` auto commands for each R file type that
-you usually edit. However, you should try to start R only if it is not already
-started. Examples for R and RMarkdown:
-
-```vim
-autocmd FileType r if string(g:SendCmdToR) == "function('SendCmdToR_fake')" | call StartR("R") | endif
-autocmd FileType rmd if string(g:SendCmdToR) == "function('SendCmdToR_fake')" | call StartR("R") | endif
-```
-
-And if you want to quit automatically when quiting Vim, put in your `vimrc`
+If you want to quit automatically when quiting Vim, put in your `vimrc`
 (replace `"nosave"` with `"save"` if you want to save R's workspace):
 
 ```vim
@@ -313,9 +303,9 @@ nmap <Space> <Plug>RDSendLine
 
 ## Syntax highlight of .Rout files
 
-You can set the both foreground background colors of R output in your `vimrc`.
-The example below is for either a gui version of Vim or a terminal
-interface of Neovim with 'termguicolors' (see |true-color|):
+You can set both foreground and background colors of R output in your `vimrc`.
+The example below is for either a gui version of Vim or a terminal interface of
+Neovim with 'termguicolors' (see |true-color|):
 
 ```vim
 if has('gui_running') || &termguicolors

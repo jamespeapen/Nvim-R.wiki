@@ -58,7 +58,6 @@ Option                                                                          
 |[R_openhtml](#open-pdf-after-processing-rnoweb-rmd-or-rrst-files)              |Open HTML after processing either Rrst or Rmd
 |[R_strict_rst](#support-to-rrestructredtext-file)                              |Code style for generated rst files
 |[R_insert_mode_cmds](#allow-r-commands-in-insert-mode)                         |Allow R commands in insert mode
-|[R_allnames](#showremove-hidden-objects)                                       |Show names which begin with a dot
 |[R_rmhidden](#showremove-hidden-objects)                                       |Remove hidden objects from R workspace
 |[R_source](#source-additional-scripts)                                         |Source additional scripts
 |[R_non_r_compl](#completion-of-non-r-code)                                     |Bibliography completion
@@ -647,7 +646,7 @@ let R_hi_fun_globenv = 2 " Highlight immediately
 ```
 
 If the value of `R_hi_fun_globenv` is 0, it is automatically increased to 1 if
-you either trigger omni completion or open the Object Browser.
+you trigger omni completion.
 
 Functions from environments in the search path are highlighted as functions
 from packages, but in Neovim (not in Vim) you can set a different highlight
@@ -1093,13 +1092,6 @@ See also: [Nvim-R-localleader](use#local-leader).
 
 ## Show/remove hidden objects
 
-Hidden objects are not included in the list of objects for omni completion. If
-you prefer to include them, put in your `vimrc`:
-
-```vim
-let g:R_allnames = 1
-```
-
 Hidden objects are removed from R workspace when you do `<LocalLeader>rm`. If
 you prefer to remove only visible objects, put in your `vimrc`:
 
@@ -1445,10 +1437,10 @@ name of the object under the cursor.
 
 ## SyncTeX support
 
-SyncTeX is a set of communication systems used by some PDF viewers and by some
-text editors which allow users to jump from a specific line in the text editor
-to the corresponding line in the PDF viewer and vice-versa. The Nvim-R
-has support for the SyncTeX systems of five applications:
+SyncTeX is a communication system used by some PDF viewers and by some text
+editors which allow users to jump from a specific line in the text editor to
+the corresponding line in the PDF viewer and vice-versa. Nvim-R has support
+for SyncTeX in five applications:
 
 Linux:   Zathura, Evince and Okular
 OS X:    Skim
@@ -1463,7 +1455,7 @@ To completely disable SyncTeX support, put in your `vimrc`:
 let R_synctex = 0
 ```
 
-You do not have to do anything special in your Rnoweb document if you are
+You do not have to do anything special in your Rnoweb document, if you are
 using the knitr package, and are editing single file Rnoweb documents.
 Otherwise, keep reading...
 
