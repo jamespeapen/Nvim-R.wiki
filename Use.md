@@ -1,6 +1,6 @@
 By default, Nvim-R will run R in a built-in terminal emulator, but you can
 change this behavior (see
-[`R_external_term`](#terminal-emulator-linuxunix-only)).
+[`R_external_term`](options#terminal-emulator-linuxunix-only)).
 
 ## Key bindings
 
