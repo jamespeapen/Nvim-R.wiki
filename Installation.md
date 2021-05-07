@@ -179,14 +179,6 @@ You can install VOoM from https://github.com/vim-voom/VOoM.
 If you use RMarkdown to write academic papers and Zotero for reference
 management, you may want to try [zotcite](https://github.com/jalvesaq/zotcite).
 
-### Auto omni completion
-
-Nvim-R provides omni completion for R code, but it does not offer suggestions
-of completion while you type. If you want to try auto completion, you should
-install an additional plugin for this, for example:
-[asyncomplete-omni.vim](https://github.com/yami-beta/asyncomplete-omni.vim) or
-[coc-omni](https://github.com/neoclide/coc.nvim).
-
 ### Other plugins
 
 You may be interested in installing additional general plugins such as

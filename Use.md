@@ -361,11 +361,14 @@ highlighted only if their libraries are loaded by R (but see
 Note: If you have too many loaded packages Vim may be unable to load the
 list of functions for syntax highlight.
 
-Vim can automatically complete the names of R objects when `CTRL-X CTRL-O` is
-pressed in insert mode (see `|omni-completion|` for details). Omni completion
-shows in a pop up menu the name of the object, its class and its environment
-(most frequently, its package name). If the object is a function, the plugin
-also shows the function arguments in a attached float  window.
+Vim can automatically complete the names of R objects both as you type them
+and when CTRL-X CTRL-O is pressed in insert mode (to disable these features,
+see [`R_auto_omni`](options#omni-completion) and
+[`R_set_omnifunc`](options#omni-completion); see also `|omni-completion|` for
+details). Omni completion shows in a pop up menu the name of the object, its
+class and its environment (most frequently, its package name). If the object is
+a function, the plugin also shows the function arguments in a attached float
+window.
 
 If a `data.frame` is found, while building the list of objects, the columns in
 the data.frame are added to the list but they are shown in the menu only after

@@ -1,8 +1,10 @@
 ### 0.9.16 (2021-04-29)
 
 - Minor bug fixes.
-- New options: [`R_omni_size`](options#number-of-results-in-omni-completion) and
-  [`R_omni_tmp_file`](options#number-of-results-in-omni-completion).
+- New options: [`R_set_omnifunc`](options#omni-completion),
+  [`R_auto_omni`](options#omni-completion),
+  [`R_omni_size`](options#omni-completion) and
+  [`R_omni_tmp_file`](options#omni-completion).
 - Option [`R_path`](options#r-path-and-application-names) might be a list of
   directories.
 

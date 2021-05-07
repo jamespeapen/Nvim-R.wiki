@@ -71,8 +71,10 @@ Option                                                                          
 |[R_disable_cmds](#disable-nvim-r-commands)                                     |List of commands to be disabled
 |[R_tmpdir](#temporary-files-directories)                                       |Where temporary files are created
 |[R_compldir](#temporary-files-directories)                                     |Where lists for omni completion are stored
-|[R_omni_size](#number-of-results-in-omni-completion)                           |Maximum size of buffer during omni completion
-|[R_omni_tmp_file](#number-of-results-in-omni-completion)                       |Save omni buffer in temporary file
+|[R_set_omnifunc](#omni-completion)                                             |Should Nvim-R set the 'omnifunc'?
+|[R_auto_omni](#omni-completion)                                                |List of files with auto omni completion enabled
+|[R_omni_size](#omni-completion)                                                |Maximum size of buffer during omni completion
+|[R_omni_tmp_file](#omni-completion)                                            |Save omni buffer in temporary file
 |[R_remote_tmpdir](#options-for-accessing-remote-r-from-local-vim)              |Mount point of remote temporary directory
 |[R_nvimcom_home](#options-for-accessing-remote-r-from-local-vim)               |Mount point of remote R library
 |[Nvim-R-df-view](#view-a-data-frame-or-matrix)                                 |Options for visualizing a data.frame or matrix
@@ -1360,7 +1362,29 @@ want to know what they are, while editing an R file, do in Normal mode:
 :echo g:rplugin.compldir
 ```
 
-## Number of results in omni completion
+## Omni completion
+
+Nvim-R sets the 'omnifunc' option to its built-in omni completion function
+(`CompleteR`), but if you prefer to use another function or system (such as
+language server) for omni completion, set in your `vimrc` the value of
+`R_set_omnifunc` as a list including only the file types that must have
+`CompleteR` as the function for omni completion. Example with the default
+value:
+
+```vim
+let R_set_omnifunc = []
+```
+
+Similarly, you can define what files will have Nvim-R's auto omni completion
+enabled:
+
+```vim
+let R_auto_omni = ["r",  "rmd", "rnoweb", "rhelp", "rrst"]
+```
+
+Automatic omni completion does not include results from previously defined
+non-R function, such as `htmlcomplete#CompleteTags` when editing Rmd files.
+You should trigger these functions manually with CTRL-X CTRL-O.
 
 Nvim-R receives the list of objects for omni completion from the nclientserver
 job running in the background. If the list is not too big, it is transmitted
