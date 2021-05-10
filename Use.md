@@ -377,8 +377,7 @@ you have inserted the '$' symbol after the `data.frame` name.
 Only the names of objects in `.GlobalEnv` and in loaded libraries are completed.
 If R is not running, only objects of libraries listed in
 [`R_start_libs`](options#omni-completion-and-syntax-highlighting) will have their
-names completed. The omni completion menu will be truncated if the buffer being
-transmitted becomes too big (see `|R_omni_size|`).
+names completed.
 
 Vim uses one file to store the names of `.GlobalEnv` objects and a list of files
 for all other objects. The `.GlobalEnv` list is stored in the `$NVIMR_TMPDIR`

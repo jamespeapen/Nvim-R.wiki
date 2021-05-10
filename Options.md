@@ -73,8 +73,6 @@ Option                                                                          
 |[R_compldir](#temporary-files-directories)                                     |Where lists for omni completion are stored
 |[R_set_omnifunc](#omni-completion)                                             |Should Nvim-R set the 'omnifunc'?
 |[R_auto_omni](#omni-completion)                                                |List of files with auto omni completion enabled
-|[R_omni_size](#omni-completion)                                                |Maximum size of buffer during omni completion
-|[R_omni_tmp_file](#omni-completion)                                            |Save omni buffer in temporary file
 |[R_remote_tmpdir](#options-for-accessing-remote-r-from-local-vim)              |Mount point of remote temporary directory
 |[R_nvimcom_home](#options-for-accessing-remote-r-from-local-vim)               |Mount point of remote R library
 |[Nvim-R-df-view](#view-a-data-frame-or-matrix)                                 |Options for visualizing a data.frame or matrix
@@ -1387,29 +1385,9 @@ non-R function, such as `htmlcomplete#CompleteTags` when editing Rmd files.
 You should trigger these functions manually with CTRL-X CTRL-O.
 
 Nvim-R receives the list of objects for omni completion from the nclientserver
-job running in the background. If the list is not too big, it is transmitted
-through nclientserver's stdout; otherwise, it is transmitted through a
-temporary file. The default size limit is 7600 bytes in Neovim running on Mac
-OS X and 65000 bytes on other systems. Higher values may cause errors during
-completion (malformed `|Dictionary|` due to unmatched single quotes, missing
-colons, etc.). If you see such bugs during omni completion you should choose a
-value lower than the default, but if you believe that your system support a
-higher you can increase it by setting the value of `R_omni_size` in your
-`vimrc`, as in the example:
-
-```vim
-let R_omni_size = 36000
-```
-
-If saving the list in a temporary file is too slow for you --- for instance,
-if you are using a plugin to run omni completion automatically --- you can put
-the following line in your `vimrc`:
-
-```vim
-R_omni_tmp_file = 0
-```
-
-Then no temporary file will be used, but big lists will be truncated.
+job running in the background. If the list is too big to be transmitted
+through nclientserver's stdout in a single chunk of data, the completion is
+aborted.
 
 ## Options for accessing Remote R from local Vim
 
