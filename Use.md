@@ -101,6 +101,7 @@ Knit and ODT (cur file)                              |            \\ko
 Knit and Word Document (cur file)                    |            \\kw
 Markdown render (cur file)                           |            \\kr
 Spin (cur file) (only .R)                            |            \\ks
+Markdown render (cur file) (all in YAML)             |            \\ka
 Open attachment of reference (Rmd, Rnoweb)           |            \\oa
 Open PDF (cur file)                                  |            \\op
 Search forward (SyncTeX)                             |            \\gp

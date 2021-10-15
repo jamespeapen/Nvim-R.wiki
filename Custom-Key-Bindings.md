@@ -122,7 +122,7 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - RMakeODT (.Rmd, Open document)
 - RMakeWord (.Rmd, Word document)
 - RMakeRmd (rmarkdown default)
-- RMakeAll (rmarkdown all in yaml)
+- RMakeAll (rmarkdown all in YAML)
 - ROpenPDF
 - RSyncFor (SyncTeX search forward)
 - RGoToTeX (Got to LaTeX output)
