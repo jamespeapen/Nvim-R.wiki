@@ -494,9 +494,45 @@ being added after `<Enter>`:
 ```vim
 autocmd FileType r setlocal formatoptions-=t formatoptions+=croql
 ```
+If you are using a plugin to comment and uncomment lines of code and don't
+want the default single dash as the comment string, rather prefering two
+dashes as is usual in Emacs/ESS, put this in your |vimrc|:
 
-Tip: You can use Vim substitution command `:%s/#.*//` to delete all comments
-in a buffer (see `|:s|` and `|pattern-overview|`).
+```vim
+function MyRmdCommentStr()
+ if b:IsInRCode(0) || ((search('^---$', 'Wn') || search('^\.\.\.$', 'Wn')) && search('^---$', 'bnW'))
+   setlocal commentstring=##\ %s
+ else
+   setlocal commentstring=<!--\ %s\ -->
+ endif
+endfunction
+
+function MyRnwCommentStr()
+ if b:IsInRCode(0)
+   setlocal commentstring=##\ %s
+ else
+   setlocal commentstring=%\ %s
+ endif
+endfunction
+
+function InitMyRmdCmtStr()
+ augroup RmdCStr
+   autocmd!
+   autocmd CursorMoved <buffer> call MyRmdCommentStr()
+ augroup END
+endfunction
+
+function InitMyRnwCmtStr()
+ augroup RnwCStr
+   autocmd!
+   autocmd CursorMoved <buffer> call MyRnwCommentStr()
+ augroup END
+endfunction
+
+autocmd FileType rmd call InitMyRmdCmtStr()
+autocmd FileType rnoweb call InitMyRnwCmtStr()
+autocmd FileType r set commentstring=##\ %s
+```
 
 ## JBuild a tags file to jump to function definitions
 

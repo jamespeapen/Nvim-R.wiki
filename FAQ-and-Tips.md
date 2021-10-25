@@ -1,7 +1,8 @@
 ## How to quit R automatically
 
-If you want to quit automatically when quiting Vim, put in your `vimrc`
-(replace `"nosave"` with `"save"` if you want to save R's workspace):
+If you are running R in an external terminal emulator and want to quit it
+automatically when quiting Vim, put in your `vimrc` (replace `"nosave"` with
+`"save"` if you want to save R's workspace):
 
 ```vim
 autocmd VimLeave * if exists("g:SendCmdToR") && string(g:SendCmdToR) != "function('SendCmdToR_fake')" | call RQuit("nosave") | endif
