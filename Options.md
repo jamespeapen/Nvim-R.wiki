@@ -49,7 +49,8 @@ Option                                                                          
 |[R_latexcmd](#latex-options)                                                   |Command to run on .tex files
 |[R_texerr](#latex-options)                                                     |Show a summary of LaTeX errors after compilation
 |[R_sweaveargs](#latex-options)                                                 |Arguments do `Sweave()`
-|[R_rmd_environment](#rmd-environment)                                          |Environment in which to save evaluated rmd code
+|[R_rmd_environment](#render-options)                                          |Environment in which to save evaluated rmd code
+|[R_rmarkdown_args](#render-options)                                           |Further options to be passed to `rmarkdown::render()`
 |[R_never_unmake_menu](#never-unmake-the-r-menu)                                |Do not unmake the menu when switching buffers
 |[R_clear_line](#clear-r-console-before-sending-commands)                       |Clear R Console line before sending a command
 |[R_editing_mode](#clear-r-console-before-sending-commands)                     |The mode defined in your `~/.inputrc`
@@ -940,7 +941,7 @@ let R_cite_pattern = '\\\(cite\|bibentry\)\S*{'
 You do not need to set `R_cite_pattern` if you have already set the value of
 `LatexBox_cite_pattern`.
 
-## Rmd environment
+## Render options
 
 When rendering an Rmd file, the code can be evaluated (and saved) in a
 specified environment.  The default value is `.GlobalEnv` which makes the
@@ -950,6 +951,13 @@ you can set
 
 ```vim
 let R_rmd_environment = 'new.env()'
+```
+
+Other options to be passed to `rmarkdown::render()` might be defined with
+`R_rmarkdown_args`, as in the example:
+
+```vim
+let R_rmarkdown_args = 'output_dir = "output", clean = FALSE'
 ```
 
 ## Never unmake the R menu
