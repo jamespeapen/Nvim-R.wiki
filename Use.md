@@ -500,13 +500,14 @@ dashes as is usual in Emacs/ESS, put this in your |vimrc|:
 
 ```vim
 function MyRmdCommentStr()
- if b:IsInRCode(0) || ((search('^---$', 'Wn') || search('^\.\.\.$', 'Wn')) && search('^---$', 'bnW'))
+ if b:IsInRCode(0)
    setlocal commentstring=##\ %s
+ elseif ((search('^---$', 'Wn') || search('^\.\.\.$', 'Wn')) && search('^---$', 'bnW'))
+   setlocal commentstring=#\ %s
  else
    setlocal commentstring=<!--\ %s\ -->
  endif
 endfunction
-
 function MyRnwCommentStr()
  if b:IsInRCode(0)
    setlocal commentstring=##\ %s

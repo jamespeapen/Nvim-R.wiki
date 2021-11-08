@@ -1,6 +1,10 @@
+- New options: `R_set_omnifunc`, `R_auto_omni`, `R_rmarkdown_args`.
+- Delete options: `R_omni_tmp_file` and `R_omni_size`
+
 ### 0.9.16 (2021-04-29)
 
 - Minor bug fixes.
+- New options: `R_omni_size`  and `R_omni_tmp_file`.
 - New options: [`R_set_omnifunc`](options#omni-completion) and
   [`R_auto_omni`](options#omni-completion).
 - Option [`R_path`](options#r-path-and-application-names) might be a list of
