@@ -301,7 +301,7 @@ value of 'shiftwidth' is passed as `indent_by`, and if `tidy_source()` is
 used, the value of the `width.cutoff` argument is set to the buffer's
 'textwidth' if it is not outside the range 20-180.
 
-Se R help on `tidy_source` for details on how to control the function
+See R help on `tidy_source` for details on how to control the function
 behavior.
 
 ## Editing Rnoweb files
