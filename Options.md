@@ -17,6 +17,7 @@ Option                                                                          
 |[R_objbr_opendf](#object-browser-options)                                      |Display data.frames open in the Object Browser
 |[R_objbr_openlist](#object-browser-options)                                    |Display lists open in the Object Browser
 |[R_objbr_allnames](#object-browser-options)                                    |Display hidden objects in the Object Browser
+|[R_objbr_auto_start](#object-browser-options)                                  |Start the Object Browser automatically
 |[R_nvimpager](#vim-as-pager-for-r)                                             |Use Vim to see R documentation
 |[R_open_example](#vim-as-pager-for-r)                                          |Use Vim to display R examples
 |[R_editor_w](#vim-as-pager-for-r)                                              |Minimum width of R script buffer
@@ -448,6 +449,13 @@ only if it is explicitly opened. The options `R_objbr_opendf` and
 `R_objbr_openlist` control the initial status (either opened or closed) of,
 respectively, `data.frames` and `lists`. The options are ignored for
 `data.frames` and `lists` of libraries which are always started closed.
+
+If you want to always start the Object Browser immediately after starting R, put
+in your `vimrc`:
+
+```vim
+let R_objbr_auto_start = 1
+```
 
 ## Vim as pager for R
 

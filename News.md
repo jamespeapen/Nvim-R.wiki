@@ -1,4 +1,5 @@
-- New options: `R_set_omnifunc`, `R_auto_omni`, `R_rmarkdown_args`.
+- New options: `R_set_omnifunc`, `R_auto_omni`, `R_rmarkdown_args`,
+  `R_objbr_auto_start`.
 - Delete options: `R_omni_tmp_file` and `R_omni_size`
 
 ### 0.9.16 (2021-04-29)
