@@ -193,14 +193,15 @@ it has the disadvantage of setting it only after the command is executed. That
 is, the width will be outdated for the first command executed after a change
 in the number of columns of the R Console window.
 
-Nvim-R sets the option 'winfixwidth' in the window where R runs. This prevents
-the window of being automatically resized in some circumstances. It also sets
-the option 'nobuflisted'. You can set the value of `R_buffer_opts` to define
-what options should be set in the R Console buffer. It is a list of Vim
-options separated by spaces. Example with its default value:
+Nvim-R sets the options `winfixwidth` and `winfixheight` in the window where R
+runs. This prevents the window of being automatically resized in some
+circumstances. It also sets the option 'nobuflisted'. You can set the value of
+`R_buffer_opts` to define what options should be set in the R Console buffer.
+It is a list of Vim options separated by spaces. Example with its default
+value:
 
 ```vim
-let R_buffer_opts = "winfixwidth nobuflisted"
+let R_buffer_opts = "winfixwidth winfixheight nobuflisted"
 ```
 
 Tips:
