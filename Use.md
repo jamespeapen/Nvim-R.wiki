@@ -22,125 +22,125 @@ key bindings are enabled in all filetypes supported by the plugin (`r`,
 
 #### Start/Close
 
-Action                                               | Default shortcut
------------------------------------------------------|--------------------
-Start R (default)                                    |            \\rf
-Start R (custom)                                     |            \\rc
-Close R (no save)                                    |            \\rq
-Stop (interrupt) R                                   |            :RStop
+| Action             | Default shortcut |
+| ------------------ | ---------------- |
+| Start R (default)  | \\rf             |
+| Start R (custom)   | \\rc             |
+| Close R (no save)  | \\rq             |
+| Stop (interrupt) R | :RStop           |
 
 #### Send
 
-Action                                               | Default shortcut
------------------------------------------------------|--------------------
-File                                                 |            \\aa
-File (echo)                                          |            \\ae
-File (open `.Rout`)                                    |            \\ao
-Block (cur)                                          |            \\bb
-Block (cur, echo)                                    |            \\be
-Block (cur, down)                                    |            \\bd
-Block (cur, echo and down)                           |            \\ba
-Chunk (cur)                                          |            \\cc
-Chunk (cur, echo)                                    |            \\ce
-Chunk (cur, down)                                    |            \\cd
-Chunk (cur, echo and down)                           |            \\ca
-Chunk (from first to here)                           |            \\ch
-Function (cur)                                       |            \\ff
-Function (cur, echo)                                 |            \\fe
-Function (cur and down)                              |            \\fd
-Function (cur, echo and down)                        |            \\fa
-Selection                                            |            \\ss
-Selection (echo)                                     |            \\se
-Selection (and down)                                 |            \\sd
-Selection (echo and down)                            |            \\sa
-Selection (evaluate and insert output in new tab)    |            \\so
-Send motion region                                   |            \\m{motion}
-Paragraph                                            |            \\pp
-Paragraph (echo)                                     |            \\pe
-Paragraph (and down)                                 |            \\pd
-Paragraph (echo and down)                            |            \\pa
-Line                                                 |            \\l
-Line (and down)                                      |            \\d
-Line (and new one)                                   |            \\q
-Left part of line (cur)                              |            \\r<Left>
-Right part of line (cur)                             |            \\r<Right>
-Line (evaluate and insert the output a comment)      |            \\o
-All lines above the current one                      |            \\su
+| Action                                            | Default shortcut |
+| ------------------------------------------------- | ---------------- |
+| File                                              | \\aa             |
+| File (echo)                                       | \\ae             |
+| File (open `.Rout`)                               | \\ao             |
+| Block (cur)                                       | \\bb             |
+| Block (cur, echo)                                 | \\be             |
+| Block (cur, down)                                 | \\bd             |
+| Block (cur, echo and down)                        | \\ba             |
+| Chunk (cur)                                       | \\cc             |
+| Chunk (cur, echo)                                 | \\ce             |
+| Chunk (cur, down)                                 | \\cd             |
+| Chunk (cur, echo and down)                        | \\ca             |
+| Chunk (from first to here)                        | \\ch             |
+| Function (cur)                                    | \\ff             |
+| Function (cur, echo)                              | \\fe             |
+| Function (cur and down)                           | \\fd             |
+| Function (cur, echo and down)                     | \\fa             |
+| Selection                                         | \\ss             |
+| Selection (echo)                                  | \\se             |
+| Selection (and down)                              | \\sd             |
+| Selection (echo and down)                         | \\sa             |
+| Selection (evaluate and insert output in new tab) | \\so             |
+| Send motion region                                | \\m{motion}      |
+| Paragraph                                         | \\pp             |
+| Paragraph (echo)                                  | \\pe             |
+| Paragraph (and down)                              | \\pd             |
+| Paragraph (echo and down)                         | \\pa             |
+| Line                                              | \\l              |
+| Line (and down)                                   | \\d              |
+| Line (and new one)                                | \\q              |
+| Left part of line (cur)                           | \\r<Left>        |
+| Right part of line (cur)                          | \\r<Right>       |
+| Line (evaluate and insert the output a comment)   | \\o              |
+| All lines above the current one                   | \\su             |
 
 ## Command
 
-Action                                               | Default shortcut
------------------------------------------------------|--------------------
-List space                                           |            \\rl
-Clear console                                        |            \\rr
-Remove objects and clear console                     |            \\rm
-Print (cur)                                          |            \\rp
-Names (cur)                                          |            \\rn
-Structure (cur)                                      |            \\rt
-View data.frame (cur) in new tab                     |            \\rv
-View data.frame (cur) in horizontal split            |            \\vs
-View data.frame (cur) in vertical split              |            \\vv
-View head(data.frame) (cur) in horizontal split      |            \\vh
-Run dput(cur) and show output in new tab             |            \\td
-Arguments (cur)                                      |            \\ra
-Example (cur)                                        |            \\re
-Help (cur)                                           |            \\rh
-Summary (cur)                                        |            \\rs
-Plot (cur)                                           |            \\rg
-Plot and summary (cur)                               |            \\rb
-Set working directory (cur file path)                |            \\rd
-Sweave (cur file)                                    |            \\sw
-Sweave and PDF (cur file)                            |            \\sp
-Sweave, BibTeX and PDF (cur file) (Linux/Unix)       |            \\sb
-Knit (cur file)                                      |            \\kn
-Knit, BibTeX and PDF (cur file) (Linux/Unix)         |            \\kb
-Knit and PDF (cur file)                              |            \\kp
-Knit and Beamer PDF (cur file)                       |            \\kl
-Knit and HTML (cur file, verbose)                    |            \\kh
-Knit and ODT (cur file)                              |            \\ko
-Knit and Word Document (cur file)                    |            \\kw
-Markdown render (cur file)                           |            \\kr
-Spin (cur file) (only .R)                            |            \\ks
-Markdown render (cur file) (all in YAML)             |            \\ka
-Open attachment of reference (Rmd, Rnoweb)           |            \\oa
-Open PDF (cur file)                                  |            \\op
-Search forward (SyncTeX)                             |            \\gp
-Go to LaTeX (SyncTeX)                                |            \\gt
-Debug (function)                                     |            \\bg
-Undebug (function)                                   |            \\ud
-Build tags file (cur dir)                            |    :RBuildTags
+| Action                                          | Default shortcut |
+| ----------------------------------------------- | ---------------- |
+| List space                                      | \\rl             |
+| Clear console                                   | \\rr             |
+| Remove objects and clear console                | \\rm             |
+| Print (cur)                                     | \\rp             |
+| Names (cur)                                     | \\rn             |
+| Structure (cur)                                 | \\rt             |
+| View data.frame (cur) in new tab                | \\rv             |
+| View data.frame (cur) in horizontal split       | \\vs             |
+| View data.frame (cur) in vertical split         | \\vv             |
+| View head(data.frame) (cur) in horizontal split | \\vh             |
+| Run dput(cur) and show output in new tab        | \\td             |
+| Arguments (cur)                                 | \\ra             |
+| Example (cur)                                   | \\re             |
+| Help (cur)                                      | \\rh             |
+| Summary (cur)                                   | \\rs             |
+| Plot (cur)                                      | \\rg             |
+| Plot and summary (cur)                          | \\rb             |
+| Set working directory (cur file path)           | \\rd             |
+| Sweave (cur file)                               | \\sw             |
+| Sweave and PDF (cur file)                       | \\sp             |
+| Sweave, BibTeX and PDF (cur file) (Linux/Unix)  | \\sb             |
+| Knit (cur file)                                 | \\kn             |
+| Knit, BibTeX and PDF (cur file) (Linux/Unix)    | \\kb             |
+| Knit and PDF (cur file)                         | \\kp             |
+| Knit and Beamer PDF (cur file)                  | \\kl             |
+| Knit and HTML (cur file, verbose)               | \\kh             |
+| Knit and ODT (cur file)                         | \\ko             |
+| Knit and Word Document (cur file)               | \\kw             |
+| Markdown render (cur file)                      | \\kr             |
+| Spin (cur file) (only .R)                       | \\ks             |
+| Markdown render (cur file) (all in YAML)        | \\ka             |
+| Open attachment of reference (Rmd, Rnoweb)      | \\oa             |
+| Open PDF (cur file)                             | \\op             |
+| Search forward (SyncTeX)                        | \\gp             |
+| Go to LaTeX (SyncTeX)                           | \\gt             |
+| Debug (function)                                | \\bg             |
+| Undebug (function)                              | \\ud             |
+| Build tags file (cur dir)                       | :RBuildTags      |
 
 ## Edit
 
-Action                                               | Default shortcut
------------------------------------------------------|--------------------
-Insert `<-`                                          |              \_
-Complete object name                                 |  CTRL-X CTRL-O
-Indent (line)                                        |             ==
-Indent (selected lines)                              |              =
-Indent (whole buffer)                                |           gg=G
-Toggle comment (line, sel)                           |            \\xx
-Comment (line, sel)                                  |            \\xc
-Uncomment (line, sel)                                |            \\xu
-Add/Align right comment (line, sel)                  |             \\;
-Go (next R chunk)                                    |            \\gn
-Go (previous R chunk)                                |            \\gN
+| Action                              | Default shortcut |
+| ----------------------------------- | ---------------- |
+| Insert `<-`                         | \_               |
+| Complete object name                | CTRL-X CTRL-O    |
+| Indent (line)                       | ==               |
+| Indent (selected lines)             | =                |
+| Indent (whole buffer)               | gg=G             |
+| Toggle comment (line, sel)          | \\xx             |
+| Comment (line, sel)                 | \\xc             |
+| Uncomment (line, sel)               | \\xu             |
+| Add/Align right comment (line, sel) | \\;              |
+| Go (next R chunk)                   | \\gn             |
+| Go (previous R chunk)               | \\gN             |
 
 ## Object Browser
 
-Action                                               | Default shortcut
------------------------------------------------------|--------------------
-Open/Close                                           |            \\ro
-Expand (all lists)                                   |            \\r=
-Collapse (all lists)                                 |            \\r-
-Toggle (cur)                                         |          Enter
+| Action               | Default shortcut |
+| -------------------- | ---------------- |
+| Open/Close           | \\ro             |
+| Expand (all lists)   | \\r=             |
+| Collapse (all lists) | \\r-             |
+| Toggle (cur)         | Enter            |
 
 ## Help
 
-Action                                               | Default shortcut
------------------------------------------------------|--------------------
-Help (plugin)                                        |
-Help (R)                                             |             :Rhelp
+| Action        | Default shortcut |
+| ------------- | ---------------- |
+| Help (plugin) |
+| Help (R)      | :Rhelp           |
 
 Please see [Nvim-R-key-bindings](custom-key-bindings) to learn how to customize
 the key bindings without editing the plugin directly.
@@ -151,7 +151,7 @@ If it has more than one line (a selection of lines, a block of lines between
 two marks, a paragraph etc) the lines are written to a file and the plugin
 sends R the command to source the file.
 
-To send  the line currently under the cursor to the R Console you should type
+To send the line currently under the cursor to the R Console you should type
 `<LocalLeader>d`. If you want to see what lines are being sourced when sending a
 selection of lines, you can use either `<LocalLeader>se` or `<LocalLeader>sa`
 instead of `<LocalLeader>ss`. The `<LocalLeader>m{motion}` command sends the
@@ -279,7 +279,7 @@ You can source all `.R` files in a directory with the Normal mode command
 
 **`Rinsert`**
 
-The command  `:Rinsert <cmd>`  inserts one or more lines with the output of the
+The command `:Rinsert <cmd>` inserts one or more lines with the output of the
 R command sent to R. By using this command we can avoid the need of copying
 and pasting the output R from its console to Vim. For example, to insert
 the output of `dput(levels(var))`, where `var` is a factor vector, we could do
@@ -341,11 +341,11 @@ viewer:
 
 - Zathura: `<C-LeftMouse>`
 
-- Evince:  `<C-LeftMouse>`
+- Evince: `<C-LeftMouse>`
 
-- Okular:  `<S-LeftMouse>`
+- Okular: `<S-LeftMouse>`
 
-- Skim:    `<S-Cmd-Click>`
+- Skim: `<S-Cmd-Click>`
 
 - Sumatra: `<Double-click>`
 
@@ -418,20 +418,20 @@ color defined by the PreProc highlighting group. The other objects have
 their colors defined by the return value of some R functions. Each line in the
 table below shows a highlighting group and the corresponding type of R object:
 
-Highlighting Group  |   Object type
---------------------|-----------------------
-PreProc             |   libraries
-Include             |   environment
-Number              |   numeric
-String              |   character
-Special             |   factor
-Boolean             |   logical
-Type                |   data.frame
-StorageClass        |   list
-Structure           |   s4
-Function            |   function
-Statement           |   control flow (for, while, break, etc)
-Comment             |   promise (lazy load object)
+| Highlighting Group | Object type                           |
+| ------------------ | ------------------------------------- |
+| PreProc            | libraries                             |
+| Include            | environment                           |
+| Number             | numeric                               |
+| String             | character                             |
+| Special            | factor                                |
+| Boolean            | logical                               |
+| Type               | data.frame                            |
+| StorageClass       | list                                  |
+| Structure          | s4                                    |
+| Function           | function                              |
+| Statement          | control flow (for, while, break, etc) |
+| Comment            | promise (lazy load object)            |
 
 One limitation of the Object Browser is that objects made available by the
 command `data()` are only links to the actual objects (promises of lazily
@@ -494,6 +494,7 @@ being added after `<Enter>`:
 ```vim
 autocmd FileType r setlocal formatoptions-=t formatoptions+=croql
 ```
+
 If you are using a plugin to comment and uncomment lines of code and don't
 want the default single dash as the comment string, rather prefering two
 dashes as is usual in Emacs/ESS, put this in your |vimrc|:
@@ -555,9 +556,9 @@ following:
    of the `base` package.
 
 1. In the R Console, run either `debug(funcname)` or `debugonce(funcname)`
-  where `funcname` is the name of the function (not quoted). Nvim-R will
-  send this command to R Console if you press <LocalLeader>db in Normal
-  mode with the cursor over the function name.
+   where `funcname` is the name of the function (not quoted). Nvim-R will
+   send this command to R Console if you press <LocalLeader>db in Normal
+   mode with the cursor over the function name.
 
 1. Call the function.
 
