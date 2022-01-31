@@ -62,8 +62,8 @@ key bindings are enabled in all filetypes supported by the plugin (`r`,
 | Line                                              | \\l              |
 | Line (and down)                                   | \\d              |
 | Line (and new one)                                | \\q              |
-| Left part of line (cur)                           | \\r<Left>        |
-| Right part of line (cur)                          | \\r<Right>       |
+| Left part of line (cur)                           | \\r\<Left\>      |
+| Right part of line (cur)                          | \\r\<Right\>     |
 | Line (evaluate and insert the output a comment)   | \\o              |
 | All lines above the current one                   | \\su             |
 
