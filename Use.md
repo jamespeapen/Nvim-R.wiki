@@ -102,6 +102,9 @@ key bindings are enabled in all filetypes supported by the plugin (`r`,
 | Markdown render (cur file)                      | \\kr             |
 | Spin (cur file) (only .R)                       | \\ks             |
 | Markdown render (cur file) (all in YAML)        | \\ka             |
+| Quarto render (cur file)                        | \\qr             |
+| Quarto preview (cur file)                       | \\qp             |
+| Quarto stop preview (all files)                 | \\qs             |
 | Open attachment of reference (Rmd, Rnoweb)      | \\oa             |
 | Open PDF (cur file)                             | \\op             |
 | Search forward (SyncTeX)                        | \\gp             |
@@ -174,10 +177,9 @@ The command `<LocalLeader>o` runs in the background the R command `print(line)`,
 where `line` is the line under the cursor, and adds the output as commented
 lines to the source code.
 
-If the cursor is over the header of an R chunk with the `child` option (from
-Rnoweb, RMarkdown or RreStructuredText document), and you use one of the
-commands that send a single line of code to R, then the plugin will send to R
-the command to knit the child document.
+Rnoweb, RMarkdown, Quarto or RreStructuredText document), and you use one of
+the commands that send a single line of code to R, then the plugin will send
+to R the command to knit the child document.
 
 After the commands that send, sweave or knit the current buffer, Vim will
 save the current buffer if it has any pending changes before performing the

@@ -1,6 +1,7 @@
 | Option                                                                                       | Description                                              |
 | -------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | [R_auto_start](#start-r-automatically)                                                       | Start R automatically                                    |
+| [R_objbr_auto_start](#object-browser-options)                                                | Start the Object Browser automatically                   |
 | [R-built-in-terminal](#r-in-vimneovim-built-in-terminal)                                     | Options to control Vim/Neovim's built-in terminal        |
 | [R_external_term](#terminal-emulator-linuxunix-only)                                         | Command to run R in an external terminal emulator        |
 | [R_silent_term](#terminal-emulator-linuxunix-only)                                           | Do not show terminal errors                              |
@@ -17,7 +18,6 @@
 | [R_objbr_opendf](#object-browser-options)                                                    | Display data.frames open in the Object Browser           |
 | [R_objbr_openlist](#object-browser-options)                                                  | Display lists open in the Object Browser                 |
 | [R_objbr_allnames](#object-browser-options)                                                  | Display hidden objects in the Object Browser             |
-| [R_objbr_auto_start](#object-browser-options)                                                | Start the Object Browser automatically                   |
 | [R_nvimpager](#vim-as-pager-for-r)                                                           | Use Vim to see R documentation                           |
 | [R_open_example](#vim-as-pager-for-r)                                                        | Use Vim to display R examples                            |
 | [R_editor_w](#vim-as-pager-for-r)                                                            | Minimum width of R script buffer                         |
@@ -52,6 +52,8 @@
 | [R_sweaveargs](#latex-options)                                                               | Arguments do `Sweave()`                                  |
 | [R_rmd_environment](#render-options)                                                         | Environment in which to save evaluated rmd code          |
 | [R_rmarkdown_args](#render-options)                                                          | Further options to be passed to `rmarkdown::render()`    |
+| [R_quarto_render_args](#quartos-render-and-preview-options)                                  |Options to be passed to `quarto::quarto_render()`
+| [R_quarto_preview_args](#quartos-render-and-preview-options)                                 |Options to be passed to `quarto::quarto_preview()`
 | [R_never_unmake_menu](#never-unmake-the-r-menu)                                              | Do not unmake the menu when switching buffers            |
 | [R_clear_line](#clear-r-console-before-sending-commands)                                     | Clear R Console line before sending a command            |
 | [R_editing_mode](#clear-r-console-before-sending-commands)                                   | The mode defined in your `~/.inputrc`                    |
@@ -80,11 +82,11 @@
 | [Nvim-R-df-view](#view-a-data-frame-or-matrix)                                               | Options for visualizing a data.frame or matrix           |
 | [Nvim-R-SyncTeX](#synctex-support)                                                           | Options for SyncTeX                                      |
 
-## Start R automatically
+##  Automatic start: R and Object Browser~
 
-By default, you have to start R manually with the command `<LocalLeader>rf`.
+By default, you have to start R manually with the command <LocalLeader>rf.
 If you want that R starts automatically when you load an R script while
-starting Vim, put in your `vimrc`:
+starting Vim, put in your |vimrc|:
 
 ```vim
 let R_auto_start = 1
@@ -96,6 +98,17 @@ even if Vim is already started, put in your `vimrc`:
 ```vim
 let R_auto_start = 2
 ```
+
+See also: [`R_after_start`](#commands-to-be-executed-after-either-r-startup-or-object-browser-opening).
+
+If you want to always start the Object Browser immediately after starting R,
+put in your `vimrc`:
+
+```vim
+let R_objbr_auto_start = 1
+```
+
+See also: [`R_after_ob_open`](#commands-to-be-executed-after-either-r-startup-or-object-browser-opening).
 
 ## R in Vim/Neovim built-in terminal
 
@@ -961,6 +974,18 @@ Other options to be passed to `rmarkdown::render()` might be defined with
 let R_rmarkdown_args = 'output_dir = "output", clean = FALSE'
 ```
 
+## Quarto's render and preview options
+
+If you want to send the commands `quarto::quarto_render()` and
+`quarto::quarto_preview()` to R with additional arguments, you should define
+the values of `R_quarto_render_args` and `R_quarto_preview_args` in your
+`vimrc`, as in the examples:
+
+```vim
+let R_quarto_render_args = ', quiet = TRUE'
+let R_quarto_preview_args = ', browse = FALSE'
+```
+
 ## Never unmake the R menu
 
 Use this option if you want that the "R" menu item in GVim is not deleted when
@@ -1027,7 +1052,7 @@ If you use Linux or other Unix and eventually use the system console (without
 the X server) you may want to put in your `vimrc`:
 
 ```vim
-if $DISPLAY != ""
+if $DISPLAY != "" || $WAYLAND_DISPLAY != ""
     let R_openpdf = 1
 endif
 ```
@@ -1069,6 +1094,13 @@ your `vimrc`:
 ```vim
 let R_openhtml = 0
 ```
+
+For Quarto documents, the available key bindings are `<LocalLeader>qr` (render
+document), `<LocalLeader>qp` (preview document), and `<LocalLeader>qs` (stop
+previewing). The command `<LocalLeader>kr` achieves basically the same result of
+`<LocalLeader>kr`. The difference is that the generated document is open after
+`<LocalLeader>kr`, and `<LocalLeader>qr` allows Quarto specific
+options (see [`R_quarto_render_args`](#quartos-render-and-preview-options)).
 
 ## Support to RreStructuredText file
 
@@ -1151,11 +1183,11 @@ in the R code, but only if they begin with the substring "tab:".
 If the reference includes the field "file", you can open this file by typing
 `<LocalLeader>od` in Normal mode with the cursor over the citation key.
 
-### Rmarkdown
+### Rmarkdown and Quarto
 
-For RMarkdown documents it is recommended to install
+For either RMarkdown or Quarto documents it is recommended to install
 [zotcite](https://github.com/jalvesaq/zotcite) for completing citation keys
-directly from Zotero database:
+directly from Zotero database.
 
 You can also use another plugin to insert citation keys if they use the same
 `@zotero_key#your_citation_key` scheme for building citation keys. The

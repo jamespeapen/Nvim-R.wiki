@@ -174,8 +174,8 @@ You can install VOoM from https://github.com/vim-voom/VOoM.
 
 ### Zotero - zotcite
 
-If you use RMarkdown to write academic papers and Zotero for reference
-management, you may want to try [zotcite](https://github.com/jalvesaq/zotcite).
+If you use either RMarkdown or Quarto to write academic papers and Zotero for
+reference management, you may want to try [zotcite](https://github.com/jalvesaq/zotcite)
 
 ### Other plugins
 

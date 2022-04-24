@@ -1,13 +1,17 @@
-- New options: `R_set_omnifunc`, `R_auto_omni`, `R_rmarkdown_args`,
-  `R_objbr_auto_start`.
+### 10
+
+- New options: [`R_set_omnifunc`](options#omni-completion),
+  [`R_auto_omni`](options#omni-completion),
+  [`R_rmarkdown_args`](options#render-options),
+  [`R_objbr_auto_start`](options#commands-to-be-executed-after-either-r-startup-or-object-browser-opening),
+  [`R_quarto_render_args`](options#quartos-render-and-preview-options),
+  [`R_quarto_preview_args`](options#quartos-render-and-preview-options).
 - Delete options: `R_omni_tmp_file` and `R_omni_size`
 
 ### 0.9.16 (2021-04-29)
 
 - Minor bug fixes.
 - New options: `R_omni_size`  and `R_omni_tmp_file`.
-- New options: [`R_set_omnifunc`](options#omni-completion) and
-  [`R_auto_omni`](options#omni-completion).
 - Option [`R_path`](options#r-path-and-application-names) might be a list of
   directories.
 

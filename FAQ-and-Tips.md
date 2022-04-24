@@ -8,6 +8,10 @@ automatically when quiting Vim, put in your `vimrc` (replace `"nosave"` with
 autocmd VimLeave * if exists("g:SendCmdToR") && string(g:SendCmdToR) != "function('SendCmdToR_fake')" | call RQuit("nosave") | endif
 ```
 
+If R is running in the built-in terminal, sending the command
+`quit(save = "no")` while leaving the editor will be meaningless because
+R will be killed by Vim/Neovim before having time to quit gracefully.
+
 ## Is it possible to stop R from within Vim
 
 Yes. In Normal mode do `:RStop` and Vim will send SIGINT to R which is the
@@ -165,7 +169,7 @@ develop a better algorithm in the future.
 
 ## Highlight chunk header as R code
 
-By default, Vim will highlight chunk headers of RMarkdown and
+By default, Vim will highlight chunk headers of RMarkdown, Quarto and
 RreStructuredText with a single color. When the code is processed by knitr,
 chunk headers should contain valid R code and, thus, you may want to highlight
 them as such. You can do this by putting in your `vimrc`:
@@ -235,7 +239,8 @@ browser, to navigate through R docs after `help.start()` when you cannot run a
 graphical web browser (e.g. when you are in the Linux console):
 
 ```r
-if(interactive() && Sys.info()[["sysname"]] == "Linux" && Sys.getenv("DISPLAY") == ""){
+if(interactive() && Sys.info()[["sysname"]] == "Linux" &&
+       Sys.getenv("DISPLAY") == "" && Sys.getenv("WAYLAND_DISPLAY") == ""){
     if(Sys.getenv("TMUX") != "")
         options(browser = function(u) system(paste0("tmux new-window 'w3m ", u, "'")))
     else if(Sys.getenv("NVIMR_TMPDIR") != "")

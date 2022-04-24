@@ -130,6 +130,12 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 - RNextRChunk
 - RPreviousRChunk
 
+### Support to Quarto
+
+- RQuartoRender
+- RQuartoPreview
+- RQuartoStop
+
 ### Open attachment of bib item
 
 - ROpenRefFile
