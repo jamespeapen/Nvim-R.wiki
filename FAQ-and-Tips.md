@@ -220,8 +220,9 @@ grDevices::X11.options(width = 4.5, height = 4, ypos = 0,
 ```
 
 The `X11.options()` is used to choose the position and dimensions of the X11
-graphical device. You can also install the application wmctrl and create
-shortcuts in your desktop environment to the command:
+graphical device. On the X Server (not on Wayland) you can also install the
+application wmctrl and create shortcuts in your desktop environment to the
+command:
 
 ```sh
 wmctrl -r "R Graphics" -b toggle,above

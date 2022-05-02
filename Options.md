@@ -308,6 +308,7 @@ terminal. Examples:
 let R_external_term = 'xterm -title R -e'
 let R_external_term = 'tilix -a session-add-right -e'
 let R_external_term = 'xfce4-terminal --icon=/path/to/icons/R.png --title=R -x'
+let R_external_term = 'foot -a R -T R --login-shell --log-level warning'
 ```
 
 Please, look at the manual of your terminal emulator to know how to call it.
@@ -1302,9 +1303,10 @@ let R_after_start = [':hide']
 
 Nvim-R stores the environment variable $WINDOWID of the terminal where R is
 running as $RCONSOLE. Thus, if you are running R in a external terminal
-emulator on Linux, `~/bin` is in your path, and you want to resize and change
-the positions of the terminals containing Vim and R, you may create a
-script `~/bin/after_R_start` similar to the following:
+emulator on the X server (not on Wayland) on Linux, `~/bin` is in your path,
+and you want to resize and change the positions of the terminals containing
+Vim and R, you may create a script `~/bin/after_R_start` similar to the
+following:
 
 ```sh
 #!/bin/sh
@@ -1500,8 +1502,8 @@ Linux: Zathura, Evince and Okular
 OS X: Skim
 Windows: SumatraPDF
 
-On Linux, the application `wmctrl` is required to raise both the PDF viewer
-and Vim windows.
+On Linux, if running on the X server (not on Wayland), the application
+`wmctrl` is required to raise both the PDF viewer and Vim windows.
 
 To completely disable SyncTeX support, put in your `vimrc`:
 

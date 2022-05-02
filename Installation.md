@@ -49,7 +49,7 @@ Notes about the R package `nvimcom`:
   - On Windows: SumatraPDF.
 
 - [wmctrl](http://tomas.styblo.name/wmctrl): Required for better SyncTeX support
-  under X Server. (Not required on either Windows or OS X)
+  under X Server.
 
 - Python 3 and python3-pybtex library: required for omni completion of citation
   keys (following [`R_cite_pattern`](options#latex-options)) in Rnoweb documents.
