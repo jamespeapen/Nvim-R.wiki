@@ -630,3 +630,11 @@ defined by your colorscheme, but you can change them in your `vimrc` (see
 ```vim
 hi QuickFixLine ctermfg=231 ctermbg=23 guifg=white guibg=#005f5f
 ```
+
+The QuickFixLine incrementally moves down the buffer with code execution and
+with long scripts it may stay at the bottom of the buffer as you debug. You
+can hold the highlighted line in the middle of the buffer with
+
+```vim
+let R_debug_center = 1
+```

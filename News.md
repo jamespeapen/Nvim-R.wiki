@@ -5,7 +5,8 @@
   [`R_rmarkdown_args`](options#render-options),
   [`R_objbr_auto_start`](options#commands-to-be-executed-after-either-r-startup-or-object-browser-opening),
   [`R_quarto_render_args`](options#quartos-render-and-preview-options),
-  [`R_quarto_preview_args`](options#quartos-render-and-preview-options).
+  [`R_quarto_preview_args`](options#quartos-render-and-preview-options),
+  [`R_debug_center`](options#support-for-debugging-functions).
 - Delete options: `R_omni_tmp_file` and `R_omni_size`
 
 ### 0.9.16 (2021-04-29)
