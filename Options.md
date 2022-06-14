@@ -52,8 +52,8 @@
 | [R_sweaveargs](#latex-options)                                                               | Arguments do `Sweave()`                                  |
 | [R_rmd_environment](#render-options)                                                         | Environment in which to save evaluated rmd code          |
 | [R_rmarkdown_args](#render-options)                                                          | Further options to be passed to `rmarkdown::render()`    |
-| [R_quarto_render_args](#quartos-render-and-preview-options)                                  |Options to be passed to `quarto::quarto_render()`
-| [R_quarto_preview_args](#quartos-render-and-preview-options)                                 |Options to be passed to `quarto::quarto_preview()`
+| [R_quarto_render_args](#quartos-render-and-preview-options)                                  | Options to be passed to `quarto::quarto_render()`
+| [R_quarto_preview_args](#quartos-render-and-preview-options)                                 | Options to be passed to `quarto::quarto_preview()`
 | [R_never_unmake_menu](#never-unmake-the-r-menu)                                              | Do not unmake the menu when switching buffers            |
 | [R_clear_line](#clear-r-console-before-sending-commands)                                     | Clear R Console line before sending a command            |
 | [R_editing_mode](#clear-r-console-before-sending-commands)                                   | The mode defined in your `~/.inputrc`                    |
@@ -70,7 +70,7 @@
 | [R_nvim_wd](#start-r-in-working-directory-of-vim)                                            | Start R in Vim's working directory                       |
 | [R_after_start](#commands-to-be-executed-after-either-r-startup-or-object-browser-opening)   | Commands to be executed after R startup                  |
 | [R_after_ob_open](#commands-to-be-executed-after-either-r-startup-or-object-browser-opening) | Commands to be executed after the Object Browser opening |
-| [R_debug](#support-for-r-debugging-functions)                                                | Support for debugging functions                          |
+| [R_debug](#support-for-debugging-functions)                                                  | Support for debugging functions                          |
 | [R_user_maps_only](#disable-nvim-r-commands)                                                 | Only user specified key bindings                         |
 | [R_disable_cmds](#disable-nvim-r-commands)                                                   | List of commands to be disabled                          |
 | [R_tmpdir](#temporary-files-directories)                                                     | Where temporary files are created                        |
