@@ -1367,6 +1367,14 @@ not want this, put this in your `vimrc`:
 let R_dbg_jump = 0
 ```
 
+The highlighted line incrementally moves down the buffer with code execution and
+with long scripts it may stay at the bottom of the buffer as you debug. You can
+hold the highlighted line in the middle of the buffer with
+
+```vim
+let R_debug_center = 1
+```
+
 ## Disable Nvim-R commands
 
 The Nvim-R sets many default key bindings. The user can set custom
