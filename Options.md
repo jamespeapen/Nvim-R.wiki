@@ -626,10 +626,11 @@ scripts, put the following in your `vimrc`:
 let Rout_more_colors = 1
 ```
 
-When syntax highlighting .Rout files, Nvim-R considers "> " as the prompt
-string and "+ " as the continuation string. If you have defined different
-prompt and continuation strings in your `~./Rprofile`, you should do the same
-in your `vimrc`. Example:
+When syntax highlighting .Rout files, Nvim-R considers "> " as the prompt string
+and "+ " as the continuation string. If you have defined different prompt and
+continuation strings in your `~./Rprofile`, Nvim-R will try to get them from R,
+but if they include special characters, you may have do the define them in your
+`vimrc` too to avoid errors and get them properly highlighted. Example:
 
 ```vim
 let g:Rout_prompt_str = '» '
