@@ -15,7 +15,7 @@ issue in this repo.
 
 Version: `0.9.16`
 
-For Neovim >= `0.4.3` and Vim >= `8.1.1705`
+For Neovim >= `0.5.0` and Vim >= `8.2.84`
 
 ## Overview
 
@@ -24,9 +24,7 @@ integrating them with R. Stable versions of this plugin are available
 available under [Releases](https://github.com/jalvesaq/Nvim-R/releases).
 
 Feedback is welcomed. Please submit bug reports to the developers. Do not like
-a feature? Tell us and we may add an option to disable it. If you have any
-comments or questions, please post them at
-https://groups.google.com/forum/#!forum/vim-r-plugin.
+a feature? Tell us and we may add an option to disable it.
 
 The plugin should emit useful warnings if you do things it was not programmed
 to deal with. Cryptic error message are bugs. Please [open an

@@ -628,13 +628,19 @@ let Rout_more_colors = 1
 
 When syntax highlighting .Rout files, Nvim-R considers "> " as the prompt string
 and "+ " as the continuation string. If you have defined different prompt and
-continuation strings in your `~./Rprofile`, Nvim-R will try to get them from R,
-but if they include special characters, you may have do the define them in your
-`vimrc` too to avoid errors and get them properly highlighted. Example:
+continuation strings in your `~/.Rprofile`, Nvim-R will try to get them from R,
+but if they include special characters, you may have to define them in your
+|vimrc| too to avoid errors and get them properly highlighted. For example, if
+you have in your `~/.Rprofile`
+
+```
+options(prompt = '\u1b[34m»\u1b[0m ') 
+```
+
+you should put in your `vimrc`:
 
 ```vim
-let g:Rout_prompt_str = '» '
-let g:Rout_continue_str = '… '
+let g:Rout_prompt_str = '»'
 ```
 
 ### `R_hi_fun_paren`

@@ -11,10 +11,10 @@ Before installing the plugin, you should install its dependencies:
 
 **Main dependencies:**
 
-- [Neovim](https://github.com/neovim/neovim/releases) >= `0.4.3`
+- [Neovim](https://github.com/neovim/neovim/releases) >= `0.5.0`
   See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
 
-- [Vim](http://www.vim.org/download.php) >= `8.1.1705`:
+- [Vim](http://www.vim.org/download.php) >= `8.2.84`:
   Vim must be compiled with `+channel`, `+job` and `+conceal` features.
   In Normal mode, do `:version` to check if your Vim has these features.
 
@@ -47,9 +47,6 @@ Notes about the R package `nvimcom`:
   - On Linux and other Unix systems: Zathura (recommended), Evince or Okular.
   - On OS X: Skim.
   - On Windows: SumatraPDF.
-
-- [wmctrl](http://tomas.styblo.name/wmctrl): Required for better SyncTeX support
-  under X Server.
 
 - Python 3 and python3-pybtex library: required for omni completion of citation
   keys (following [`R_cite_pattern`](options#latex-options)) in Rnoweb documents.

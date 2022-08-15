@@ -1,5 +1,6 @@
 ### 10
 
+- Require either Neovim `0.5.0` or Vim `8.2.84`.
 - New options: [`R_set_omnifunc`](options#omni-completion),
   [`R_auto_omni`](options#omni-completion),
   [`R_rmarkdown_args`](options#render-options),
