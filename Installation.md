@@ -69,6 +69,10 @@ Notes about the R package `nvimcom`:
   [`R_external_term`](options#terminal-emulator-linuxunix-only)). You should put
   in your `Rprofile`: `library(colorout)`
 
+If running Gnome Shell on Wayland, you may also want to install the extension
+"Activate Window By Title" which will be used to raise Zathura window displaying
+the PDF file generated from Rnoweb, Rmd or Quarto documents.
+
 You may want to improve the configuration of your `vimrc` for a better use of
 the plugin. Please, see
 [Nvim-R-quick-setup](faq-and-tips#suggested-setup-for-nvim-r) for some
