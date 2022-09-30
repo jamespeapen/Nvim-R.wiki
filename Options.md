@@ -1237,8 +1237,7 @@ plugin](https://github.com/davidhalter/jedi-vim) to get omni completion of
 Python code when the cursor is within a Python chunk:
 
 Lines of Python code are sent to R Console as arguments to
-`reticulate::py_run_string()`. Hence, you must send to R the command
-`library(reticulate)` before sending lines of Python code.
+`reticulate::py_run_string()`
 
 ### How to disable
 
@@ -1442,14 +1441,14 @@ a language server) for omni completion, set in your `vimrc` the value of
 value:
 
 ```vim
-let R_set_omnifunc = ["r", "rmd", "rnoweb", "rhelp", "rrst"]
+let R_set_omnifunc = ["r",  "rmd", "quarto", "rnoweb", "rhelp", "rrst"]
 ```
 
 Similarly, you can define what files will have Nvim-R's auto omni completion
 enabled:
 
 ```vim
-let R_auto_omni = ["r",  "rmd", "rnoweb", "rhelp", "rrst"]
+let R_auto_omni = ["r", "rnoweb", "rhelp"]
 ```
 
 You should use empty lists if you do not want to use Nvim-R's omni completion
@@ -1570,9 +1569,11 @@ Note: The current knitr package (version 1.7) has at least two limitations:
   `\begin{document}` command.
 
 ### `R_term_title`
+
 If running Gnome Shell on Wayland, you have to install the extension "Activate
-Window by Title" and set the title of your terminal emulator in order to have
-the terminal window raised on SyncTeX backward events. Example:
+Window by Title" and set the title of your terminal emulator in your `vimrc`
+in order to have the terminal window raised on SyncTeX backward events.
+Example:
 
 ```vim
 let R_term_title = 'Terminal'

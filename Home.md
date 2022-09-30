@@ -13,7 +13,7 @@ issue in this repo.
 - Jakson A. Aquino, <jalvesaq@gmail.com>
 - Jose Claudio Faria, <joseclaudio.faria@gmail.com>
 
-Version: `0.9.16`
+Version: `0.9.17`
 
 For Neovim >= `0.5.0` and Vim >= `8.2.84`
 
