@@ -1,5 +1,7 @@
 ### 10
 
+- New option: [`R_filetypes`](options#disable-nvim-r-commands).
+
 ### 0.9.17 (2022-09-29)
 
 - Require either Neovim `0.5.0` or Vim `8.2.84`.

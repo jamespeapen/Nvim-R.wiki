@@ -1412,6 +1412,16 @@ Below is an example on how to disable the commands that sends `setwd()` and
 let R_disable_cmds = ['RSetwd', 'RDputObj']
 ```
 
+If you want to disable Nvim-R for a specific file type, create the variable
+`R_filetypes` with a list of file types that should be supported. Example:
+
+```vim
+let R_filetypes = ['r', 'rmd', 'rrst', 'rnoweb', 'quarto', 'rhelp'] 
+``` 
+
+If the variable `R_filetypes` does not exist, all file types from the above list
+will be supported.
+
 ## Temporary files directories
 
 You can change the directories where temporary files are created and
