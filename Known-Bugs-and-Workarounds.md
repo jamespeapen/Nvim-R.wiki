@@ -36,6 +36,16 @@ do the tasks to avoid any risk of corrupting R's memory. It will tell Vim
 that "R is busy" and Vim will display this message. Everything should work
 as expected again after any valid code is executed in the R Console.
 
+## Error if there is no package installed (Neovim on Windows only)
+
+On Windows, Neovim fails to recognize that a directory is not writable, and
+this is required by Nvim-R to detect if it is necessary to create the
+directory defined by `$R_LIBS_USER` environment variable. Consequently, Nvim-R
+does no try to create the directory and nvimcom installation fails. This
+problem will happen if you have just installed or upgraded R. The workaround
+is to manually open R and install any package with the `install.packages()`
+command before using Nvim-R.
+
 ## R must be started by Vim
 
 The communication between Vim and R will work only if R was started by

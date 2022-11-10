@@ -77,6 +77,10 @@
 | [R_compldir](#temporary-files-directories)                                                   | Where lists for omni completion are stored               |
 | [R_set_omnifunc](#omni-completion)                                                           | Should Nvim-R set the 'omnifunc'?                        |
 | [R_auto_omni](#omni-completion)                                                              | List of files with auto omni completion enabled          |
+| [R_fun_data_1](#omni-completion)                                                             | What the data.frame to complete function arguments is    |
+| [R_fun_data_2](#omni-completion)                                                             | Where the data.frame to complete function arguments is   | 
+| [R_quarto_intel](#omni-completion)                                                           | Where the Quarto completion data is                      |
+| [R_bib_compl](#omni-completion)                                                              | List of file types for bib completion                    |
 | [R_remote_tmpdir](#options-for-accessing-remote-r-from-local-vim)                            | Mount point of remote temporary directory                |
 | [R_nvimcom_home](#options-for-accessing-remote-r-from-local-vim)                             | Mount point of remote R library                          |
 | [Nvim-R-df-view](#view-a-data-frame-or-matrix)                                               | Options for visualizing a data.frame or matrix           |
@@ -385,7 +389,7 @@ let R_rmdchunk = '``'
 While editing R code, `_` is replaced with `<-`. If you want to bind other
 keys to be replaced by `<-`, set the value of `R_assign_map` in your
 `vimrc`, as in the example below which emulates RStudio behavior (may only
-work on GVim):
+work on GVim or Neovim):
 
 ```vim
 let R_assign_map = '<M-->'
@@ -966,7 +970,8 @@ let R_cite_pattern = '\\\(cite\|bibentry\)\S*{'
 ```
 
 You do not need to set `R_cite_pattern` if you have already set the value of
-`LatexBox_cite_pattern`.
+`LatexBox_cite_pattern`. See also [`R_bib_compl`](#omni-completion).
+
 
 ## Render options
 
@@ -1232,10 +1237,6 @@ let g:markdown_fenced_languages = ['r', 'python']
 let g:rmd_fenced_languages = ['r', 'python']
 ```
 
-You may also want to install the [jedi-vim
-plugin](https://github.com/davidhalter/jedi-vim) to get omni completion of
-Python code when the cursor is within a Python chunk:
-
 Lines of Python code are sent to R Console as arguments to
 `reticulate::py_run_string()`
 
@@ -1261,7 +1262,9 @@ autocmd FileType rnoweb let b:rplugin_non_r_omnifunc = "g:LatexBox_Complete"
 autocmd FileType rmd let b:rplugin_non_r_omnifunc = "pandoc#completion#Complete"
 ```
 
-Note: On Windows, Nvim-R's bibliographic completion works only with ascii letters.
+Note: On Windows, Nvim-R's bibliographic completion works only with ascii
+letters. See also [`R_bib_compl`](#omni-completion).
+
 
 ## Time to wait for nvimcom loading
 
@@ -1416,11 +1419,11 @@ If you want to disable Nvim-R for a specific file type, create the variable
 `R_filetypes` with a list of file types that should be supported. Example:
 
 ```vim
-let R_filetypes = ['r', 'rmd', 'rrst', 'rnoweb', 'quarto', 'rhelp'] 
-``` 
+let R_filetypes = ['r', 'rmd', 'rrst', 'rnoweb', 'quarto', 'rhelp']
+```
 
-If the variable `R_filetypes` does not exist, all file types from the above list
-will be supported.
+If the variable `R_filetypes` does not exist, all file types from the above
+list will be supported.
 
 ## Temporary files directories
 
@@ -1444,11 +1447,10 @@ want to know what they are, while editing an R file, do in Normal mode:
 ## Omni completion
 
 Nvim-R sets the 'omnifunc' option to its built-in omni completion function
-(`CompleteR`), but if you prefer to use another function or system (such as
-a language server) for omni completion, set in your `vimrc` the value of
+(`CompleteR`), but if you prefer to use another function or system (such as a
+language server) for omni completion, set in your `vimrc` the value of
 `R_set_omnifunc` as a list including only the file types that must have
-`CompleteR` as the function for omni completion. Example with the default
-value:
+`CompleteR` as the function for omni completion. Example with the default value:
 
 ```vim
 let R_set_omnifunc = ["r",  "rmd", "quarto", "rnoweb", "rhelp", "rrst"]
@@ -1458,7 +1460,17 @@ Similarly, you can define what files will have Nvim-R's auto omni completion
 enabled:
 
 ```vim
-let R_auto_omni = ["r", "rnoweb", "rhelp"]
+let R_auto_omni = ["r", "rmd", "quarto", "rnoweb", "rhelp"]
+
+```
+
+Note: If you are using the `languageserver` package, you should disable its omni
+completion feature in your `~/.Rprofile`:
+
+```r
+options(languageserver.server_capabilities =
+       list(completionProvider = FALSE,
+        completionItemResolve = FALSE))
 ```
 
 You should use empty lists if you do not want to use Nvim-R's omni completion
@@ -1469,14 +1481,68 @@ in any file type:
    let R_auto_omni = []
 ```
 
-Automatic omni completion does not include results from previously defined
-non-R function, such as `htmlcomplete#CompleteTags` when editing Rmd files.
-You should trigger these functions manually with CTRL-X CTRL-O.
+Automatic omni completion does not include results from previously defined non-R
+function, such as `htmlcomplete#CompleteTags` when editing Rmd files. You should
+trigger these functions manually with CTRL-X CTRL-O.
+
+While completing function arguments, Nvim-R may include column names from the
+data.frame passed as the first argument, and you may set in your |vimrc| the
+list of functions that might benefit from this kind of completion. The example
+below sets `R_fun_data_1` to its default value:
+
+```vim
+let R_fun_data_1 = ['select', 'rename', 'mutate', 'filter']
+```
+
+Nvim-R can also include column names from a data.frame passed as the first
+argument of the parent function. For example, if you were typing
+
+```r
+with(my_data_frame, lm(
+```
+
+and, then, trigger omni completion, the column names of `my_data_frame` would be
+included in the completion menu. By default, only the function `aes` (if passed
+as argument for `ggplot`) and the functions `lm`, `glm` or `lmer` (if passed as
+argument for `with`) will have column names of the first argument of the parent
+function included in the completion menu. You have to set the value of
+`R_fun_data_2` in your `vimrc` to include more functions. `R_fun_data_2` is a
+dictionary with parent functions as keys. The value of each key is a list of
+functions that are expected to be nested in the parent function. Example:
+
+```vim
+let R_fun_data_2 = {'ggplot': ['aes'], 'with': ['lm', 'glm', 'lmer']}
+```
+
+Note: The algorithm for finding the first argument of the parent function is
+very simple and would wrongly recognize `data` as the name of the `data.frame`
+in the following code:
+
+```r
+ggplot(data = my_data_frame, mapping = aes(
+```
 
 Nvim-R receives the list of objects for omni completion from the nclientserver
-job running in the background. If the list is too big to be transmitted
-through nclientserver's stdout in a single chunk of data, the completion is
-aborted.
+job running in the background. If the list is too big to be transmitted through
+nclientserver's stdout in a single chunk of data, the completion is aborted.
+
+If editing Quarto documents, Nvim-R will try to find the file
+`yaml-intelligence-resources.json` which is part of `quarto` application and has
+all necessary information for completion of valid YAML options in an Quarto
+document. If Nvim-R fails to find the file, you can set the value of
+`R_quarto_intel` in your `vimrc`. Example:
+
+```vim
+let R_quarto_intel = '~/Downloads/quarto-1.1.251/share/editor/tools/yaml/yaml-intelligence-resources.json'
+```
+
+Omni completion in Rnoweb files will include results from bib files entries.
+Completion of bib file entries might also be enabled to `rmd` and `quarto` file
+types if you include them in the list `R_bib_compl`. Example:
+
+```vim
+let R_bib_compl = ['rnoweb', 'rmd', 'quarto']
+```
 
 ## Options for accessing Remote R from local Vim
 

@@ -1,6 +1,9 @@
 ### 10
 
-- New option: [`R_filetypes`](options#disable-nvim-r-commands).
+ - New options: [`R_filetypes`](options#disable-nvim-r-commands),
+   [`R_fun_data_1 `](options#)and [`R_fun_data_2`](options#omni-completion),
+   [`R_quarto_intel`](options#omni-completion),
+   [`R_bib_compl`](options#omni-completion).
 
 ### 0.9.17 (2022-09-29)
 
