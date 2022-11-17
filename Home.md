@@ -81,6 +81,6 @@ people might be interested in, you can write a script to be sourced by Nvim-R
   - Call R's `help()` with the object under cursor as argument
   - Syntax highlighting of the Object Browser
 
-- SyncTeX support
+- SyncTeX support for Rnoweb.
 
 - Most of the plugin's behavior is customizable

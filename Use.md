@@ -122,10 +122,6 @@ key bindings are enabled in all filetypes supported by the plugin (`r`,
 | Indent (line)                       | ==               |
 | Indent (selected lines)             | =                |
 | Indent (whole buffer)               | gg=G             |
-| Toggle comment (line, sel)          | \\xx             |
-| Comment (line, sel)                 | \\xc             |
-| Uncomment (line, sel)               | \\xu             |
-| Add/Align right comment (line, sel) | \\;              |
 | Go (next R chunk)                   | \\gn             |
 | Go (previous R chunk)               | \\gN             |
 
@@ -457,88 +453,10 @@ Notes:
 - Names of objects are stupidly truncated if they occupy more than 62 bytes.
   This means that Unicode sequences might be split and become invalid.
 
-## Commenting and uncommenting lines
+- Active bindings are not included in the list of objects for omni completion.
+  Also, they are not included in the Object Browser.
 
-You can toggle the state of a line as either commented or uncommented by typing
-`<LocalLeader>xx`. The string used to comment the line will be `#`, `##` or
-`###`, depending on the values of `R_indent_commented` and
-`r_indent_ess_comments` (see [`R_rcomment_string`](#intent-commented-lines)).
-
-You can also add the string `#` to the beginning of a line by typing
-`<LocalLeader>xc` and remove it with `<LocalLeader>xu`. In this case, you can
-set the value of `R_rcomment_string` to control what string will be added to the
-beginning of the line. For example:
-
-```vim
-let R_rcomment_string = '# '
-```
-
-Finally, you can also add comments to the right of a line with the
-`<LocalLeader>;` shortcut. By default, the comment starts at the 40th column,
-which can be changed by setting the value of `r_indent_comment_column`, as
-below:
-
-```vim
-let r_indent_comment_column = 20
-```
-
-If the line is longer than 38 characters, the comment will start two columns
-after the last character in the line. If you are running `<LocalLeader>;` over a
-selection of lines, the comments will be aligned according to the longest
-line.
-
-Note: While typing comments the leader comment string is automatically added
-to new lines when you reach 'textwidth' but not when you press `<Enter>`.
-Please, read the Vim help about 'formatoptions' and `|fo-table|`. For example,
-you can add the following line to your `vimrc` if you want the comment string
-being added after `<Enter>`:
-
-```vim
-autocmd FileType r setlocal formatoptions-=t formatoptions+=croql
-```
-
-If you are using a plugin to comment and uncomment lines of code and don't
-want the default single dash as the comment string, rather prefering two
-dashes as is usual in Emacs/ESS, put this in your |vimrc|:
-
-```vim
-function MyRmdCommentStr()
- if b:IsInRCode(0)
-   setlocal commentstring=##\ %s
- elseif ((search('^---$', 'Wn') || search('^\.\.\.$', 'Wn')) && search('^---$', 'bnW'))
-   setlocal commentstring=#\ %s
- else
-   setlocal commentstring=<!--\ %s\ -->
- endif
-endfunction
-function MyRnwCommentStr()
- if b:IsInRCode(0)
-   setlocal commentstring=##\ %s
- else
-   setlocal commentstring=%\ %s
- endif
-endfunction
-
-function InitMyRmdCmtStr()
- augroup RmdCStr
-   autocmd!
-   autocmd CursorMoved <buffer> call MyRmdCommentStr()
- augroup END
-endfunction
-
-function InitMyRnwCmtStr()
- augroup RnwCStr
-   autocmd!
-   autocmd CursorMoved <buffer> call MyRnwCommentStr()
- augroup END
-endfunction
-
-autocmd FileType rmd call InitMyRmdCmtStr()
-autocmd FileType rnoweb call InitMyRnwCmtStr()
-autocmd FileType r set commentstring=##\ %s
-```
-
-## JBuild a tags file to jump to function definitions
+## Build a tags file to jump to function definitions
 
 Vim can jump to functions defined in other files if you press `CTRL-]` over the
 name of a function, but it needs a tags file to be able to find the function
