@@ -1041,7 +1041,7 @@ the values of `R_quarto_render_args` and `R_quarto_preview_args` in your
 `vimrc`, as in the examples:
 
 ```vim
-let R_quarto_render_args = ', quiet = TRUE'
+let R_quarto_render_args = ', pandoc_args = c("-F", "apafix.py")'
 let R_quarto_preview_args = ', browse = FALSE'
 ```
 
@@ -1253,11 +1253,6 @@ If the reference includes the field "file", you can open this file by typing
 For either RMarkdown or Quarto documents it is recommended to install
 [zotcite](https://github.com/jalvesaq/zotcite) for completing citation keys
 directly from Zotero database.
-
-You can also use another plugin to insert citation keys if they use the same
-`@zotero_key#your_citation_key` scheme for building citation keys. The
-[citation.vim](https://github.com/rafaqz/citation.vim) plugin does just this,
-providing a source for Unite.
 
 If zotcite is not installed, Nvim-R will do omni completion of bibliographic
 citation keys from `.bib` files, requiring Python 3 and the PyBTeX library for
