@@ -50,21 +50,6 @@ lines have marks defined. The plugins are available at:
 <http://www.vim.org/scripts/script.php?script_id=152>
 <https://github.com/kshenoy/vim-signature>
 
-## Use snipMate
-
-You probably will want to use the snipMate plugin to insert snippets of code
-in your R script. The plugin may be downloaded from:
-
-<http://www.vim.org/scripts/script.php?script_id=2540>
-
-The snipMate plugin does not come with snippets for R, but you can copy the
-files r.snippets and rmd.snippets that ship with Nvim-R (look at the R
-directory) to the snippets directory. The files have only a few snippets, but
-they will help you to get started. If you usually edit rnoweb files, you may
-also want to create an rnoweb.snippets by concatenating both tex.snippets and
-r.snippets. If you edit R documentation, you may want to create an
-rhelp.snippets
-
 ## Easier key bindings for most used commands
 
 The most used commands from Nvim-R probably are "Send line" and "Send
@@ -179,135 +164,6 @@ let rrst_syn_hl_chunk = 1
 let rmd_syn_hl_chunk = 1
 ```
 
-## Automatically close parenthesis
-
-Some people want Vim automatically inserting a closing parenthesis, bracket
-or brace when an open one has being typed. The page below explains how to
-achieve this goal:
-
-<http://vim.wikia.com/wiki/Automatically_append_closing_characters>
-
-## Automatic line breaks
-
-By default, while editing R code, Vim does not break lines when you are
-typing if you reach the column defined by the 'textwidth' option. If you
-prefer that Vim breaks the R code automatically put in your `vimrc`:
-
-```vim
-autocmd FileType r setlocal formatoptions+=t
-```
-
-## Run your Makefile from within R
-
-Do you have many Rnoweb files included in a master tex or Rnoweb file and use
-a Makefile to build the pdf? You may consider it useful to put the following
-line in your `vimrc`:
-
-```vim
-nmap <LocalLeader>sm :update<CR>:call g:SendCmdToR('system("make")')<CR>
-```
-
-## Edit your ~/.Rprofile
-
-You may want to edit your `~/.Rprofile` in addition to considering the
-suggestions of [Nvim-R-R-setup](faq-and-tips#suggested-setup-for-nvim-r) you may
-also want to put the following lines in your `~/.Rprofile` if you are using
-Linux:
-
-```r
-grDevices::X11.options(width = 4.5, height = 4, ypos = 0,
-                          xpos = 1000, pointsize = 10)
-```
-
-The `X11.options()` is used to choose the position and dimensions of the X11
-graphical device. On the X Server (not on Wayland) you can also install the
-application wmctrl and create shortcuts in your desktop environment to the
-command:
-
-```sh
-wmctrl -r "R Graphics" -b toggle,above
-```
-
-which will toggle the "always on top" state of the X11 device window.
-Alternatively, you can right click on the X11 device window title bar and
-choose "Always on top". This is useful to emulate a feature present in R IDEs
-which can display R plots in a separate panel. Although we can not embed an R
-graphical device in Vim, we can at least make it always visible over the
-terminal emulator or the GVim window.
-
-And add this to your `~/.Rprofile` if you want to use `w3m`, a text based web
-browser, to navigate through R docs after `help.start()` when you cannot run a
-graphical web browser (e.g. when you are in the Linux console):
-
-```r
-if(interactive() && Sys.info()[["sysname"]] == "Linux" &&
-       Sys.getenv("DISPLAY") == "" && Sys.getenv("WAYLAND_DISPLAY") == ""){
-    if(Sys.getenv("TMUX") != "")
-        options(browser = function(u) system(paste0("tmux new-window 'w3m ", u, "'")))
-    else if(Sys.getenv("NVIMR_TMPDIR") != "")
-        options(browser = function(u) .C("nvimcom_msg_to_nvim",
-                                         paste0('StartTxtBrowser("w3m", "', u, '")')))
-}
-```
-
-## Integration with LaTeX-Box
-
-LaTeX-Box does not automatically recognize Rnoweb files as a valid LaTeX file.
-You have to tell LaTeX-Box that the .tex file compiled by either `knitr()` or
-`Sweave()` is the main LaTeX file. You can do this in two ways. Suppose that
-your Rnoweb file is called report.Rnw... You can:
-
-(1) Create an empty file called "report.tex.latexmain".
-
-or
-
-(2) Put in the first 5 lines of report.Rnw:
-
-```tex
-% For LaTeX-Box: root = report.tex
-```
-
-or
-
-(3) If you do not use child rnoweb documents, put in your `vimrc`:
-
-```vim
-autocmd FileType rnoweb let b:main_tex_file = substitute(expand("%"), "\....$", ".tex", "")
-```
-
-Of course you must run either `knitr()` or `Sweave()` before trying LaTeX-Box
-omnicompletion. Please, read LaTeX-Box documentation for more information.
-
-See also: [R_latexcmd](options#latex-options).
-
-## Suggested setup for Nvim-R
-
-Please, look at section [Nvim-R-options](options) if you want information about
-the Nvim-R customization.
-
-Here are some suggestions of configuration for Vim/Neovim. To understand what
-you are doing, and change the configuration to your taste, please read this
-document from the beginning.
-
-~/.vimrc or ~/.config/nvim/init.vim or ~\\AppData\\Local\\nvim\\init.vim~
-
-```vim
-" Change Leader and LocalLeader keys:
-let maplocalleader = ','
-let mapleader = ';'
-
-" Use Ctrl+Space to do omnicompletion:
-if has('nvim') || has('gui_running')
-    inoremap <C-Space> <C-x><C-o>
-else
-    inoremap <Nul> <C-x><C-o>
-endif
-
-" Press the space bar to send lines and selection to R:
-vmap <Space> <Plug>RDSendSelection
-nmap <Space> <Plug>RDSendLine
-```
-
 ## Syntax highlight of .Rout files
 
 You can set both foreground and background colors of R output in your `vimrc`.
@@ -393,17 +249,10 @@ run will:
 
 1. Start R.
 
-## Auto refresh HTML page
+## Remote access 
 
-Nvim-R gets the value of R's "browser" option (as returned by
-`getOption("browser")` to open an HTML document. The problem is that most
-browsers always open a new tab instead of refreshing a tab where the document
-is already open. One solution for this issue is to create a Firefox profile
-which behaves differently, as suggested by Joss Wright at: 
-<https://github.com/jalvesaq/Nvim-R/issues/630>
-
-
-## Remote access
+> **Warning**
+> Tested years ago
 
 The easiest way of running R in a remote machine is logging into the remote
 machine through ssh, starting Neovim and running R in a Neovim's terminal (the

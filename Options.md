@@ -1002,16 +1002,7 @@ in the same directory as the Rnoweb, you should set the value of
 let R_latex_build_dir = 'build'
 ```
 
-If you are not using LaTeX-Box omni completion, you can set the value of
-`R_cite_pattern` to control when completion of citation keys is activated.
-Example:
-
-```vim
-let R_cite_pattern = '\\\(cite\|bibentry\)\S*{'
-```
-
-You do not need to set `R_cite_pattern` if you have already set the value of
-`LatexBox_cite_pattern`. See also [`R_bib_compl`](#omni-completion).
+See also [`R_bib_compl`](#omni-completion).
 
 
 ## Render options
@@ -1234,16 +1225,14 @@ for the devtools R package: https://github.com/mllg/vim-devtools-plugin
 The omni completion of bibliographic data from bib files requires Python 3 and
 the PyBTeX library for Python 3.
 
-For Rnoweb documents, omni completion of non R code is similar to that
-provided by LaTeX-Box, but better adjusted for an Rnoweb document. The
-completion of citation keys gathers data from `.bib` files in the same
-directory of the current Rnoweb document, and the completion works only if a
-pattern similar to "\\cite{" precedes the cursor (see
-[`R_cite_pattern`](#latex-options)). Some of the most commonly used LaTeX
-commands are also completed. The completion of the argument for both `\ref{}`
-and `\pageref{}` includes both the label of R chunks where the option `fig.cap`
-was found prefixed with `fig:` and the string attributed to the argument `label`
-in the R code, but only if they begin with the substring "tab:".
+For Rnoweb documents, omni completion of citation keys gathers data from
+`.bib` files in the same directory of the current Rnoweb document, and the
+completion works only if a pattern similar to "\cite{" precedes the cursor
+(see `R_cite_pattern`). Some of the most commonly used LaTeX commands are also
+completed. The completion of the argument for both `\ref{}` and `\pageref{}`
+includes both the label of R chunks where the option `fig.cap` was found
+prefixed with `fig:` and the string attributed to the argument `label` in the
+R code, but only if they begin with the substring "tab:".
 
 If the reference includes the field "file", you can open this file by typing
 `<LocalLeader>od` in Normal mode with the cursor over the citation key.
@@ -1251,8 +1240,9 @@ If the reference includes the field "file", you can open this file by typing
 ### Rmarkdown and Quarto
 
 For either RMarkdown or Quarto documents it is recommended to install
-[zotcite](https://github.com/jalvesaq/zotcite) for completing citation keys
-directly from Zotero database.
+[zotcite](https://github.com/jalvesaq/zotcite) and
+[cmp-zotcite](https://github.com/jalvesaq/cmp-zotcite) for completing citation
+keys directly from Zotero database.
 
 If zotcite is not installed, Nvim-R will do omni completion of bibliographic
 citation keys from `.bib` files, requiring Python 3 and the PyBTeX library for
@@ -1291,10 +1281,9 @@ from vim-pandoc or LaTeX-Box
 If you want a different function for completion of non R code, you should not
 set the value 'omnifunc' in your `vimrc` because you would lose the completion
 of R objects. It is better to use an `autocmd` to set the value of the buffer
-the variable `b:rplugin_non_r_omnifunc`. Examples:
+the variable `b:rplugin_non_r_omnifunc`. Example:
 
 ```vim
-autocmd FileType rnoweb let b:rplugin_non_r_omnifunc = "g:LatexBox_Complete"
 autocmd FileType rmd let b:rplugin_non_r_omnifunc = "pandoc#completion#Complete"
 ```
 
@@ -1482,26 +1471,17 @@ want to know what they are, while editing an R file, do in Normal mode:
 
 ## Omni completion
 
-Nvim-R sets the 'omnifunc' option to its built-in omni completion function
-(`CompleteR`), but if you prefer to use another function or system (such as a
-language server) for omni completion, set in your `vimrc` the value of
-`R_set_omnifunc` as a list including only the file types that must have
-`CompleteR` as the function for omni completion. Example with the default value:
-
-```vim
-let R_set_omnifunc = ["r",  "rmd", "quarto", "rnoweb", "rhelp", "rrst"]
-```
-
-Similarly, you can define what files will have Nvim-R's auto omni completion
-enabled:
-
-```vim
-let R_auto_omni = ["r", "rmd", "quarto", "rnoweb", "rhelp"]
-
-```
+There are two ways of getting automatic completion of R objects names while you
+type: using Nvim-R's built-in completion system with and using a language
+server. The advantage of Nvim-R's built-in system is the completion of objects
+of the R's workspace (`.GlobalEnv`), including column names of data.frames. If
+the [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) source for `nvim-cmp`
+is installed, you can benefit from Nvim-R' completions without sacrifing other
+sources of completion that you might consider useful.
 
 Note: If you are using the `languageserver` package, you should disable its omni
-completion feature in your `~/.Rprofile`:
+completion feature in your `~/.Rprofile` to get completions from
+[`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r):
 
 ```r
 options(languageserver.server_capabilities =
@@ -1509,17 +1489,27 @@ options(languageserver.server_capabilities =
         completionItemResolve = FALSE))
 ```
 
-You should use empty lists if you do not want to use Nvim-R's omni completion
-in any file type:
+If you prefer to get completions from the language server, you should set both
+`R_set_omnifunc` and `R_auto_omni` as empty lists in your `vimrc`:
 
 ```vim
-   let R_set_omnifunc = []
-   let R_auto_omni = []
+let R_set_omnifunc = []
+let R_auto_omni = []
 ```
 
-Automatic omni completion does not include results from previously defined non-R
-function, such as `htmlcomplete#CompleteTags` when editing Rmd files. You should
-trigger these functions manually with CTRL-X CTRL-O.
+Even without [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) or the
+`languageserver`, you still can use Nvim-R's omni completion if you define in
+your `vimrc` the list file types supported by Nvim-R that sould enable automatic
+omnic completion. Similarly, you can define what file types should have the
+traditions Vim's omni completion enabled. Example:
+
+```vim
+let R_auto_omni = ["r", "rmd", "quarto", "rnoweb", "rhelp"]
+let R_set_omnifunc = ["r",  "rmd", "quarto", "rnoweb", "rhelp", "rrst"]
+```
+
+Note: the option `R_auto_omni` and its corresponding feature might be eliminatd
+in the near future.
 
 While completing function arguments, Nvim-R may include column names from the
 data.frame passed as the first argument, and you may set in your |vimrc| the
@@ -1560,7 +1550,7 @@ ggplot(data = my_data_frame, mapping = aes(
 
 Nvim-R receives the list of objects for omni completion from the nclientserver
 job running in the background. If the list is too big to be transmitted through
-nclientserver's stdout in a single chunk of data, the completion is aborted.
+nclientserver's stdout, the completion is aborted.
 
 If editing Quarto documents, Nvim-R will try to find the file
 `yaml-intelligence-resources.json` which is part of `quarto` application and has
@@ -1572,13 +1562,26 @@ document. If Nvim-R fails to find the file, you can set the value of
 let R_quarto_intel = '~/Downloads/quarto-1.1.251/share/editor/tools/yaml/yaml-intelligence-resources.json'
 ```
 
-Omni completion in Rnoweb files will include results from bib files entries.
-Completion of bib file entries might also be enabled to `rmd` and `quarto` file
-types if you include them in the list `R_bib_compl`. Example:
+Omni completion in Rnoweb files will include results from bib files entries
+(requiring Python 3 and python3-pybtex): required for omni completion of
+citation keys (following `R_cite_pattern`) in Rnoweb documents.
 
 ```vim
 let R_bib_compl = ['rnoweb', 'rmd', 'quarto']
 ```
+
+There are many alternatives to Nvim-R completion of bib keys. Examples:
+
+- [`zotcite`](https://github.com/jalvesaq/zotcite) with
+  [`cmp-zotice`](https://github.com/jalvesaq/cmp-zotcite) (for Markdown, Rmd and
+  Quarto)
+
+- [`VimTeX`](https://github.com/lervag/vimtex) (for Rnoweb)
+
+- Either
+  [`cmp-pandoc-references`](https://github.com/jc-doyle/cmp-pandoc-references)
+  or [`cmp-pandoc.nvim`](https://github.com/aspeddro/cmp-pandoc.nvim) source for
+  [`nvim-cmp`](https://github.com/hrsh7th/nvim-cmp)
 
 ## Options for accessing Remote R from local Vim
 

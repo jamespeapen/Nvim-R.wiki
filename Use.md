@@ -255,13 +255,8 @@ Nvim-R to call an external application to display the data.frame or matrix. All
 files involved in these operations are created in Nvim-R's temporary directory
 and deleted when R quits.
 
-When completing object names (`CTRL-X CTRL-O`) you have to press `CTRL-N` to go
-forward in the list and `CTRL-P` to go backward (see `|popupmenu-completion|`).
-For rnoweb, rmd and rrst file types, `CTRL-X CTRL-O` can also be used to
-complete knitr chunk options if the cursor is inside the chunk header.
-
-If R is not running the completion will be based on information from the
-packages listed by
+When completing object names, if R is not running the completion will be based
+on information from the packages listed by
 [`R_start_libs`](options#omni-completion-and-syntax-highlighting) (provided that
 the libraries were loaded at least once during a session of Nvim-R usage).
 Otherwise, the pop up menu for completion of function arguments will include an
@@ -270,7 +265,7 @@ function name can be found in more than one library) and the function method (if
 what is being shown are the arguments of a method and not of the function
 itself). For both `library()` and `require()`, when completing the first
 argument, the popup list shows the names of installed packages, but only if R is
-running.
+running. 
 
 You can source all `.R` files in a directory with the Normal mode command
 `:RSourceDir`, which accepts an optional argument (the directory to be sourced).
@@ -360,18 +355,9 @@ highlighted only if their libraries are loaded by R (but see
 Note: If you have too many loaded packages Vim may be unable to load the
 list of functions for syntax highlight.
 
-Vim can automatically complete the names of R objects both as you type them
-and when CTRL-X CTRL-O is pressed in insert mode (to disable these features,
-see [`R_auto_omni`](options#omni-completion) and
-[`R_set_omnifunc`](options#omni-completion); see also `|omni-completion|` for
-details). Omni completion shows in a pop up menu the name of the object, its
-class and its environment (most frequently, its package name). If the object is
-a function, the plugin also shows the function arguments in a attached float
-window.
-
-If a `data.frame` is found, while building the list of objects, the columns in
-the data.frame are added to the list but they are shown in the menu only after
-you have inserted the '$' symbol after the `data.frame` name.
+Vim can automatically complete the names of R objects both as you type them if
+[`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) (a source for `nvim-cmp`)
+is installed.
 
 Only the names of objects in `.GlobalEnv` and in loaded libraries are completed.
 If R is not running, only objects of libraries listed in

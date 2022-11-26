@@ -1,7 +1,8 @@
 ### 10
-
- - New options: [`R_filetypes`](options#disable-nvim-r-commands),
-   [`R_fun_data_1 `](options#)and [`R_fun_data_2`](options#omni-completion),
+ - Integration with [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r), a
+   source for [`nvim-cmp`](https://github.com/hrsh7th/nvim-cmp).
+ - New options: [`R_filetypes`](options#disable-nvim-r-commands), [`R_fun_data_1
+   `](options#)and [`R_fun_data_2`](options#omni-completion),
    [`R_quarto_intel`](options#omni-completion),
    [`R_bib_compl`](options#omni-completion),
    [`R_enable_comment`](options#comment-and-uncomment-code).
