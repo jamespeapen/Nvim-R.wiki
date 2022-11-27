@@ -1140,12 +1140,9 @@ The browser application called by Nvim-R is whatever is returned by the R
 command `getOption("browser")`, unless it is NULL. In this case, Nvim-R will
 call `open` on both Windows and Mac OS X, and `xdg-open` on Linux.
 
-Most browser will open a new tab each time they are called instead of
-refreshing a document that is already open. Please, see
-[Nvim-R-reload-html](faq-and-tips#auto-refresh-html-page) for a workaround.
-
-If you rather prefer that Nvim-R never tries to open the web browser, put in
-your `vimrc`:
+Most browser will open a new tab each time they are called instead of refreshing
+a document that is already open. If you rather prefer that Nvim-R never tries to
+open the web browser, put in your `vimrc`:
 
 ```vim
 let R_openhtml = 0
@@ -1489,8 +1486,10 @@ options(languageserver.server_capabilities =
         completionItemResolve = FALSE))
 ```
 
-If you prefer to get completions from the language server, you should set both
-`R_set_omnifunc` and `R_auto_omni` as empty lists in your `vimrc`:
+If you prefer to get completions from the language server,
+[`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) should not be installed,
+and you should set both `R_set_omnifunc` and `R_auto_omni` as empty lists in
+your `vimrc`:
 
 ```vim
 let R_set_omnifunc = []
@@ -1499,20 +1498,21 @@ let R_auto_omni = []
 
 Even without [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) or the
 `languageserver`, you still can use Nvim-R's omni completion if you define in
-your `vimrc` the list file types supported by Nvim-R that sould enable automatic
-omnic completion. Similarly, you can define what file types should have the
-traditions Vim's omni completion enabled. Example:
+your `vimrc` the list of file types supported by Nvim-R that sould enable
+automatic omnic completion. Similarly, you can define what file types should
+have the traditions Vim's omni completion enabled. Example:
 
 ```vim
 let R_auto_omni = ["r", "rmd", "quarto", "rnoweb", "rhelp"]
 let R_set_omnifunc = ["r",  "rmd", "quarto", "rnoweb", "rhelp", "rrst"]
 ```
 
-Note: the option `R_auto_omni` and its corresponding feature might be eliminatd
-in the near future.
+Note: the option `R_auto_omni` option and its corresponding feature might be
+removed in the near future because I don't have time to maintain two different
+systems for the same functionality.
 
 While completing function arguments, Nvim-R may include column names from the
-data.frame passed as the first argument, and you may set in your |vimrc| the
+data.frame passed as the first argument, and you may set in your `vimrc` the
 list of functions that might benefit from this kind of completion. The example
 below sets `R_fun_data_1` to its default value:
 
