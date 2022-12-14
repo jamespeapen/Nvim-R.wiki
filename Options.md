@@ -604,13 +604,18 @@ the SDI style of the graphical user interface.
 
 ## Omni completion and syntax highlighting
 
-The list of functions to be highlighted and the list of objects for
-omni completion are built dynamically as the libraries are loaded by R.
-However, you can set the value of R_start_libs if you want that
-the functions and objects of specific packages are respectively highlighted
-and available for omni completion even if R is not running yet. By default,
-only the functions of vanilla R are always highlighted. Below is the default
-value of R_start_libs:
+The list of functions to be highlighted and the list of objects for omni
+completion are built dynamically as the libraries are loaded by R. If R is
+running, only the names of objects in .GlobalEnv and in loaded libraries are
+completed. If R is not running, only objects of libraries listed in
+[`R_start_libs`](#omni-completion-and-syntax-highlighting) and as the first
+argument of either `library()` and `require()` commands in the current buffer
+will have their names completed. However, you can set the value of
+[`R_start_libs`](#omni-completion-and-syntax-highlighting) if you want that the
+functions and objects of specific packages are respectively highlighted and
+available for omni completion even if R is not running yet. By default, only the
+functions of vanilla R are always highlighted. Below is the default value of
+[`R_start_libs`](#omni-completion-and-syntax-highlighting):
 
 ```vim
 let R_start_libs = 'base,stats,graphics,grDevices,utils,methods'
@@ -697,21 +702,6 @@ let R_hi_fun = 0
 ```
 
 A float window with addtional information is shown during omni completion.
-In Neovim only, if you want to change the highlighting of the float window,
-you should choose what highlighting groups you want to use (see
-`|highlight-groups|`) and put in your `init.vim` lines as in the example:
-
-```vim
-" text describing the object whose name is being completed
-hi def link previewDescr Title
-" the line separating the description from either the function arguments or
-" the object summary
-hi def link previewSep   PreProc
-" the name of the argument (when completing function arguments)
-hi def link previewArg Statement
-```
-
-The default values are, respectively, NormalFloat, NormalFloat and Special.
 
 ## How to automatically open the .Rout file
 
@@ -1410,8 +1400,8 @@ let R_dbg_jump = 0
 ```
 
 The highlighted line incrementally moves down the buffer with code execution and
-with long scripts it may stay at the bottom of the buffer as you debug. You can
-hold the highlighted line in the middle of the buffer with
+with long scripts it may stay at the bottom of the window as you debug. You can
+hold the highlighted line in the middle of the window with
 
 ```vim
 let R_debug_center = 1

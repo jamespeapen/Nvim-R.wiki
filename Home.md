@@ -55,7 +55,7 @@ people might be interested in, you can write a script to be sourced by Nvim-R
 - Omni completion of:
 
   - R objects (.globalEnv and loaded packages).
-  - function arguments.
+  - function arguments (if R is running).
   - knitr chunk options.
   - python code in knitr chunks if the jedi-vim plugin is installed (Rmd).
 

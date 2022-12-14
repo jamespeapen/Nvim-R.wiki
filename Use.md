@@ -255,18 +255,6 @@ Nvim-R to call an external application to display the data.frame or matrix. All
 files involved in these operations are created in Nvim-R's temporary directory
 and deleted when R quits.
 
-When completing object names, if R is not running the completion will be based
-on information from the packages listed by
-[`R_start_libs`](options#omni-completion-and-syntax-highlighting) (provided that
-the libraries were loaded at least once during a session of Nvim-R usage).
-Otherwise, the pop up menu for completion of function arguments will include an
-additional line with the name of the library where the function is (if the
-function name can be found in more than one library) and the function method (if
-what is being shown are the arguments of a method and not of the function
-itself). For both `library()` and `require()`, when completing the first
-argument, the popup list shows the names of installed packages, but only if R is
-running. 
-
 You can source all `.R` files in a directory with the Normal mode command
 `:RSourceDir`, which accepts an optional argument (the directory to be sourced).
 
@@ -348,9 +336,7 @@ In any case, the pdf viewer must be started by the Nvim-R plugin. See
 ## Omni completion and syntax highlighting
 
 The plugin adds some features to the default syntax highlight of R code. One
-such feature is the highlight of R functions. However, functions are
-highlighted only if their libraries are loaded by R (but see
-[`R_start_libs`](options#omni-completion-and-syntax-highlighting)).
+such feature is the highlight of R functions.
 
 Note: If you have too many loaded packages Vim may be unable to load the
 list of functions for syntax highlight.
@@ -359,16 +345,17 @@ Vim can automatically complete the names of R objects both as you type them if
 [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) (a source for `nvim-cmp`)
 is installed.
 
-Only the names of objects in `.GlobalEnv` and in loaded libraries are completed.
-If R is not running, only objects of libraries listed in
-[`R_start_libs`](options#omni-completion-and-syntax-highlighting) will have their
-names completed.
+Nvim-R does not complete the names of all functions of all installed packages
+(see [`R_start_libs`](options#omni-completion-and-syntax-highlighting)).
+
+For both `library()` and `require()`, when completing the first argument, the
+popup list shows the names of installed packages.
 
 Vim uses one file to store the names of `.GlobalEnv` objects and a list of files
 for all other objects. The `.GlobalEnv` list is stored in the `$NVIMR_TMPDIR`
 directory and is deleted when you quit Vim. The other files are stored in the
 `$NVIMR_COMPLDIR` directory, are automatically updated and remain available
-until you manually delete them.
+unless you manually delete them.
 
 ## The Object Browser
 
