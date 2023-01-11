@@ -17,8 +17,4 @@
 
 - [Custom Key Bindings](Custom-Key-Bindings)
 
-- [License](License)
-
-- [FAQ and Tips](FAQ-and-Tips)
-
 - [News](News)

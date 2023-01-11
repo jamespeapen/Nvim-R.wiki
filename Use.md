@@ -158,6 +158,15 @@ lines from the motion command that follows `<LocalLeader>m`, e.g.
 `<LocalLeader>m}` (from the current line to the end of paragraph) or
 `<LocalLeader>m3j` (the next 3 lines including the current line).
 
+If the cursor is between any two marks, the plugin will send the lines between
+them to R if you press `<LocalLeader>bb`. If the cursor is above the first mark,
+the plugin will send from the beginning of the file to the mark. If the cursor
+is below the last mark, the plugin will send from the mark to the end of the
+file. The mark above the cursor is included and the mark below is excluded from
+the block to be sent to R. To create a mark, press `m<letter>` in Normal mode
+(see `|mark|`). Normally, Vim marks are no visible, but there are plugins that
+highlight them.
+
 You can also use the command `:RSend` to type and, then, send a line of code
 to R. If you use this command frequently, you may consider creating a map for
 it in your `vimrc`. For example:
@@ -257,6 +266,11 @@ and deleted when R quits.
 
 You can source all `.R` files in a directory with the Normal mode command
 `:RSourceDir`, which accepts an optional argument (the directory to be sourced).
+
+In Normal mode `:RStop` sends to R SIGINT which is the same signal sent when you
+press `CTRL-C` into R's Console. If R does not quit normally, you can kill it
+with the `:RKill` command.
+
 
 **`Rinsert`**
 
@@ -476,10 +490,10 @@ debug(add.one)
 add.one(7)
 ```
 
-If you do not want to start debugging the function from its first line,
-instead of calling `debug(funcname)` before calling the function, you should
-add the line `browser()` to the function at the line where the debugging
-session should start. Example:
+If you do not want to start debugging the function from its first line, instead
+of calling `debug(funcname)` before calling the function, you should add the
+line `browser()` to the function at the line where the debugging session should
+start. Example:
 
 ```r
 add.one <- function(x){
@@ -520,4 +534,65 @@ defined by your colorscheme, but you can change them in your `vimrc` (see
 
 ```vim
 hi QuickFixLine ctermfg=231 ctermbg=23 guifg=white guibg=#005f5f
+```
+
+## Syntax highlight of `.Rout` files
+
+You can set both foreground and background colors of R output in your `vimrc`.
+The example below is for either a GUI version of Vim or a terminal interface
+of Neovim with 'termguicolors' (see |true-color|):
+
+```vim
+if has('gui_running') || &termguicolors
+  let rout_color_input    = 'guifg=#9e9e9e'
+  let rout_color_normal   = 'guifg=#ff5f00'
+  let rout_color_number   = 'guifg=#ffaf00'
+  let rout_color_integer  = 'guifg=#feaf00'
+  let rout_color_float    = 'guifg=#fdaf00'
+  let rout_color_complex  = 'guifg=#fcaf00'
+  let rout_color_negnum   = 'guifg=#d7afff'
+  let rout_color_negfloat = 'guifg=#d6afff'
+  let rout_color_date     = 'guifg=#00d7af'
+  let rout_color_true     = 'guifg=#5dd685'
+  let rout_color_false    = 'guifg=#ff5d5e'
+  let rout_color_inf      = 'guifg=#10aed7'
+  let rout_color_constant = 'guifg=#5fafcf'
+  let rout_color_string   = 'guifg=#5fd7af'
+  let rout_color_error    = 'guifg=#ffffff guibg=#c40000'
+  let rout_color_warn     = 'guifg=#d00000'
+  let rout_color_index    = 'guifg=#d0d080'
+endif
+```
+If you are running Vim with support for 256 colors, you could use lines like
+these:
+
+```vim
+if &t_Co == 256
+ let rout_color_input    = 'ctermfg=247'
+ let rout_color_normal   = 'ctermfg=39'
+ " etc.
+endif
+```
+
+You can also set both true colors and 256 colors at the same time:
+
+```vim
+let rout_color_input    = 'ctermfg=247 guifg=#9e9e9e'
+let rout_color_normal   = 'ctermfg=39 guifg=#ff5f00'
+" etc.
+```
+
+To know what number corresponds to your preferred color (among the 256
+possibilities), hover you mouse pointer over the table of colors built by:
+
+```r
+library("colorout")
+show256Colors()
+```
+
+If you prefer that R output is highlighted using your current `colorscheme`,
+put in your `vimrc`:
+
+```vim
+let rout_follow_colorscheme = 1
 ```

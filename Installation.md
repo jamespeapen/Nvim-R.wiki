@@ -168,6 +168,4 @@ reference management, you may want to try [zotcite](https://github.com/jalvesaq/
 
 ### Other plugins
 
-You may be interested in installing additional general plugins such as
-vim-signature. Please read [Nvim-R-tips](faq-and-tips) for more suggestions of
-further customization.
+Please, access Nvim-R's wiki: https://github.com/jalvesaq/Nvim-R/wiki
