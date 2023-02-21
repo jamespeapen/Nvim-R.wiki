@@ -75,7 +75,6 @@
 | [R_tmpdir](#temporary-files-directories)                                                     | Where temporary files are created                        |
 | [R_compldir](#temporary-files-directories)                                                   | Where lists for omni completion are stored               |
 | [R_set_omnifunc](#omni-completion)                                                           | Should Nvim-R set the 'omnifunc'?                        |
-| [R_auto_omni](#omni-completion)                                                              | List of files with auto omni completion enabled          |
 | [R_fun_data_1](#omni-completion)                                                             | What the data.frame to complete function arguments is    |
 | [R_fun_data_2](#omni-completion)                                                             | Where the data.frame to complete function arguments is   | 
 | [R_quarto_intel](#omni-completion)                                                           | Where the Quarto completion data is                      |
@@ -642,7 +641,7 @@ When syntax highlighting .Rout files, Nvim-R considers "> " as the prompt string
 and "+ " as the continuation string. If you have defined different prompt and
 continuation strings in your `~/.Rprofile`, Nvim-R will try to get them from R,
 but if they include special characters, you may have to define them in your
-|vimrc| too to avoid errors and get them properly highlighted. For example, if
+`vimrc` too to avoid errors and get them properly highlighted. For example, if
 you have in your `~/.Rprofile`
 
 ```
@@ -1463,12 +1462,14 @@ want to know what they are, while editing an R file, do in Normal mode:
 ## Omni completion
 
 There are two ways of getting automatic completion of R objects names while you
-type: using Nvim-R's built-in completion system with and using a language
-server. The advantage of Nvim-R's built-in system is the completion of objects
-of the R's workspace (`.GlobalEnv`), including column names of data.frames. If
-the [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) source for `nvim-cmp`
-is installed, you can benefit from Nvim-R' completions without sacrifing other
-sources of completion that you might consider useful.
+type: using Nvim-R's built-in completion system (as a source for `nvim-cmp`) and
+using a language server. See:
+
+https://github.com/jalvesaq/cmp-nvim-r
+https://github.com/REditorSupport/languageserver
+
+The advantage of Nvim-R's built-in system is the completion of objects
+of the R's workspace (`.GlobalEnv`), including column names of data.frames.
 
 Note: If you are using the `languageserver` package, you should disable its omni
 completion feature in your `~/.Rprofile` to get completions from
@@ -1482,28 +1483,20 @@ options(languageserver.server_capabilities =
 
 If you prefer to get completions from the language server,
 [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) should not be installed,
-and you should set both `R_set_omnifunc` and `R_auto_omni` as empty lists in
-your `vimrc`:
+and you should set both `R_set_omnifunc` as an empty list in your `vimrc`:
 
 ```vim
 let R_set_omnifunc = []
 let R_auto_omni = []
 ```
 
-Even without [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) or the
-`languageserver`, you still can use Nvim-R's omni completion if you define in
-your `vimrc` the list of file types supported by Nvim-R that sould enable
-automatic omnic completion. Similarly, you can define what file types should
-have the traditions Vim's omni completion enabled. Example:
+Even without `cmp-nvim-r` or the `languageserver`, you still can define in
+your `vimrc` the list of file types supported by Nvim-R that should have the
+traditional Vim's omni completion enabled. Example:
 
 ```vim
-let R_auto_omni = ["r", "rmd", "quarto", "rnoweb", "rhelp"]
 let R_set_omnifunc = ["r",  "rmd", "quarto", "rnoweb", "rhelp", "rrst"]
 ```
-
-Note: the option `R_auto_omni` option and its corresponding feature might be
-removed in the near future because I don't have time to maintain two different
-systems for the same functionality.
 
 While completing function arguments, Nvim-R may include column names from the
 data.frame passed as the first argument, and you may set in your `vimrc` the
@@ -1544,7 +1537,7 @@ ggplot(data = my_data_frame, mapping = aes(
 
 Nvim-R receives the list of objects for omni completion from the nclientserver
 job running in the background. If the list is too big to be transmitted through
-nclientserver's stdout, the completion is aborted.
+nclientserver's `stdout`, the completion is aborted.
 
 If editing Quarto documents, Nvim-R will try to find the file
 `yaml-intelligence-resources.json` which is part of `quarto` application and has
@@ -1564,7 +1557,8 @@ citation keys (following `R_cite_pattern`) in Rnoweb documents.
 let R_bib_compl = ['rnoweb', 'rmd', 'quarto']
 ```
 
-There are many alternatives to Nvim-R completion of bib keys. Examples:
+However, there are many alternatives plugins for completing bib keys that work
+better than Nvim-R. Examples:
 
 - [`zotcite`](https://github.com/jalvesaq/zotcite) with
   [`cmp-zotice`](https://github.com/jalvesaq/cmp-zotcite) (for Markdown, Rmd and
