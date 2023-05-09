@@ -38,6 +38,11 @@ Notes about the R package `nvimcom`:
 - On Windows, you have to install Rtools40 to be able to build the package:
   https://cran.r-project.org/bin/windows/Rtools/
 
+Additional dependencies for automatic code completion (Neovim only):
+
+   - https://github.com/hrsh7th/nvim-cmp
+   - https://github.com/jalvesaq/cmp-nvim-r
+
 **Additional dependencies for editing Rnoweb documents:**
 
 - latexmk: Automate the compilation of LaTeX documents. See examples in
@@ -50,7 +55,7 @@ Notes about the R package `nvimcom`:
   - On OS X: Skim.
   - On Windows: SumatraPDF.
 
-**Additional suggestions for Unix (Linux, OS X, Cygwin, etc.):**
+**Suggestions for Unix (Linux, OS X, Cygwin, etc.):**
 
 - [Tmux](http://tmux.sourceforge.net) >= 3.0: Tmux is required only if you want
   to run R in an external terminal emulator (see
@@ -65,6 +70,13 @@ Notes about the R package `nvimcom`:
 If running Gnome Shell on Wayland, you may also want to install the extension
 "Activate Window By Title" which will be used to raise Zathura window displaying
 the PDF file generated from Rnoweb, Rmd or Quarto documents.
+
+**Suggestions for bibliographic completion from Zotero:**
+
+For RMarkdown (`.Rmd`) and Quarto (`.qmd`) documents:
+
+   - https://github.com/jalvesaq/zotcite
+   - https://github.com/jalvesaq/cmp-zotcite
 
 ## Installation of the plugin
 
@@ -153,10 +165,21 @@ edit R code. Below are some suggestions.
 
 To use VOoM as outliner for Rmd documents, you should configure it to use the
 `pandoc` engine for outlining the structure of Rmd documents, and `latex` for
-Rnoweb ones. Example:
+Rnoweb ones. Example for `vimrc`:
+
+```
+let voom_ft_modes = {'markdown': 'pandoc', 'rmd': 'pandoc', 'quarto': 'pandoc', 'rnoweb': 'latex'}
+```
+
+And for `init.lua`:
 
 ```vim
-let voom_ft_modes = {'rmd': 'pandoc', 'rnoweb': 'latex'}
+vim.g.voom_ft_modes = {
+   markdown = 'pandoc',
+   rmd = 'pandoc',
+   quarto = 'pandoc',
+   rnoweb = 'latex'
+}
 ```
 
 You can install VOoM from https://github.com/vim-voom/VOoM.
