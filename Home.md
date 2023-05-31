@@ -42,7 +42,6 @@ people might be interested in, you can write a script to be sourced by Nvim-R
   - Functions of loaded packages
   - Special highlighting for R output (`.Rout` files)
   - Spell check only strings and comments
-  - Fold code when `foldmethod=syntax`
 
 - Integrated communication with R:
 

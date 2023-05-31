@@ -46,6 +46,15 @@ problem will happen if you have just installed or upgraded R. The workaround
 is to manually open R and install any package with the `install.packages()`
 command before using Nvim-R.
 
+## The `~/.Rprofile` should not output anything (Windows only)
+
+The compilation of `nvimcom` during R startup will fail on Windows if your
+`~/.Rprofile` outputs anything. Example of how to replicate the bug:
+
+```r
+print("Hello bug!")
+```
+
 ## R must be started by Vim
 
 The communication between Vim and R will work only if R was started by
