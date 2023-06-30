@@ -355,9 +355,9 @@ such feature is the highlight of R functions.
 Note: If you have too many loaded packages Vim may be unable to load the
 list of functions for syntax highlight.
 
-Vim can automatically complete the names of R objects both as you type them if
-[`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r) (a source for `nvim-cmp`)
-is installed.
+If `cmp-nvim-r` (a source for `nvim-cmp`) is installed, Neovim can
+automatically complete the names of R objects as you type them (but
+conventional Vim omni completion does not work if `cmp-nvim-r` is installed).
 
 Nvim-R does not complete the names of all functions of all installed packages
 (see [`R_start_libs`](options#omni-completion-and-syntax-highlighting)).

@@ -1490,9 +1490,9 @@ let R_set_omnifunc = []
 let R_auto_omni = []
 ```
 
-Even without `cmp-nvim-r` or the `languageserver`, you still can define in
-your `vimrc` the list of file types supported by Nvim-R that should have the
-traditional Vim's omni completion enabled. Example:
+If `cmp-nvim-r` is not installed, you still can define in your `vimrc` the list
+of file types supported by Nvim-R that should have the traditional Vim's omni
+completion enabled. Example:
 
 ```vim
 let R_set_omnifunc = ["r",  "rmd", "quarto", "rnoweb", "rhelp", "rrst"]
