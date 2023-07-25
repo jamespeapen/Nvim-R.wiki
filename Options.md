@@ -45,7 +45,6 @@
 | [R_bracketed_paste](#control-how-paragraphs-and-lines-are-sent)                              | Bracket R code in special escape sequences               |
 | [R_clear_console](#control-how-paragraphs-and-lines-are-sent)                                | Send `<C-L>` to clear R's console                        |
 | [R_source_args](#arguments-to-r-source-function)                                             | Arguments to R `source()` function                       |
-| [R_commented_lines](#arguments-to-r-source-function)                                         | Include commented lines in code sent to `source()`       |
 | [R_latexcmd](#latex-options)                                                                 | Command to run on .tex files                             |
 | [R_texerr](#latex-options)                                                                   | Show a summary of LaTeX errors after compilation         |
 | [R_sweaveargs](#latex-options)                                                               | Arguments do `Sweave()`                                  |
@@ -947,12 +946,9 @@ let R_source_args = 'echo = TRUE'
 let R_source_args = 'print.eval = FALSE, echo = TRUE, spaced = TRUE'
 ```
 
-If you want that commented lines are included in the code to be sourced, put
-in your `vimrc`:
-
-```vim
-let R_commented_lines = 1
-```
+The option `R_commented_lines` was dropped because it unduly removed lines from
+multi-line raw strings if they included a hashtag. See:
+<https://github.com/jalvesaq/Nvim-R/issues/743>
 
 ## LaTeX options
 
