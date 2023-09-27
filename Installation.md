@@ -99,8 +99,8 @@ The plugin is a `file-type` plugin. It will be active only if you are editing
 a `.R`, `.Rnw`, `.Rd`, `Rmd`, or `Rrst` file. The menu items will not be visible
 and the key bindings will not be active while editing either unnamed files or
 files with name extensions other than the mentioned above (however, see
-[Nvim-R-global](faq-and-tips#enable-the-plugin-when-editing-any-file-type)). If
-the plugin is active, pressing `<LocalLeader>rf` should start R.
+https://github.com/jalvesaq/Nvim-R/wiki/Enable-Nvim-R-for-any-file-type). If the
+plugin is active, pressing <LocalLeader>rf should start R.
 
 Did you see warning messages but they disappeared before you have had time to
 read them? Type the command `:messages` in Normal mode to see them again.

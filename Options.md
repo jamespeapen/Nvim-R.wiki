@@ -1175,8 +1175,6 @@ If you want to enable commands in Insert mode, add the following to your
 let R_insert_mode_cmds = 1
 ```
 
-See also: [Nvim-R-localleader](use#local-leader).
-
 ## Show/remove hidden objects
 
 Hidden objects are removed from R workspace when you do `<LocalLeader>rm`. If
@@ -1570,7 +1568,7 @@ better than Nvim-R. Examples:
 
 ## Options for accessing Remote R from local Vim
 
-See [Nvim-R-remote](faq-and-tips#remote-access).
+See <https://github.com/jalvesaq/Nvim-R/wiki/Remote-access>
 
 ## View a data.frame or matrix
 

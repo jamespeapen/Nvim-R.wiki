@@ -6,11 +6,6 @@ change this behavior (see
 
 Note: The `<LocalLeader>` is '\\' by default.
 
-Note: It is recommended the use of different keys for `<Leader>` and
-`<LocalLeader>` to avoid clashes between filetype plugins and general plugins
-key binds. See `|filetype-plugins|`, `|maplocalleader|` and
-[Nvim-R-localleader](faq-and-tips#remap-the-localleader).
-
 To use the plugin, open a `.R`, `.Rnw`, `.Rd`, `.Rmd` or `.Rrst` file with Vim and
 type `<LocalLeader>rf`. Then, you will be able to use the plugin key bindings to
 send commands to R.
@@ -257,12 +252,11 @@ of displaying the output of `dput()`, the commands will save the `data.frame` or
 `matrix` in a text file with values separated by tab characters and display this
 file. The command `<LocalLeader>vh` will show the `head()` of the data.frame or
 matrix in a horizontal split that opens above the current window. This behavior
-can be customized with new mappings (see
-[Nvim-R-df-view-mappings](faq-and-tips#create-custom-mappings-for-viewing-dataframes-or-matrices)
-and [Nvim-R-df-view](options#view-a-dataframe-or-matrix)), and you can configure
-Nvim-R to call an external application to display the data.frame or matrix. All
-files involved in these operations are created in Nvim-R's temporary directory
-and deleted when R quits.
+can be customized, and you can configure Nvim-R to call an external application
+to display the data.frame or matrix (see
+[`Nvim-R-df-view`](options#view-a-data-frame-or-matrix)). All files involved in
+these operations are created in Nvim-R's temporary directory and deleted when R
+quits.
 
 You can source all `.R` files in a directory with the Normal mode command
 `:RSourceDir`, which accepts an optional argument (the directory to be sourced).
@@ -449,9 +443,7 @@ Vim can jump to functions defined in other files if you press `CTRL-]` over the
 name of a function, but it needs a tags file to be able to find the function
 definition (see `|tags-and-searches|`). The command `:RBuildTags` calls the R
 functions `rtags()` and `etags2ctags` to build the tags file for the R scripts
-in the current directory. Please read `|Nvim-R-tagsfile|` to learn how to create
-a tags file referencing source code located in other directories, including
-the entire R source code.
+in the current directory.
 
 ## Debugging R functions (Unix only)
 
