@@ -6,14 +6,14 @@ change this behavior (see
 
 Note: The `<LocalLeader>` is '\\' by default.
 
-To use the plugin, open a `.R`, `.Rnw`, `.Rd`, `.Rmd` or `.Rrst` file with Vim and
-type `<LocalLeader>rf`. Then, you will be able to use the plugin key bindings to
-send commands to R.
+To use the plugin, open a `.R`, `.Rnw`, `.Rd`, `.Rmd`, `.Rrst`, or `.qmd` file
+with Vim and type `<LocalLeader>rf`. Then, you will be able to use the plugin
+key bindings to send commands to R.
 
 This plugin has many key bindings, which correspond with menu entries. In the
 list below, the backslash represents the `<LocalLeader>`. Not all menu items and
 key bindings are enabled in all file types supported by the plugin (`r`,
-`rnoweb`, `rhelp`, `rrst`, `rmd`).
+`rnoweb`, `rhelp`, `rrst`, `rmd`, and `quarto`).
 
 #### Start/Close
 
