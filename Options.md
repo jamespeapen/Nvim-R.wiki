@@ -346,7 +346,7 @@ let R_arrange_windows = 0
 ```
 
 If you want R and GVim windows always in a specific arrangement, regardless of
-their state when you have quited R for the last time, you should arrange them
+their state when you have quit R for the last time, you should arrange them
 in the way you want, quit R, change in your `vimrc` only the value of
 `R_save_win_pos` and, finally, quit Vim.
 
@@ -883,8 +883,8 @@ arguments of its methods. If you want that the plugin calls the function
 let R_listmethods = 1
 ```
 
-By default, R makes a scatterplot of numeric vectors. The function
-`nvim.plot()` do both a histogram and a boxplot. The function can be called by
+By default, R makes a scatter plot of numeric vectors. The function
+`nvim.plot()` do both a histogram and a box plot. The function can be called by
 the plugin after `<LocalLeader>rg` if you put the following line in your
 `vimrc`:
 

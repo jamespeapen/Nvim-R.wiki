@@ -12,7 +12,7 @@ send commands to R.
 
 This plugin has many key bindings, which correspond with menu entries. In the
 list below, the backslash represents the `<LocalLeader>`. Not all menu items and
-key bindings are enabled in all filetypes supported by the plugin (`r`,
+key bindings are enabled in all file types supported by the plugin (`r`,
 `rnoweb`, `rhelp`, `rrst`, `rmd`).
 
 #### Start/Close
@@ -519,7 +519,7 @@ package, without calling the function `source()`. In either case, Nvim-R will
 try to find the pattern `funcname <- function(` in the buffer being edited. If
 the pattern is found, the cursor will jump to its position.
 
-The highlighting group used to highlight the line being debuged is the
+The highlighting group used to highlight the line being debugged is the
 QuickFixLine (see `hl-QuickFixLine`). Its foreground and background colors are
 defined by your colorscheme, but you can change them in your `vimrc` (see
 `cterm-colors` and `gui-colors`). Example:

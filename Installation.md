@@ -120,7 +120,7 @@ During startup - Warning messages:
 2: package ‘nvimcom’ in options("defaultPackages") was not found
 ```
 
-Try quiting both R and Vim/Neovim and starting them again.
+Try quitting both R and Vim/Neovim and starting them again.
 
 If you still see the message "The package nvimcom wasn't loaded yet" after
 starting R, then Nvim-R could not induce R to load nvimcom. Nvim-R sets the
@@ -147,7 +147,7 @@ path where nvimcom was installed.
 On Windows, nvimcom compilation will fail if your `.Rprofile` outputs anything
 during R Startup. It will also fail with a message about `--slave` not being a
 `gcc` option if either `make.exe` or `gcc.exe` from RTools40 are not the first
-ones found in your systems's `PATH` (see
+ones found in your systems' `PATH` (see
 [`R_path`](optins#r-path-and-application-names) and
 [`Rtools-path`](options#windows-specific-options)).
 
