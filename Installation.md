@@ -93,7 +93,7 @@ file) released at https://github.com/jalvesaq/Nvim-R/releases.
 
 ## Troubleshooting
 
-Note: The `<LocalLeader>` is `\` by default.
+Note: The `<LocalLeader>` is <code>\\</code> by default.
 
 The plugin is a `file-type` plugin. It will be active only if you are editing
 a .R, .Rnw, .Rd, .Rmd, .Rrst or .qmd file. The menu items will not be visible
