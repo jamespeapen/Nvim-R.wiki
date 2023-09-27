@@ -11,7 +11,7 @@ Before installing the plugin, you should install its dependencies:
 
 **Main dependencies:**
 
-- [Neovim](https://github.com/neovim/neovim/releases) >= `0.5.0`
+- [Neovim](https://github.com/neovim/neovim/releases) >= `0.6.0`
    See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
    Also cmp-nvim-r if you want auto omni completion from Nvim-R:
    https://github.com/jalvesaq/cmp-nvim-r

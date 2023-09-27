@@ -15,7 +15,7 @@ issue in this repo.
 
 Version: `0.9.17`
 
-For Neovim >= `0.5.0` and Vim >= `8.2.84`
+For Neovim >= `0.6.0` and Vim >= `8.2.84`
 
 ## Overview
 

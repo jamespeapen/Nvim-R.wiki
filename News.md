@@ -7,6 +7,7 @@
    [`R_quarto_intel`](options#omni-completion),
    [`R_bib_compl`](options#omni-completion),
    [`R_enable_comment`](options#comment-and-uncomment-code).
+ - Require either Neovim 0.6.0 or Vim 8.2.84.
 
 ### 0.9.17 (2022-09-29)
 

@@ -1671,14 +1671,14 @@ subdocument (TeX and Rnoweb alike) should include the following line:
 where `master.Rnw` must be replaced with the name of the actual master
 document.
 
-Note: The current knitr package (version 1.7) has at least two limitations:
+Note: The knitr package ( as of version 1.7) had at least two limitations:
 
-- It has no SyncTeX support for child documents. The correspondence data point
+- It had no SyncTeX support for child documents. The correspondence data point
   to lines right below child chunks in the master document and not to somewhere
   in the child documents themselves. See:
   https://github.com/yihui/knitr/issues/225
 
-- It only starts registering the concordance after the first chunk. So, it is
+- It only started registering the concordance after the first chunk. So, it is
   recommended that you put the first chunk of R code just after the
   `\begin{document}` command.
 
