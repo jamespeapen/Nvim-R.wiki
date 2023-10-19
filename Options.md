@@ -1160,8 +1160,8 @@ to R function `knit2pdf`).
 Nvim-R commands are enabled for Normal mode, but most of them can also be
 enabled in Insert mode. However, depending on your `<LocalLeader>`, this can
 make it very difficult to write R packages or Sweave files. For example, if
-`<LocalLeader>` is set to the `\` character, typing `\dQuote` in a .Rd file
-tries to send the command!
+`<LocalLeader>` is set to the <code>\\</code> character, typing `\dQuote` in a
+.Rd file tries to send the command!
 
 If you want to enable commands in Insert mode, add the following to your
 `vimrc`:
