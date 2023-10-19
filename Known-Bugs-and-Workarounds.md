@@ -79,3 +79,10 @@ client-server manually, but it is not practical to do so.
 
 Please see the explanation on the communication between Vim and R at the end
 of the [README](https://github.com/jalvesaq/Nvim-R/blob/master/README.md).
+
+## R and Vim must both be on the same machine~
+
+It is not possible to run (Neo)Vim on a machine and send code to R running on
+another machine. For an alternative, see:
+<https://github.com/jalvesaq/Nvim-R/wiki/Remote-access>
+

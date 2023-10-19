@@ -78,8 +78,6 @@
 | [R_fun_data_2](#omni-completion)                                                             | Where the data.frame to complete function arguments is   | 
 | [R_quarto_intel](#omni-completion)                                                           | Where the Quarto completion data is                      |
 | [R_bib_compl](#omni-completion)                                                              | List of file types for bib completion                    |
-| [R_remote_tmpdir](#options-for-accessing-remote-r-from-local-vim)                            | Mount point of remote temporary directory                |
-| [R_nvimcom_home](#options-for-accessing-remote-r-from-local-vim)                             | Mount point of remote R library                          |
 | [Nvim-R-df-view](#view-a-data-frame-or-matrix)                                               | Options for visualizing a data.frame or matrix           |
 | [Nvim-R-SyncTeX](#synctex-support)                                                           | Options for SyncTeX                                      |
 
@@ -1562,10 +1560,6 @@ better than Nvim-R. Examples:
   [`cmp-pandoc-references`](https://github.com/jc-doyle/cmp-pandoc-references)
   or [`cmp-pandoc.nvim`](https://github.com/aspeddro/cmp-pandoc.nvim) source for
   [`nvim-cmp`](https://github.com/hrsh7th/nvim-cmp)
-
-## Options for accessing Remote R from local Vim
-
-See <https://github.com/jalvesaq/Nvim-R/wiki/Remote-access>
 
 ## View a data.frame or matrix
 
