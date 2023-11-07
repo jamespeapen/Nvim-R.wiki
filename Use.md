@@ -426,10 +426,11 @@ obj <- obj
 
 Notes:
 
-- The Object Browser enables the automatic update of the data for the omni
-  completion of .GlobalEnv objects, and this may slowdown R if its workspace has
-  too many objects, data.frames with too many columns or lists with too many
-  elements (see [`R_hi_fun_globenv`](#r_hi_fun_globenv).
+- If either the Object Browser is open or omni completion is enabled, the list
+  of `.GlobalEnv` objects will be automatically updated by R after each
+  successful evaluation of command. This may slowdown R if its workspace has too
+  many objects, data.frames with too many columns or lists with too many
+  elements (see [`R_set_omnifunc`](options#omni-completion)).
 
 - Names of objects are stupidly truncated if they occupy more than 62 bytes.
   This means that Unicode sequences might be split and become invalid.

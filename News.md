@@ -1,7 +1,8 @@
 ### 10
+
  - Integration with [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r), a
-   source for [`nvim-cmp`](https://github.com/hrsh7th/nvim-cmp); remove
-   documentation on `R_auto_omni`
+   source for [`nvim-cmp`](https://github.com/hrsh7th/nvim-cmp); 
+ - Delete options `R_auto_omni` and `R_hi_fun_globenv`.
  - New options: [`R_filetypes`](options#disable-nvim-r-commands), [`R_fun_data_1
    `](options#)and [`R_fun_data_2`](options#omni-completion),
    [`R_quarto_intel`](options#omni-completion),

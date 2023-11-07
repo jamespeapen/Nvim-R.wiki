@@ -96,17 +96,39 @@ file) released at https://github.com/jalvesaq/Nvim-R/releases.
 Note: The `<LocalLeader>` is <code>\\</code> by default.
 
 The plugin is a `file-type` plugin. It will be active only if you are editing
-a .R, .Rnw, .Rd, .Rmd, .Rrst or .qmd file. The menu items will not be visible
-and the key bindings will not be active while editing either unnamed files or
-files with name extensions other than the mentioned above (however, see
-https://github.com/jalvesaq/Nvim-R/wiki/Enable-Nvim-R-for-any-file-type). If the
-plugin is active, pressing <LocalLeader>rf should start R.
+a .R, .Rnw, .Rd, .Rmd, .Rrst or .qmd file. The the key bindings will not be
+active while editing either unnamed files or files with name extensions other
+than the mentioned above: However, see:
+<https://github.com/jalvesaq/Nvim-R/wiki/Enable-Nvim-R-for-any-file-type>
+
+If the plugin is active, pressing <LocalLeader>rf should start R.
 
 Did you see warning messages but they disappeared before you have had time to
 read them? Type the command `:messages` in Normal mode to see them again.
 
 Run the command `:RDebugInfo` which will show information useful to fix some
 common issues.
+
+To see messages received by `nvimcom`, put in your `~/.Rprofile`:
+
+```r
+options(nvimcom.verbose = 4)
+```
+
+To see messages received by Neovim, uncomment the first line of the function
+`ROnJobStdout()` at `R/nvimrcom.vim` and delete the string "DEBUG:". It will
+become:
+
+```vim
+call writefile(a:data, "/dev/shm/nvimrserver_stdout", "a")
+```
+
+Then, in another terminal or in another Tmux pane, you would have to use tail
+to follow the output:
+
+```bash
+tail -f /dev/shm/nvimrserver_stdout
+```
 
 If R does not start with the `<LocalLeader>rf` command and you get an error
 message instead, you may want to set the path to the R executable (see

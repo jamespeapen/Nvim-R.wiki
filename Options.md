@@ -29,7 +29,6 @@
 | [Rout_more_colors](#rout_more_colors)                                                        | More syntax highlighting in R output                     |
 | [R_hi_fun](#r_hi_fun)                                                                        | Highlight R functions                                    |
 | [R_hi_fun_paren](#r_hi_fun_paren)                                                            | Highlight R functions only if followed by a `(`          |
-| [R_hi_fun_globenv](#r_hi_fun_globenv)                                                        | Highlight R functions from .GlobalEnv                    |
 | [R_routnotab](#how-to-automatically-open-the-rout-file)                                      | Show output of R CMD BATCH in new window                 |
 | [R_enable_comment](#comment-and-uncomment-code)                                              | Enable ability to comment code                           |
 | [R_notmuxconf](#tmux-configuration-linuxunix-only)                                           | Don't use a specially built Tmux config file             |
@@ -75,9 +74,10 @@
 | [R_compldir](#temporary-files-directories)                                                   | Where lists for omni completion are stored               |
 | [R_set_omnifunc](#omni-completion)                                                           | Should Nvim-R set the 'omnifunc'?                        |
 | [R_fun_data_1](#omni-completion)                                                             | What the data.frame to complete function arguments is    |
-| [R_fun_data_2](#omni-completion)                                                             | Where the data.frame to complete function arguments is   | 
+| [R_fun_data_2](#omni-completion)                                                             | Where the data.frame to complete function arguments is   |
 | [R_quarto_intel](#omni-completion)                                                           | Where the Quarto completion data is                      |
 | [R_bib_compl](#omni-completion)                                                              | List of file types for bib completion                    |
+| [R_remote_compldir](#options-for-accessing-remote-r-from-local-vim)                          | Mount point of remote cache directory                    |
 | [Nvim-R-df-view](#view-a-data-frame-or-matrix)                                               | Options for visualizing a data.frame or matrix           |
 | [Nvim-R-SyncTeX](#synctex-support)                                                           | Options for SyncTeX                                      |
 
@@ -651,6 +651,7 @@ let g:Rout_prompt_str = '»'
 
 ### `R_hi_fun_paren`
 
+
 By default, Nvim-R highlights the names of R functions even if they are not
 followed by a parenthesis. If you prefer to highlight R functions only if
 the `(` is typed, put in your `vimrc`:
@@ -662,25 +663,10 @@ let R_hi_fun_paren = 1
 Note: The syntax highlighting is slower when `R_hi_fun_paren` is 1, and,
 depending on your system configuration, the slowness might be noticeable.
 
-### `R_hi_fun_globenv`
-
 By default, functions from `.GlobalEnv` and other environments in the
-`search()` path whose names do not start with `"package:"` are not immediately
-highlighted to avoid the need of nvimcom saving a temporary file with the list
-objects in these environments after each command sent to R, which might be
-slow in some machines, and especially if R's workspace has too many objects,
-data.frames with too many columns or lists with too many elements. Anyway, if
-you prefer these functions more quickly highlighted, change the value of
-`R_hi_fun_globenv` to either 1 or 2 in your `vimrc`:
-
-```vim
-let R_hi_fun_globenv = 0 " Highlight only if starting omni completion
-let R_hi_fun_globenv = 1 " Highlight after an InsertEnter event
-let R_hi_fun_globenv = 2 " Highlight immediately
-```
-
-If the value of `R_hi_fun_globenv` is 0, it is automatically increased to 1 if
-you trigger omni completion.
+`search()` path whose names do not start with `"package:"` are immediately
+highlighted after being created in the R workspace if `R_set_omnifunc` is not
+empty, the Object Browser is open, or `cmp-nvim-r` is installed.
 
 Functions from environments in the search path are highlighted as functions
 from packages, but in Neovim (not in Vim) you can set a different highlight
@@ -1525,9 +1511,9 @@ in the following code:
 ggplot(data = my_data_frame, mapping = aes(
 ```
 
-Nvim-R receives the list of objects for omni completion from the nclientserver
+Nvim-R receives the list of objects for omni completion from the nvimrserver
 job running in the background. If the list is too big to be transmitted through
-nclientserver's `stdout`, the completion is aborted.
+nvimrserver's `stdout`, the completion is aborted.
 
 If editing Quarto documents, Nvim-R will try to find the file
 `yaml-intelligence-resources.json` which is part of `quarto` application and has
@@ -1560,6 +1546,10 @@ better than Nvim-R. Examples:
   [`cmp-pandoc-references`](https://github.com/jc-doyle/cmp-pandoc-references)
   or [`cmp-pandoc.nvim`](https://github.com/aspeddro/cmp-pandoc.nvim) source for
   [`nvim-cmp`](https://github.com/hrsh7th/nvim-cmp)
+
+## Options for accessing Remote R from local Vim
+
+See [Remote Access](remote-access).
 
 ## View a data.frame or matrix
 
@@ -1687,47 +1677,3 @@ Example:
 let R_term_title = 'Terminal'
 ```
 
-
-## Okular configuration
-
-In Okular, do the mouse clicks described below and fill the field "Command"
-from "Custom Text Editor" as exemplified:
-
-```
-Settings
-Configure Okular
-Editor
-Dropdown menu: Custom Text Editor
-      Command: nclientserver '%f' %l
-```
-
-Note: If the PDF document is already open the first time that you jump to it,
-and if Okular was not started with the `--unique` argument, another instance
-of Okular will be started.
-
-### Skim configuration
-
-In Skim, click in the drop down menu and fill the fields:
-
-```
-Skim
-Settings
-Sync
-Preset: Custom
-Command: nclientserver
-Arguments: '%file' %line
-```
-
-### Qpdfview configuration
-
-Qpdfview is only partially supported: SyncTeX backward does not work with file
-paths containing spaces, and the qpdfview window is not automatically raised
-during SyncTeX forward search. If you want to use it despite these
-limitations, click in its drop down menu as illustrated below and fill the
-field Source editor:
-
-```
-Edit
-Settings
-Source editor: nclientserver %1 %2
-```

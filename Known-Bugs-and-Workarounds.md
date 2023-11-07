@@ -46,7 +46,7 @@ problem will happen if you have just installed or upgraded R. The workaround
 is to manually open R and install any package with the `install.packages()`
 command before using Nvim-R.
 
-## The `~/.Rprofile` should not output anything (Windows only)
+## `~/.Rprofile` should not output anything (Windows only)
 
 The compilation of `nvimcom` during R startup will fail on Windows if your
 `~/.Rprofile` outputs anything. Example of how to replicate the bug:
@@ -74,15 +74,8 @@ Neovim's built-in terminal (which is the default on Unix), if you use Vim
 to start R, but then close Vim, some variables will become outdated.
 Additionally, Nvim-R sets the value of its internal variable `SendCmdToR`
 from `SendCmdToR_fake` to the appropriate value when R is successfully started.
-It is possible to set the values of all those variables and start the TCP
-client-server manually, but it is not practical to do so.
+It is possible to set the values of all those variables and start the TCP server
+manually, but it is not practical to do so.
 
 Please see the explanation on the communication between Vim and R at the end
 of the [README](https://github.com/jalvesaq/Nvim-R/blob/master/README.md).
-
-## R and Vim must both be on the same machine~
-
-It is not possible to run (Neo)Vim on a machine and send code to R running on
-another machine. For an alternative, see:
-<https://github.com/jalvesaq/Nvim-R/wiki/Remote-access>
-
