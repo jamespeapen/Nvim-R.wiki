@@ -17,4 +17,6 @@
 
 - [Custom Key Bindings](Custom-Key-Bindings)
 
+- [Remote Access](Remote-Access)
+
 - [News](News)
