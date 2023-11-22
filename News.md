@@ -1,5 +1,7 @@
-### 10
 
+### 0.9.18 (2022-11-12)
+
+ * TCP communication on Windows is broken.
  - Integration with [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r), a
    source for [`nvim-cmp`](https://github.com/hrsh7th/nvim-cmp); 
  - Delete options `R_auto_omni` and `R_hi_fun_globenv`.
