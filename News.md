@@ -1,6 +1,8 @@
 
 ### 0.9.18 (2022-11-12)
 
+ * Make TCP connection on Windows work again, and fix minor bugs.
+
  * TCP communication on Windows is broken.
  - Integration with [`cmp-nvim-r`](https://github.com/jalvesaq/cmp-nvim-r), a
    source for [`nvim-cmp`](https://github.com/hrsh7th/nvim-cmp); 
