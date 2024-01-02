@@ -2,6 +2,16 @@ Known bugs that will not be fixed are listed in this section. Some of them can
 not be fixed because they depend on missing features in either R or Vim;
 others would be very time consuming to fix without breaking anything.
 
+## R must be started by Vim
+
+The communication between Vim and R will work only if R was started by the
+running Vim instance through the `<LocalLeader>rf` command. If you use Nvim-R to
+start R in an external terminal and, then close Vim and open it again, there
+will be no communication between R and the new Vim instance.
+
+Please see the explanation on the communication between Vim and R at the end
+of <https://github.com/jalvesaq/Nvim-R/blob/master/README.md>
+
 ## R's source() issues
 
 The R's `source()` function of the base package prints an extra new line
@@ -55,27 +65,12 @@ The compilation of `nvimcom` during R startup will fail on Windows if your
 print("Hello bug!")
 ```
 
-## R must be started by Vim
+## You can't put `syntax enable` in your `init.vim` (OS X only)
 
-The communication between Vim and R will work only if R was started by
-Vim through the `<LocalLeader>rf` command because the plugin was designed to
-connect each Vim instance with its own R instance.
-
-If you start R before Vim, it will not inherit the environment
-variables `R_DEFAULT_PACKAGES`, `NVIMR_TMPDIR`, `NVIMR_COMPLDIR`, `NVIMR_ID`,
-and `NVIMR_SECRET` from Vim .
-
-`R_DEFAULT_PACKAGES` induces R to load `nvimcom`; `NVIMR_TMPDIR` is the path
-used by the R package `nvimcom` to save temporary files used by Nvim-R to:
-perform omni completion, show R documentation in a Vim buffer, and update
-the Object Browser. The two last ones are used by Nvim-R and by `nvimcom`
-to know that the connections are valid. Unless you are running R in a
-Neovim's built-in terminal (which is the default on Unix), if you use Vim
-to start R, but then close Vim, some variables will become outdated.
-Additionally, Nvim-R sets the value of its internal variable `SendCmdToR`
-from `SendCmdToR_fake` to the appropriate value when R is successfully started.
-It is possible to set the values of all those variables and start the TCP server
-manually, but it is not practical to do so.
-
-Please see the explanation on the communication between Vim and R at the end
-of the [README](https://github.com/jalvesaq/Nvim-R/blob/master/README.md).
+It seems that if you put the command `syntax enable` in your `init.vim` on OS X,
+file type plugins are immediately sourced. Consequently, some Nvim-R variables
+(`R_disable_cmds`, `R_user_maps_only`, and `R_enable_comment`) will be used at
+their default values even if their values have been set in the `init.vim`. The
+workaround is do not include the superfluous command `syntax enable` in the
+`init.vim`. For details, please, access:
+<https://github.com/jalvesaq/Nvim-R/issues/668>
