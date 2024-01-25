@@ -114,9 +114,6 @@ key bindings are enabled in all file types supported by the plugin (`r`,
 | ----------------------------------- | ---------------- |
 | Insert `<-`                         | \_               |
 | Complete object name                | CTRL-X CTRL-O    |
-| Indent (line)                       | ==               |
-| Indent (selected lines)             | =                |
-| Indent (whole buffer)               | gg=G             |
 | Go (next R chunk)                   | \\gn             |
 | Go (previous R chunk)               | \\gN             |
 
@@ -346,8 +343,13 @@ In any case, the pdf viewer must be started by the Nvim-R plugin. See
 The plugin adds some features to the default syntax highlight of R code. One
 such feature is the highlight of R functions.
 
-Note: If you have too many loaded packages Vim may be unable to load the
-list of functions for syntax highlight.
+Notes:
+
+  - If you have too many loaded packages Vim may be unable to load the list of
+    functions for syntax highlight.
+
+  - The features described in this section do not work when using treesitter
+    to highlight code on Neovim.
 
 If `cmp-nvim-r` (a source for `nvim-cmp`) is installed, Neovim can
 automatically complete the names of R objects as you type them (but
@@ -504,7 +506,7 @@ only if a condition is satisfied. Example:
 add.one <- function(x){
     y <- x + 1
     if(x > 9)
- browser()
+    browser()
     print(y)
     return(invisible(NULL))
 }
@@ -555,32 +557,6 @@ if has('gui_running') || &termguicolors
   let rout_color_warn     = 'guifg=#d00000'
   let rout_color_index    = 'guifg=#d0d080'
 endif
-```
-If you are running Vim with support for 256 colors, you could use lines like
-these:
-
-```vim
-if &t_Co == 256
- let rout_color_input    = 'ctermfg=247'
- let rout_color_normal   = 'ctermfg=39'
- " etc.
-endif
-```
-
-You can also set both true colors and 256 colors at the same time:
-
-```vim
-let rout_color_input    = 'ctermfg=247 guifg=#9e9e9e'
-let rout_color_normal   = 'ctermfg=39 guifg=#ff5f00'
-" etc.
-```
-
-To know what number corresponds to your preferred color (among the 256
-possibilities), hover you mouse pointer over the table of colors built by:
-
-```r
-library("colorout")
-show256Colors()
 ```
 
 If you prefer that R output is highlighted using your current `colorscheme`,

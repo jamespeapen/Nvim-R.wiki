@@ -215,42 +215,6 @@ value:
 let R_buffer_opts = "winfixwidth winfixheight nobuflisted"
 ```
 
-Tips:
-
-- Use the commands `CTRL-W H` and `CTRL-W K` to switch the editor and the R
-  console orientation (vertical and horizontal). See `|window-moving|` for a
-  complete description of commands.
-
-- If you have set the option 'number' and want to disable it just for the
-  built-in terminal emulator, put in your `init.vim`:
-
-```vim
-autocmd TermOpen * setlocal nonumber
-```
-
-or in your `vimrc`:
-
-```vim
-autocmd TerminalOpen * setlocal nonumber
-```
-
-- If you want to press `gz` in Normal mode to emulate the `<C-a>z` Tmux command
-  (zoom Window), put the following in your `vimrc`:
-
-```vim
- " Emulate Tmux ^az
-function ZoomWindow()
-    let cpos = getpos(".")
-    tabnew %
-    redraw
-    call cursor(cpos[1], cpos[2])
-    normal! zz
-endfunction
-nmap gz :call ZoomWindow()<CR>
-```
-
-Then, you can open the current buffer in a new tab to get it occupying the
-whole screen.
 
 If you do not want to run R in Vim/Neovim's built in terminal emulator, you
 have to install Tmux >= 2.0, and then put in your `vimrc`:
@@ -645,7 +609,7 @@ options(prompt = '\u1b[34m»\u1b[0m ')
 you should put in your `vimrc`:
 
 ```vim
-let g:Rout_prompt_str = '»'
+let Rout_prompt_str = '»'
 ```
 
 ### `R_hi_fun_paren`
@@ -1387,7 +1351,7 @@ completion feature in your `~/.Rprofile` to get completions from
 ```r
 options(languageserver.server_capabilities =
        list(completionProvider = FALSE,
-        completionItemResolve = FALSE))
+            completionItemResolve = FALSE))
 ```
 
 If you prefer to get completions from the language server,

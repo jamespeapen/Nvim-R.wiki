@@ -183,37 +183,5 @@ installation, but if you do not like how the plugin works, you could look at the
 section [Nvim-R-options](options) to see if there is an option that could make
 you happier.
 
-You can also install additional plugins to get more useful functionality to
-edit R code. Below are some suggestions.
-
-### VOoM - Outliner
-
-To use VOoM as outliner for Rmd documents, you should configure it to use the
-`pandoc` engine for outlining the structure of Rmd documents, and `latex` for
-Rnoweb ones. Example for `vimrc`:
-
-```
-let voom_ft_modes = {'markdown': 'pandoc', 'rmd': 'pandoc', 'quarto': 'pandoc', 'rnoweb': 'latex'}
-```
-
-And for `init.lua`:
-
-```vim
-vim.g.voom_ft_modes = {
-   markdown = 'pandoc',
-   rmd = 'pandoc',
-   quarto = 'pandoc',
-   rnoweb = 'latex'
-}
-```
-
-You can install VOoM from https://github.com/vim-voom/VOoM.
-
-### Zotero - zotcite
-
-If you use either RMarkdown or Quarto to write academic papers and Zotero for
-reference management, you may want to try [zotcite](https://github.com/jalvesaq/zotcite)
-
-### Other plugins
-
-Please, access Nvim-R's wiki: https://github.com/jalvesaq/Nvim-R/wiki
+You can also install additional plugins to get more useful functionality to edit
+R code. Please, access Nvim-R's wiki: <https://github.com/jalvesaq/Nvim-R/wiki>
