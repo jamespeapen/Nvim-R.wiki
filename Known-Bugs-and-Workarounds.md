@@ -69,8 +69,7 @@ print("Hello bug!")
 
 It seems that if you put the command `syntax enable` in your `init.vim` on OS X,
 file type plugins are immediately sourced. Consequently, some Nvim-R variables
-(`R_disable_cmds`, `R_user_maps_only`, and `R_enable_comment`) will be used at
-their default values even if their values have been set in the `init.vim`. The
-workaround is do not include the superfluous command `syntax enable` in the
-`init.vim`. For details, please, access:
-<https://github.com/jalvesaq/Nvim-R/issues/668>
+(`R_disable_cmds`, and `R_user_maps_only`) will be used at their default values
+even if their values have been set in the `init.vim`. The workaround is do not
+include the superfluous command `syntax enable` in the `init.vim`. For details,
+please, access: <https://github.com/jalvesaq/Nvim-R/issues/668>

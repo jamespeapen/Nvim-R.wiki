@@ -36,12 +36,9 @@ people might be interested in, you can write a script to be sourced by Nvim-R
 
 ## Main features
 
-- Syntax highlighting for R code, including:
-
-  - Special characters in strings
+- Additional syntax highlighting for R code, including:
   - Functions of loaded packages
   - Special highlighting for R output (`.Rout` files)
-  - Spell check only strings and comments
 
 - Integrated communication with R:
 
@@ -56,6 +53,7 @@ people might be interested in, you can write a script to be sourced by Nvim-R
   - R objects (.globalEnv and loaded packages).
   - function arguments (if R is running).
   - knitr chunk options.
+  - Quarto cell options.
 
 - Limited support for debugging R functions
 

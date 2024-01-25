@@ -42,10 +42,6 @@ the list of the names for custom key bindings (the prefix RE means "echo"; RD,
 
 ### Edit R code
 
-- RSimpleComment
-- RSimpleUnComment
-- RToggleComment
-- RRightComment
 - RIndent
 - RNextRChunk
 - RPreviousRChunk
