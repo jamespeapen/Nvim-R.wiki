@@ -150,14 +150,27 @@ lines from the motion command that follows `<LocalLeader>m`, e.g.
 `<LocalLeader>m}` (from the current line to the end of paragraph) or
 `<LocalLeader>m3j` (the next 3 lines including the current line).
 
-If the cursor is between any two marks, the plugin will send the lines between
-them to R if you press `<LocalLeader>bb`. If the cursor is above the first mark,
-the plugin will send from the beginning of the file to the mark. If the cursor
-is below the last mark, the plugin will send from the mark to the end of the
-file. The mark above the cursor is included and the mark below is excluded from
-the block to be sent to R. To create a mark, press `m<letter>` in Normal mode
-(see `|mark|`). Normally, Vim marks are no visible, but there are plugins that
-highlight them.
+If the cursor is between manually inserted marks, the plugin will send the lines
+between them to R if you press `<LocalLeader>bb`. If the cursor is above the
+first mark, the plugin will send from the beginning of the file to the mark. If
+the cursor is below the last mark, the plugin will send from the mark to the end
+of the file. The mark above the cursor is included and the mark below is
+excluded from the block to be sent to R. To create a mark, press `m<letter>` in
+Normal mode (see `|mark|`). For example, consider the following code (with line
+numbers):
+
+```
+1
+2  x <- 3
+3  y <- 2
+4
+5  z <- x + y
+6
+```
+
+In Normal mode, go to line 1 and press `ma`; go to line 6 and press `mb`; go
+to line 4 and press `<LocalLeader>bb` to send lines 1 to 5 to R. Normally, Vim
+marks are not visible, but there are plugins that highlight them.
 
 You can also use the command `:RSend` to type and, then, send a line of code
 to R. If you use this command frequently, you may consider creating a map for
@@ -235,8 +248,8 @@ trigger the autocompletion of R objects names or hit `CTRL-D` to list the
 possible completions (see `|cmdline-completion|` for details on the various ways
 of getting command-line completion). The list of objects used for completion
 is the same available for omni completion (see
-[`R_start_libs`](options#omni-completion-and-syntax-highlighting)). You may close
-the R documentation buffer by simply pressing `q`.
+[`R_start_libs`](options#omni-completion)). You may close the R documentation
+buffer by simply pressing `q`.
 
 The command `<LocalLeader>td` will run `dput()` with the object under cursor as
 argument and insert the output in a new tab. The command `<LocalLeader>rv` will
@@ -338,7 +351,7 @@ viewer:
 In any case, the pdf viewer must be started by the Nvim-R plugin. See
 [Nvim-R-SyncTeX](#synctex-support) for details.
 
-## Omni completion and syntax highlighting
+## Omni completion
 
 The plugin adds some features to the default syntax highlight of R code. One
 such feature is the highlight of R functions.
@@ -356,7 +369,7 @@ automatically complete the names of R objects as you type them (but
 conventional Vim omni completion does not work if `cmp-nvim-r` is installed).
 
 Nvim-R does not complete the names of all functions of all installed packages
-(see [`R_start_libs`](options#omni-completion-and-syntax-highlighting)).
+(see [`R_start_libs`](options#omni-completion)).
 
 For both `library()` and `require()`, when completing the first argument, the
 popup list shows the names of installed packages.

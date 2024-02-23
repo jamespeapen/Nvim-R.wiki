@@ -25,7 +25,7 @@
 | [R_path](#r-path-and-application-names)                                                      | Directory where R is                                     |
 | [R_app, R_cmd](#r-path-and-application-names)                                                | Names of R applications                                  |
 | [R_args](#arguments-to-r)                                                                    | Arguments to pass to R                                   |
-| [R_start_libs](#omni-completion-and-syntax-highlighting)                                     | Objects for omni completion and syntax highlight         |
+| [R_start_libs](#omni-completion)                                                             | Objects for omni completion and syntax highlight         |
 | [Rout_more_colors](#rout_more_colors)                                                        | More syntax highlighting in R output                     |
 | [R_hi_fun](#r_hi_fun)                                                                        | Highlight R functions                                    |
 | [R_hi_fun_paren](#r_hi_fun_paren)                                                            | Highlight R functions only if followed by a `(`          |
@@ -569,14 +569,13 @@ The list of functions to be highlighted and the list of objects for omni
 completion are built dynamically as the libraries are loaded by R. If R is
 running, only the names of objects in .GlobalEnv and in loaded libraries are
 completed. If R is not running, only objects of libraries listed in
-[`R_start_libs`](#omni-completion-and-syntax-highlighting) and as the first
-argument of either `library()` and `require()` commands in the current buffer
-will have their names completed. However, you can set the value of
-[`R_start_libs`](#omni-completion-and-syntax-highlighting) if you want that the
-functions and objects of specific packages are respectively highlighted and
-available for omni completion even if R is not running yet. By default, only the
-functions of vanilla R are always highlighted. Below is the default value of
-[`R_start_libs`](#omni-completion-and-syntax-highlighting):
+[`R_start_libs`](#omni-completion) and as the first argument of either
+`library()` and `require()` commands in the current buffer will have their names
+completed. However, you can set the value of [`R_start_libs`](#omni-completion)
+if you want that the functions and objects of specific packages are respectively
+highlighted and available for omni completion even if R is not running yet. By
+default, only the functions of vanilla R are always highlighted. Below is the
+default value of [`R_start_libs`](#omni-completion):
 
 ```vim
 let R_start_libs = 'base,stats,graphics,grDevices,utils,methods'
@@ -623,8 +622,16 @@ the `(` is typed, put in your `vimrc`:
 let R_hi_fun_paren = 1
 ```
 
-Note: The syntax highlighting is slower when `R_hi_fun_paren` is 1, and,
-depending on your system configuration, the slowness might be noticeable.
+Notes:
+
+  - The syntax highlighting is slower when `R_hi_fun_paren` is 1, and,
+    depending on your system configuration, the slowness might be noticeable.
+
+  - If you have too many loaded packages Vim may be unable to load the list of
+    functions for syntax highlight.
+
+  - Nvim-R does not control the syntax highlighting of functions when
+    `nvim-treesitter` is enabled to highlight code on Neovim.
 
 By default, functions from `.GlobalEnv` and other environments in the
 `search()` path whose names do not start with `"package:"` are immediately
@@ -641,14 +648,12 @@ hi rGlobEnvFun ctermfg=117 guifg=#87d7ff cterm=italic gui=italic
 
 ### `R_hi_fun`
 
-If you prefer to completely disable the syntax highlighting of R functions put
-in your `vimrc`:
+If you prefer to completely disable the syntax highlighting of R functions by
+Nvim-R put in your `vimrc`:
 
 ```vim
 let R_hi_fun = 0
 ```
-
-A float window with addtional information is shown during omni completion.
 
 ## How to automatically open the .Rout file
 
@@ -1395,7 +1400,7 @@ function included in the completion menu. You have to set the value of
 `R_fun_data_2` in your `vimrc` to include more functions. `R_fun_data_2` is a
 dictionary with parent functions as keys. The value of each key is a list of
 functions that are expected to be nested in the parent function. If the name of
-the nested function is `*`, it will match name. Example:
+the nested function is `*`, it will match any name. Example:
 
 ```vim
 let R_fun_data_2 = {'ggplot': ['aes'], 'with': ['*']}
