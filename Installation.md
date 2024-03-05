@@ -11,14 +11,14 @@ Before installing the plugin, you should install its dependencies:
 
 **Main dependencies:**
 
-- [Neovim](https://github.com/neovim/neovim/releases) >= `0.6.0`
-   See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
-   Also cmp-nvim-r if you want auto omni completion from Nvim-R:
-   https://github.com/jalvesaq/cmp-nvim-r
-
 - [Vim](http://www.vim.org/download.php) >= `8.2.84`:
   Vim must be compiled with `+channel`, `+job` and `+conceal` features.
   In Normal mode, do `:version` to check if your Vim has these features.
+
+- [Neovim](https://github.com/neovim/neovim/releases) >= `0.6.0`
+   See also: https://github.com/neovim/neovim/wiki/Installing-Neovim
+   Also cmp-nvim-r if you want auto omni completion from Nvim-R:
+   <https://github.com/jalvesaq/cmp-nvim-r>
 
 - [R](http://www.r-project.org/) >= `4.0.0`:
 
@@ -37,11 +37,6 @@ Notes about the R package `nvimcom`:
 
 - On Windows, you have to install Rtools to be able to build the package:
   https://cran.r-project.org/bin/windows/Rtools/
-
-Additional dependencies for automatic code completion (Neovim only):
-
-   - https://github.com/hrsh7th/nvim-cmp
-   - https://github.com/jalvesaq/cmp-nvim-r
 
 **Additional dependencies for editing Rnoweb documents:**
 
@@ -95,10 +90,10 @@ file) released at https://github.com/jalvesaq/Nvim-R/releases.
 
 Note: The `<LocalLeader>` is <code>\\</code> by default.
 
-The plugin is a `file-type` plugin. It will be active only if you are editing
-a .R, .Rnw, .Rd, .Rmd, .Rrst or .qmd file. The the key bindings will not be
-active while editing either unnamed files or files with name extensions other
-than the mentioned above: However, see:
+The plugin is a `file-type` plugin. It will be active only if you are editing a
+.R, .Rnw, .Rd, .Rmd, .Rrst or .qmd file. The key bindings will not be active
+while editing either unnamed files or files with name extensions other than the
+mentioned above: However, see:
 <https://github.com/jalvesaq/Nvim-R/wiki/Enable-Nvim-R-for-any-file-type>
 
 If the plugin is active, pressing `<LocalLeader>rf` should start R.
@@ -112,10 +107,10 @@ common issues.
 To see messages received by `nvimcom`, put in your `~/.Rprofile`:
 
 ```r
-options(nvimcom.verbose = 4)
+options(nvimcom.verbose = 5)
 ```
 
-To see messages received by Neovim, uncomment the first line of the function
+To see messages received by Vim, uncomment the first line of the function
 `ROnJobStdout()` at `R/nvimrcom.vim` and delete the string "DEBUG:". It will
 become:
 
@@ -145,7 +140,7 @@ During startup - Warning messages:
 2: package ‘nvimcom’ in options("defaultPackages") was not found
 ```
 
-Try quitting both R and Vim/Neovim and starting them again.
+Try quitting both R and Vim and starting them again.
 
 If you still see the message "The package nvimcom wasn't loaded yet" after
 starting R, then Nvim-R could not induce R to load nvimcom. Nvim-R sets the

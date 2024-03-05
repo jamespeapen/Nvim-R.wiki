@@ -2,7 +2,7 @@
 | -------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | [R_auto_start](#start-r-automatically)                                                       | Start R automatically                                    |
 | [R_objbr_auto_start](#object-browser-options)                                                | Start the Object Browser automatically                   |
-| [R-built-in-terminal](#r-in-vimneovim-built-in-terminal)                                     | Options to control Vim/Neovim's built-in terminal        |
+| [R-built-in-terminal](#r-in-vim-built-in-terminal)                                           | Options to control Vim's built-in terminal               |
 | [R_external_term](#terminal-emulator-linuxunix-only)                                         | Command to run R in an external terminal emulator        |
 | [R_silent_term](#terminal-emulator-linuxunix-only)                                           | Do not show terminal errors                              |
 | [R_set_home_env](#windows-specific-options)                                                  | Set the value of $HOME for R (Windows only)              |
@@ -108,9 +108,9 @@ let R_objbr_auto_start = 1
 
 See also: [`R_after_ob_open`](#commands-to-be-executed-after-either-r-startup-or-object-browser-opening).
 
-## R in Vim/Neovim built-in terminal
+## R in Vim built-in terminal
 
-By default, R runs in a Vim/Neovim buffer created with the command `:term`,
+By default, R runs in a Vim buffer created with the command `:term`,
 and the `<Esc>` key is mapped to stop the Terminal mode and go to Normal mode.
 In Terminal mode, What you type is passed directly to R while in Normal mode
 Vim's navigation commands work as usual (see `|motion.txt|`).
@@ -176,9 +176,9 @@ let R_OutDec = ','
 ```
 
 On Unix systems, BEFORE sending a command to R Console, if the terminal width
-has changed, Vim/Neovim will send to nvimcom the command `options(width=X)`,
-where X is the new terminal width. You can set the value of `R_setwidth` to 0 to
-avoid the width being set. Example:
+has changed, Vim will send to nvimcom the command `options(width=X)`, where X is
+the new terminal width. You can set the value of `R_setwidth` to 0 to avoid the
+width being set. Example:
 
 ```vim
 let R_setwidth = 0
@@ -216,23 +216,23 @@ let R_buffer_opts = "winfixwidth winfixheight nobuflisted"
 ```
 
 
-If you do not want to run R in Vim/Neovim's built in terminal emulator, you
-have to install Tmux >= 2.0, and then put in your `vimrc`:
+If you do not want to run R in Vim's built in terminal emulator, you have to
+install Tmux >= 2.0, and then put in your `vimrc`:
 
 ```vim
 let R_external_term = 1
 ```
 
 Then, R will start in an external terminal emulator (useful if you use two
-monitors and want Vim/Neovim and R separate from each other), and Tmux will be
-used to send commands from Vim/Neovim to R.
+monitors and want Vim and R separate from each other), and Tmux will be used to
+send commands from Vim to R.
 
 ## Terminal emulator (Linux/Unix only)
 
 Note: The options of this section are ignored on Mac OS X, where the command
 `open` is called to run the default application used to run shell scripts.
 
-R will run in Vim/Neovim's built-in terminal emulator, unless you set the
+R will run in Vim's built-in terminal emulator, unless you set the
 value of `R_external_term`, which can be a numeric value (either `0` or `1`),
 the name of the terminal emulator or the complete command to run the terminal
 emulator. On Windows, the only valid value is `1`, which will make Nvim-R to run
@@ -538,12 +538,12 @@ R CMD BATCH current_script.R
 If it is necessary to call a different application to run the above commands
 in your system, you should set the value of `R_cmd` in your `vimrc`.
 
-By default the value of `R_app` is `"R"` on Unix systems (such as Linux and
-Mac OS X). On Windows, it is `Rterm.exe` if R is going to run in a Neovim
-buffer and `"Rgui.exe"` otherwise. Nvim-R cannot send messages to `Rterm.exe`
-in an external `cmd` window. If your R binary has a different name (for
-example, if it is called by a custom script), you should set the value of
-`R_app` in your `vimrc` (and, perhaps, `R_cmd` too). Example:
+By default the value of `R_app` is `"R"` on Unix systems (such as Linux and Mac
+OS X). On Windows, it is `Rterm.exe` if R is going to run in a Vim buffer and
+`"Rgui.exe"` otherwise. Nvim-R cannot send messages to `Rterm.exe` in an
+external `cmd` window. If your R binary has a different name (for example, if it
+is called by a custom script), you should set the value of `R_app` in your
+`vimrc` (and, perhaps, `R_cmd` too). Example:
 
 ```vim
 let R_app = 'radian'
@@ -683,8 +683,7 @@ file (~/.tmux.conf).
 
 ## Control of R window
 
-When starting R, Neovim's buffer is split vertically if its width is larger
-than:
+When starting R, Vim's buffer is split vertically if its width is larger than:
 
 ```vim
 R_min_editor_width + R_rconsole_width + 1 + (&number * &numberwidth)
@@ -1254,7 +1253,7 @@ let R_external_term = 1 let R_after_start = ['!after_R_start']
 ```
 
 Similarly, on Mac OS X, the script below (developed by songcai) will bring the
-focus to Neovim terminal window:
+focus to Vim terminal window:
 
 ```applescript
 #!/usr/bin/env osascript
@@ -1487,7 +1486,7 @@ Visidata to see tabular data, put in your `vimrc`:
 let R_csv_app = 'terminal:vd'
 ```
 
-If you are running Vim/Neovim within Tmux, you may prefer:
+If you are running Vim within Tmux, you may prefer:
 
 ```vim
 let R_csv_app = 'tmux new-window vd'

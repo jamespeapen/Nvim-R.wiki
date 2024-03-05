@@ -1,4 +1,8 @@
-### 0.9.18 (2022-11-12)
+### 0.9.20 (2024-11-12)
+
+ * Minor bug fixes.
+
+### 0.9.19 (2023-11-22)
 
  * Make TCP connection on Windows work again, and fix minor bugs.
 
