@@ -1202,37 +1202,55 @@ let R_nvim_wd = -1
 
 ## Commands to be executed after either R startup or Object Browser opening
 
-If you want that Vim executes either Vim or external commands right after R
-startup, set the value of `R_after_start` in your `vimrc`. The `R_after_start`
-variable must be a list of strings. Strings representing Vim commands must
-start with `:` and strings representing external commands must start with `!`.
+If you want the execution of Vim, R, or external commands right after R startup,
+set the value of `R_after_start` in your `vimrc`. The `R_after_start` variable
+must be a list of strings. Strings representing Vim commands must start with
+`:`, R commands must be prefixed with `R:`, and external commands must be
+prefixed with `!`.
 
-For example, if you want that the R script window is hidden right after R
-startup, put in your `vimrc`:
+You can put commands in your `~/.Rprofile` that will be run only if R was
+started by Nvim-R as in the example below:
+
+```r
+if (Sys.getenv("NVIMR_TMPDIR") == "")
+  cat("~/Rprofile: R was called by Nvim-R\n", file = stderr())
+```
+
+However, if for any reason you `~/.Rprofile` is not being sourced, you can
+include in `R_after_start` R commands that should be executed during R startup
+(more precisely, during `nvimcom` loading). Example:
+
+```vim
+let R_after_start = ['R: cat("R_after_start: R was called by Nvim-R\n", file = stderr())']
+```
+
+Note: The loading of `nvimcom` will fail if the command to be executed is
+invalid. In the example above, we have had to use `\n` to indicate a new line.
+
+For an example of Vim command, if you want that the R script window is hidden
+right after R startup, put in your `vimrc`:
 
 ```vim
 let R_after_start = [':hide']
 ```
 
-Nvim-R stores the environment variable $WINDOWID of the terminal where R is
-running as $RCONSOLE. Thus, if you are running R in a external terminal
-emulator on the X server (not on Wayland) on Linux, `~/bin` is in your path,
-and you want to resize and change the positions of the terminals containing
-Vim and R, you may create a script `~/bin/after_R_start` similar to the
-following:
+Nvim-R stores the environment variable `$WINDOWID` of the terminal where R is
+running as `$RCONSOLE`. Thus, if you are running R in a external terminal
+emulator on the X server (not on Wayland) on Linux, `~/bin` is in your path, and
+you want to resize and change the positions of the terminals containing Vim and
+R, you may create a script `~/bin/after_R_start` similar to the following:
 
-```sh
-#!/bin/sh
-wmctrl -i -r $RCONSOLE -e 0,0,200,1200,800
-wmctrl -i -r $WINDOWID -e 0,300,40,1200,800
-wmctrl -i -r $WINDOWID -b remove,maximized_vert,maximized_horz
+```
+   #!/bin/sh
+   wmctrl -i -r $RCONSOLE -e 0,0,200,1200,800
+   wmctrl -i -r $WINDOWID -e 0,300,40,1200,800
+   wmctrl -i -r $WINDOWID -b remove,maximized_vert,maximized_horz
 ```
 
 Then, make the script executable, and put in your `vimrc`:
 
 ```vim
-let R_external_term = 1
-let R_after_start = ['!after_R_start']
+let R_external_term = 1 let R_after_start = ['!after_R_start'] 
 ```
 
 Similarly, on Mac OS X, the script below (developed by songcai) will bring the
@@ -1256,8 +1274,8 @@ tell application "System Events"
 end tell
 ```
 
-If you want that Nvim-R executes Vim commands right after the Object Browser
-is open, set the value of `R_after_ob_open` as a list of commands. Example:
+If you want that Nvim-R executes Vim commands right after the Object Browser is
+open, set the value of `R_after_ob_open` as a list of commands. Example:
 
 ```vim
 let R_after_ob_open = [':tabnew %']
