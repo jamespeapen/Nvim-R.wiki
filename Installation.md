@@ -101,7 +101,7 @@ active while editing either unnamed files or files with name extensions other
 than the mentioned above: However, see:
 <https://github.com/jalvesaq/Nvim-R/wiki/Enable-Nvim-R-for-any-file-type>
 
-If the plugin is active, pressing <LocalLeader>rf should start R.
+If the plugin is active, pressing `<LocalLeader>rf` should start R.
 
 Did you see warning messages but they disappeared before you have had time to
 read them? Type the command `:messages` in Normal mode to see them again.
